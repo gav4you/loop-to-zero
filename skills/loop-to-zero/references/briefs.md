@@ -212,8 +212,8 @@ Reply with the path, the counts, and one line per wrong.
      lines showing none: `references/reading-classes.md`, U13) and one whose cited file `render` can't show at
      all (it names that cite). `record` checks only that a wrong's note names at least one line in that reader's
      render log, or a path one of its attempts couldn't show at all: missing at the pin, outside every source, or a
-     path `render` refuses (no other failed attempt counts); that the
-     refuter it names is among them is yours to check.
+     path `render` refuses, when the path holds a letter or digit (no other failed attempt counts:
+     `scripts/README.md`, "File formats"); that the refuter it names is among them is yours to check.
 
    **When a check fails** (one rule; never fill an item by hand):
    - **A range left incomplete** (a limit, or the reader stopped early): continue that reader from its resume

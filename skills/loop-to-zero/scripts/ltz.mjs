@@ -60,7 +60,7 @@ render <S> <unit> <R> <slot> show <cite>...
   record: `record <S> <unit> <R> --chunk-readers <chunk>=<slotA>,<slotB> ...
   Check every reader's coverage (each list position exactly once per reader, except a range the owner
   dropped; every cite in its render log; every wrong names a file:line it rendered, or a cited file it
-  could not show at all (missing, unrouted, or a refused path), unless its note starts "self-contradiction:"); every chunk must
+  could not show at all (missing, unrouted, or a refused path) whose path names something, unless its note starts "self-contradiction:"); every chunk must
   have readers, except in a unit whose config status is final-check: there, chunks left out of
   --chunk-readers (all of them, if it is not given) are reported "not read (final check)", and the
   round never counts as a zero. A rerun slot (queue rerun) supplies its positions in place of its parent's lines (the
