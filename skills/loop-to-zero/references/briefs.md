@@ -106,7 +106,7 @@ refutes its wording), note it in {SCRATCH}rulings.md, and go back to reading."}
 {S}/{UNIT}/r{R}/agent-{SLOT}.jsonl. After each window, APPEND one JSON line per item, in list order:
 Before citing a refuter you found by searching, show it with {SHOW_CMD}: a cite you never rendered is refused.
 {"unit":"{UNIT}","id":"…","verdict":"ok"|"wrong","class":["<class>", …],"note":"<why; a wrong names the
-refuting file:line at the pin (a vague relation: the link line you found, or the cited lines showing none; a cited file missing at the pin or outside every evidence source: that cite)>","cites":["path:line", …]}
+refuting file:line at the pin (a vague relation: the link line you found, or the cited lines showing none; a cited file `render` can't show at all, missing at the pin or outside every source or a path it refuses: that cite)>","cites":["path:line", …]}
 `cites` lists every line your verdict rests on: the item's cites you read, and any line you showed.
 List every class that applies, the first as classes.md's "When two classes fit" says.
 An item its own text refutes (its figures disagree: parts that don't add up to its total, a share that doesn't
@@ -209,10 +209,10 @@ Reply with the path, the counts, and one line per wrong.
    - Every cite a reader lists appears in that reader's render log.
    - Every wrong names a refuting file:line, except one whose note starts "self-contradiction:" (it quotes the
      clashing figures instead), a vague-relation one (it names the link line it found, or the item's own cited
-     lines showing none: `references/reading-classes.md`, U13) and one whose cited file is missing at the pin or
-     outside every evidence source (it names that cite). `record` checks only that a wrong's note names at least one
-     line in that reader's render log, or a path one of its attempts found missing or outside every source (no
-     other failed attempt counts); that the
+     lines showing none: `references/reading-classes.md`, U13) and one whose cited file `render` can't show at
+     all (it names that cite). `record` checks only that a wrong's note names at least one line in that reader's
+     render log, or a path one of its attempts couldn't show at all: missing at the pin, outside every source, or a
+     path `render` refuses (no other failed attempt counts); that the
      refuter it names is among them is yours to check.
 
    **When a check fails** (one rule; never fill an item by hand):
@@ -220,7 +220,7 @@ Reply with the path, the counts, and one line per wrong.
      position (after a limit, once the wait is over: `references/queue-and-outages.md`, "Limits and credits"). A tail the owner dropped is not continued (`references/round.md`, step 8).
    - **A reader's cites never rendered** (listed in its `cites`, or named as a wrong's refuter in its note, but not in its render log), or a render command that errored:
      re-run the windows holding those items with a fresh reader of the round's kind (`references/queue-and-outages.md`,
-     "When a fresh launch is allowed"). A cite whose file `render` found missing at the pin or outside every evidence source is not this case: it is
+     "When a fresh launch is allowed"). A cite whose file `render` can't show at all is not this case: it is
      logged as an attempt and may be cited. For one unrendered
      refuter, the range is just that window.
    - **Coverage is computed from the files,** never taken from a reader's word. A sampled pass once left 384

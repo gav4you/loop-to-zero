@@ -121,8 +121,8 @@ only a closing count keeps the bar of its close.
 
 ## The retro (`r<R>/retro.md`)
 1. **Sort each confirmed wrong on two axes.**
-   - **Origin:** pre-existing text (only when no other origin fits); your own edit (for a wrong in text a fix wrote,
-     it wins over a new class, a missing ruling and writer misjudgment); a new class; a missing ruling; evidence moved (the owner moved the pin and only the new evidence
+   - **Origin:** pre-existing text (only when no other origin fits); your own edit (for a wrong in text a fix wrote
+     that no round has read since, it wins over a new class, a missing ruling and writer misjudgment); a new class; a missing ruling; evidence moved (the owner moved the pin and only the new evidence
      refutes the item: the pin in the `pin.json` of the last round that judged that text ok (for a fix's text no
      round has read since, the fix's own round) doesn't refute it; such a wrong adjusts no
      earlier round's count and is no miss of any kind (a reader's, an earlier pass's or the fix checker's): it

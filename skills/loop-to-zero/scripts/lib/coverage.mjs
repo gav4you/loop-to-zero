@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { readJsonl, parseCite, normPath } from './util.mjs';
 
-// Statuses of a cite whose file can't be shown at all: missing at the pin, or outside every evidence source.
+// Statuses of a cite whose file can't be shown at all: missing at the pin, unrouted (no source), or a refused path.
 const ABSENT = new Set(['not-found-at-pin', 'not-found', 'no-source', 'bad-path']);
 
 function addTo(map, key, n) {
@@ -23,7 +23,7 @@ export function loadRenderLog(file) {
     items: new Set(),
     lines: new Map(), // path -> Set(line)
     attempts: new Set(), // normalised cite strings rendered (any status)
-    absent: new Set(), // paths an attempt found missing at the pin (no such file there)
+    absent: new Set(), // paths an attempt could not show at all (the ABSENT statuses above)
     keyLines: new Map(), // path\nkey -> Set(line)
     byItem: new Map(), // id -> Map(path -> Set(line))
   };
@@ -143,7 +143,7 @@ export function noteNamesLoggedLine(log, note) {
 }
 
 /**
- * True when the note names a path that one of this log's cite attempts found missing at the pin: a cited
+ * True when the note names a path that one of this log's cite attempts could not show at all (ABSENT): a cited
  * file that is not there has no line to show, so the attempt is a C1 wrong's evidence. The whole path must be
  * named: "a.md" is not found inside "docs/ba.md" or "a.mdx".
  */

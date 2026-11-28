@@ -664,7 +664,7 @@ export function record({ S, unit, R, chunkReaders }) {
           if (o.verdict === 'wrong' && !/^\s*self-contradiction:/i.test(String(o.note ?? ''))) {
             // The paths this reader rendered are looked for in the note, so a path may hold any character
             // (a space, brackets, a non-ASCII letter), which the reference pattern alone would cut short.
-            // A cited file missing at the pin has no line to name: the reader's own attempt at it stands in.
+            // A cited file render could not show at all (coverage.mjs ABSENT) has no line to name: the reader's own attempt at it stands in.
             const refs = noteRefs(o.note);
             if (!refs.some((ref) => refInLog(log, ref)) && !noteNamesLoggedLine(log, o.note) && !noteNamesAbsentPath(log, o.note)) {
               if (!refs.length) problems.push(`${where}: wrong, but its note names no file:line`);
