@@ -56,7 +56,8 @@ groups and the deferred lines below are this step's own):
   outside findings that no reader marked and no earlier round fixed or dismissed (`foundBy: "audit"`; `references/setup.md`, "Existing outside findings"),
   and, in the first pass that reads them, the items flagged at extract (`foundBy: "extract"`) and the wrongs r0's
   `retro.md` notes and the owner's catches whose items still hold the wrong text, that no reader marked
-  (`foundBy: "spot-check"`; `references/setup.md`, steps 4 to 6);
+  (`foundBy: "spot-check"`; `references/setup.md`, steps 4 to 6; an owner's catch you dismiss goes where
+  `references/setup.md`, "Existing outside findings", sends a dismissed outside finding);
 - run `ltz crosscheck <S> --unit <unit>`: it lists the cites two or more items share and flags those whose
   items state different numbers. Readers see one window at a time and never compare items, so judge each
   flagged cite group together, at the evidence, whether or not it holds a confirmed wrong (one it confirms that no
