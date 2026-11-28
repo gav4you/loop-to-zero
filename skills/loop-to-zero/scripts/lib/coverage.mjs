@@ -2,6 +2,9 @@
 import fs from 'node:fs';
 import { readJsonl, parseCite, normPath } from './util.mjs';
 
+// Statuses of a cite whose file can't be shown at all: missing at the pin, or outside every evidence source.
+const ABSENT = new Set(['not-found-at-pin', 'not-found', 'no-source', 'bad-path']);
+
 function addTo(map, key, n) {
   if (!map.has(key)) map.set(key, new Set());
   map.get(key).add(n);
@@ -31,7 +34,7 @@ export function loadRenderLog(file) {
     if (e.t === 'item') log.items.add(e.id);
     else if (e.t === 'cite') {
       log.attempts.add(e.cite);
-      if ((e.status === 'not-found-at-pin' || e.status === 'not-found') && typeof e.path === 'string') log.absent.add(normPath(e.path));
+      if (ABSENT.has(e.status) && typeof e.path === 'string') log.absent.add(normPath(e.path));
     }
     else if (e.t === 'line' && typeof e.path === 'string' && Number.isInteger(e.line)) {
       addTo(log.lines, e.path, e.line);

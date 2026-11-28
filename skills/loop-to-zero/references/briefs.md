@@ -106,7 +106,7 @@ refutes its wording), note it in {SCRATCH}rulings.md, and go back to reading."}
 {S}/{UNIT}/r{R}/agent-{SLOT}.jsonl. After each window, APPEND one JSON line per item, in list order:
 Before citing a refuter you found by searching, show it with {SHOW_CMD}: a cite you never rendered is refused.
 {"unit":"{UNIT}","id":"…","verdict":"ok"|"wrong","class":["<class>", …],"note":"<why; a wrong names the
-refuting file:line at the pin (a vague relation: the link line you found, or the cited lines showing none; a cited file missing at the pin: that cite)>","cites":["path:line", …]}
+refuting file:line at the pin (a vague relation: the link line you found, or the cited lines showing none; a cited file missing at the pin or outside every evidence source: that cite)>","cites":["path:line", …]}
 `cites` lists every line your verdict rests on: the item's cites you read, and any line you showed.
 List every class that applies, the first as classes.md's "When two classes fit" says.
 An item its own text refutes (its figures disagree: parts that don't add up to its total, a share that doesn't
@@ -209,9 +209,10 @@ Reply with the path, the counts, and one line per wrong.
    - Every cite a reader lists appears in that reader's render log.
    - Every wrong names a refuting file:line, except one whose note starts "self-contradiction:" (it quotes the
      clashing figures instead), a vague-relation one (it names the link line it found, or the item's own cited
-     lines showing none: `references/reading-classes.md`, U13) and one whose cited file is missing at the pin (it
-     names that cite). `record` checks only that a wrong's note names at least one line in that reader's render
-     log, or a path one of its attempts found missing at the pin (no other failed attempt counts); that the
+     lines showing none: `references/reading-classes.md`, U13) and one whose cited file is missing at the pin or
+     outside every evidence source (it names that cite). `record` checks only that a wrong's note names at least one
+     line in that reader's render log, or a path one of its attempts found missing or outside every source (no
+     other failed attempt counts); that the
      refuter it names is among them is yours to check.
 
    **When a check fails** (one rule; never fill an item by hand):
@@ -258,7 +259,8 @@ Reply with the path, the counts, and one line per wrong.
      point wrong (`references/round.md`, "Blocked only by what a re-read can't clear").
      Readers mark ruled wording ok, so this is how it surfaces. `ltz record` lists them as `ruledOks` and warns about
      any neither pending as `ruled-wording` nor in `ruledKept` under that ruling. If the owner then amends the ruling, the item is a wrong of
-     the round in which the amendment lands (`foundBy: "spot-check"`, unless its `pending` entry kept another; `references/learning.md`, "Counting"), or a lead if its unit is
+     the round in which the amendment lands (`foundBy: "spot-check"`, unless its `pending` entry kept another; in text a fix wrote that round, a follow-up
+     instead: `references/learning.md`, "Counting"), or a lead if its unit is
      closed (a unit in `final-check` too, for an item its round F does not hold in `pending`: SKILL.md, "Cross-unit
      effects", and `references/round.md`, "Blocked only by what a re-read can't clear"). A ruled ok whose approved wording the evidence doesn't refute
      stays ok: its `record` warning stays too, and blocks nothing.

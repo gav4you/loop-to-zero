@@ -66,6 +66,8 @@ Your judgments get no independent check, so the mode makes up for it with order 
 
   Without either, ask the owner to clear the conversation, do the fix check yourself from the fix-checker brief, and
   report it as a self-check. The writer's steps then resume after another context reset, from `S/HANDOFF.md`.
+  However the check ran, compare its result file with that session's final reply at the hand-back, as "Recording
+  your reading" does; a wrong found only in the reply is a fix checker's find (`references/round.md`, step 5).
 - **Cross-unit edits you made** always get the fresh-session fix check, or a labelled self-check.
 
 ## External reviewer (for example Codex)

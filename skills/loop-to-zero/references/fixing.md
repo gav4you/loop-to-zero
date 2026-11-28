@@ -114,7 +114,8 @@ part of the fix, not a counted pass. Whole-unit re-reads have found several time
   "Requirement items" below). A
   `defect` is not counted as a wrong.
 - **Owner questions.** An item is `pending-owner` only under SKILL.md's Verdicts exceptions (checks 1 and 2
-  above). It is never counted wrong and never decided by the loop. Any other item the evidence plainly refutes
+  above). It is never counted wrong and never decided by the loop: until the owner answers, list it again in each later
+  round's `pending`, where the one-list rule above doesn't give the id another list. Any other item the evidence plainly refutes
   stays `wrong` while questions are open, an override question included.
 - **A reader wrong you don't confirm** (a false alarm: check 3's reasoned ok, a different symbol, dead text)
   goes in `confirmed.json`'s `rejected` list, with the reason and the file:line that answers the refuter (for an item a ruling covers, the ruling id and its

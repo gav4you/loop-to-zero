@@ -53,7 +53,7 @@ In this order (the checks of the readers' work are `references/briefs.md`, "Veri
 groups and the deferred lines below are this step's own):
 - coverage, computed from the files;
 - confirm every wrong in the union with the confirm checks in `references/fixing.md`, and the unit's mapped
-  outside findings that no reader marked (`foundBy: "audit"`; `references/setup.md`, "Existing outside findings"),
+  outside findings that no reader marked and no earlier round fixed or dismissed (`foundBy: "audit"`; `references/setup.md`, "Existing outside findings"),
   and, in the first pass that reads them, the items flagged at extract (`foundBy: "extract"`) and the wrongs r0's
   `retro.md` notes and the owner's catches whose items still hold the wrong text, that no reader marked
   (`foundBy: "spot-check"`; `references/setup.md`, steps 4 to 6);
@@ -102,12 +102,13 @@ measure counts them as found by none.
   Build its `--list` input file from the changed items (with `changed`, each edited field's `old` text included) plus the named items (without it).
 - Fix its real wrongs as a follow-up commit, as `references/fixing.md` says (a find in old text is swept first), and
   check that follow-up too, until a check returns 0. Its finds in
-  this unit's old text (snapshot text the fix did not change, already wrong before it: a named item, an unchanged field, or a clause the fix kept word for word) go into
+  this unit's old text (snapshot text the fix did not change, already wrong before it: a named item, an unchanged field, or a clause the fix kept word for word; one the fix made wrong counts as text it
+  wrote: `references/learning.md`, "Counting") go into
   `confirmed.json` (`"foundBy": "fixcheck"`). An "old text held" find is not one: it overturns the fix's wrong
   (`references/fixing.md`, "After the fix checker"). Re-run `record` after every fix check, a clean one included: it reads the checker's
   result files (the fix-check counts, and any "ruled:" ok). A find in another
   unit's old text is handled like a sweep hit there (SKILL.md, "Cross-unit effects", under the owner's cross-unit
-  policy).
+  policy); an `outside-bar` one there is not edited or counted: list it for the owner in the report, with its unit.
 - If a stronger reviewer is available (an advisor, say), have it re-judge the find list, the dismissed reader
   wrongs in `confirmed.json`'s `rejected` list, the wrongs dismissed in `retro.md` (`references/fixing.md`,
   "The confirm checks" and "After the fix checker"), the `restated` list and the near-misses in `S/boundaries.md` before the round ends. A wrong it raises that you confirm is handled like a
@@ -150,7 +151,8 @@ re-reading unchanged text can't clear a question or a defect. Wait for the owner
 answer an existing entry already covers, it goes in `rejected` with the entry's `S/classes.md:<line>`) and `record` is re-run. Make any edits the answer calls for first
 (`references/fixing.md`, "Carrying a ruling into the items" and "Reverting"); then that pass counts if it still meets the conditions
 above. If the answer makes the item wrong, it is a wrong of that
-pass (one no reader marked takes the `foundBy` its `pending` entry kept): fix it and continue.
+pass (one no reader marked takes the `foundBy` its `pending` entry kept; one in text a fix wrote this round is
+fixed in a follow-up instead, as `references/learning.md`, "Counting", says): fix it and continue.
 The same holds while any open owner question holds drafted fixes (such as an override question or a ruling-level lead):
 a new round would read text known to be wrong. Wait for the answer, then apply the drafts (or close as the owner
 chose).

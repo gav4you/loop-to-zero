@@ -438,10 +438,12 @@ readers per chunk or concurrency.
 - **They are not verdicts.** They do not count in the history check, and they don't replace discovery unless
   the owner says so.
 - **Map them to item ids** at setup, in `S/inputs/audit-map.json`.
-- **Measure recall** each round over this unit's outside findings still present in the round's snapshot (not
-  fixed in an earlier round): how many the round caught. Diagnose each one no reader caught as `references/learning.md`, "The retro", step 1 says; only one that fits
+- **Measure recall** each round over this unit's mapped outside findings that the round's `confirmed.json`
+  holds as wrongs, in chunks the round read: how many a reader marked. Diagnose each one no reader caught as `references/learning.md`, "The retro", step 1 says; only one that fits
   no class in the bar points to a missing class (log that lesson). A mapped wrong that no reader finds is confirmed by the writer
-  with `foundBy: "audit"`, counted as found by none.
+  with `foundBy: "audit"`, counted as found by none. One you dismiss at the evidence goes in `retro.md` with its
+  reason and the file:line that answers it, as `references/fixing.md`, "The confirm checks", says for a reader wrong
+  in no list, and its id leaves any pattern's `knownInstances`.
 - **A finding that maps to no item** (a missing control, a gap no item covers) is not a wrong. Put it in
   `S/defects.md` if the evidence falls short, under the unit whose items cover its area (ask the owner when no unit
   clearly does: the unit decides which close it can block), or in `S/owner-questions.md` if it asks for a new item. Never add
