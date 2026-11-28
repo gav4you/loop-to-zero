@@ -321,7 +321,7 @@ K+1). Repeat until a check returns 0; it usually takes one or two. A fix checker
 the round's `retro.md` under its iteration, with its reason and the file:line that answers it, or, where the
 confirm checks park it, the question it waits on; a check whose only wrongs are so noted, or placed where no follow-up fixes them (such as an `outsideBar` entry, a
 lead or a "deferred" line), counts as returning 0 (`record` still counts them, so report it as "returned 0 after
-n noted", naming `retro.md`).
+n noted", naming where each went).
 
 ## Reverting fixes caused by false wrongs
 When a verdict is overturned (by the owner, your own re-check (recorded as `spot-check`), a fix checker's "old text held" or a ruling):
