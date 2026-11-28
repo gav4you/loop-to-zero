@@ -443,7 +443,8 @@ readers per chunk or concurrency.
   no class in the bar points to a missing class (log that lesson). A mapped wrong that no reader finds is confirmed by the writer
   with `foundBy: "audit"`, counted as found by none. One you dismiss at the evidence goes in `retro.md` with its
   reason and the file:line that answers it, as `references/fixing.md`, "The confirm checks", says for a reader wrong
-  in no list, and its id leaves any pattern's `knownInstances`.
+  in no list, and its id leaves the `knownInstances` it entered as that finding (what a pattern then needs:
+  `references/fixing.md`, "1. Sweep").
 - **A finding that maps to no item** (a missing control, a gap no item covers) is not a wrong. Put it in
   `S/defects.md` if the evidence falls short, under the unit whose items cover its area (ask the owner when no unit
   clearly does: the unit decides which close it can block), or in `S/owner-questions.md` if it asks for a new item. Never add

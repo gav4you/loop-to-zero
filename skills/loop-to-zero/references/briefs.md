@@ -220,7 +220,7 @@ Reply with the path, the counts, and one line per wrong.
      position (after a limit, once the wait is over: `references/queue-and-outages.md`, "Limits and credits"). A tail the owner dropped is not continued (`references/round.md`, step 8).
    - **A reader's cites never rendered** (listed in its `cites`, or named as a wrong's refuter in its note, but not in its render log), or a render command that errored:
      re-run the windows holding those items with a fresh reader of the round's kind (`references/queue-and-outages.md`,
-     "When a fresh launch is allowed"). A cite whose file `render` found missing at the pin is not this case: it is
+     "When a fresh launch is allowed"). A cite whose file `render` found missing at the pin or outside every evidence source is not this case: it is
      logged as an attempt and may be cited. For one unrendered
      refuter, the range is just that window.
    - **Coverage is computed from the files,** never taken from a reader's word. A sampled pass once left 384

@@ -830,6 +830,12 @@ test('record: a wrong may name a cited file its reader found missing at the pin 
   ok(rjl(path.join(RD(S), 'render-c1-a.jsonl')).some((e) => e.t === 'cite' && e.status === 'bad-path'), 'logged as bad-path');
   note('C1: ../outside.js:1 is outside every evidence source');
   passes(rec(), 'a path outside every evidence source has no line to show either: its attempt stands in');
+  fails(ltz(['show', S, 'u1', '1', 'c1-a', './:5']), /could not be shown/);
+  fails(ltz(['show', S, 'u1', '1', 'c1-a', '/:1']), /could not be shown/);
+  note('wrong because I think so.');
+  fails(rec(), /c1-a: A02 .*wrong, but its note names no file:line/, 'an attempt whose path names nothing ("" or "/") stands in for no refuter, and record ends');
+  note('C2: the title claims more / see nothing');
+  fails(rec(), /c1-a: A02 .*wrong, but its note names no file:line/, 'nor does a bare "/" in the note');
 });
 test('record: an item judged but never rendered is a PROBLEM', () => {
   const S = baseCopy();

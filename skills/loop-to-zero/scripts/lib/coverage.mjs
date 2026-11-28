@@ -34,7 +34,8 @@ export function loadRenderLog(file) {
     if (e.t === 'item') log.items.add(e.id);
     else if (e.t === 'cite') {
       log.attempts.add(e.cite);
-      if (ABSENT.has(e.status) && typeof e.path === 'string') log.absent.add(normPath(e.path));
+      const p = typeof e.path === 'string' ? normPath(e.path) : '';
+      if (ABSENT.has(e.status) && /[\p{L}\p{N}]/u.test(p)) log.absent.add(p); // a path that names something, never "" or "/"
     }
     else if (e.t === 'line' && typeof e.path === 'string' && Number.isInteger(e.line)) {
       addTo(log.lines, e.path, e.line);
@@ -149,6 +150,7 @@ export function noteNamesLoggedLine(log, note) {
 export function noteNamesAbsentPath(log, note) {
   const text = String(note ?? '').replace(/\\/g, '/');
   for (const p of log.absent) {
+    if (!p) continue;
     let i = -1;
     while ((i = text.indexOf(p, i + 1)) >= 0) {
       const before = text.slice(0, i).replace(/(?:\.\/)+$/, '');
