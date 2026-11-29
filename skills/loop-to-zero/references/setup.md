@@ -164,14 +164,15 @@ test read may run (its reader, and an external reviewer on the same window when 
 At setup step 4, with the owner's OK (adopting forgoes discovery: setup question 2's note) and at a round boundary:
 1. **Map its state into `S/`:** the evidence, pin and boundary into `config.json`; its decisions into the decision
    log, verbatim, with accepted-by-ruling entries in `classes.md` for its bar rulings; its terms into `loop.md`;
-   its units' statuses into `config.json` and `loop.md`'s Units line. A unit it closed is `closed` only if its
+   its units' statuses into `config.json` and `loop.md`'s Units line; its open defects into `S/defects.md`, and any
+   items it owes an external reviewer into `S/owed-rechecks.txt`. A unit it closed is `closed` only if its
    closing round meets `references/round.md` step 8's conditions; otherwise ask the owner which closed status it
    takes (`references/round.md`, "Closed statuses"), or whether to reopen it. Later setup steps add to these
    files, never replace them.
 2. **Rebuild its past rounds** where the records allow, so replay and the repeat check work: for each round,
    `S/<unit>/r<R>/snapshot.jsonl` (the items as that round read them, from the item files at that round's
-   commit) and `confirmed.json` (its find list, mapped to item ids; at step 5, relabel each entry's class with the
-   new class names before any replay, and again if question 1 renames a class). Keep its round numbers. List any round that
+   commit) and `confirmed.json` (its find list, less any find its records show overturned later, mapped to item ids; at step 5, relabel each entry's class with the
+   new class names before any replay, and again if question 1 renames a class). Keep its round numbers (`r0` is reserved: `scripts/README.md`, "Round 0"). List any round that
    can't be rebuilt in `research.md` as history without replay. At the end of setup (after step 8's re-extract),
    take a baseline of every unit at its current items (`ltz snapshot <S> <unit>
    <its next round>`; that round takes it again when it starts): the rebuilt rounds have no fixlogs, so their own

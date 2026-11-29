@@ -50,6 +50,7 @@ part of the fix, not a counted pass. Whole-unit re-reads have found several time
   `fixcheck-*.jsonl` lines (r0 excluded; this round's included), and your near-misses in `S/boundaries.md` and dismissals in each round's `retro.md`; earlier wrongs in
   `confirmed.json`. Look up the item's id in
   those, in the unit's earlier `S/<unit>/r*/confirmed.json` files, in `S/judgments.jsonl`,
+  in an adopted loop's own records of its rounds (`references/setup.md`, "Adopting a loop that already runs"),
   and in any discovery state folder (the same files under `S/discovery/`, its `boundaries.md` and `judgments.jsonl`
   included;
   set config `historyFolders` so the repeat check, `flips`, `sweep` and `replay` read its rounds too; run
