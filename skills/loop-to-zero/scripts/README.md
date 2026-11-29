@@ -259,7 +259,7 @@ lines. Item text is never masked.
   A closed unit with no snapshot gives a warning; `node <skill>/scripts/ltz.mjs snapshot <S> <unit>
   <R>` creates a baseline for it.
 - **Canaries.** A canary id found in `S/items.jsonl` is flagged.
-- **Requirement items are never narrowed to fit the evidence.** For an item whose `type` is
+- **Requirement items are never narrowed to fit the evidence without a ruling.** For an item whose `type` is
   `"requirement"` (in the snapshot or now), every fixlog entry for a changed field, the whole item
   (`"*"`) and `type` itself included, needs either `"basis": "copying-error"` with a non-empty
   `"source"` (the `file:line` the item copies), or a `"ruling"` id (any non-empty one: checking what it
@@ -777,7 +777,7 @@ Notes on these fields:
 
 **Reader files:**
 - **`r<R>/agent-<slot>.jsonl`** (reader results): `{"unit", "id", "verdict": "ok|wrong", "class": [...], "note", "cites": [...]}`. A `wrong` note names a `file:line` that the reader rendered, unless it starts "self-contradiction:" and quotes the clashing figures, or names a path one of the reader's cite attempts found missing at the pin (status `not-found-at-pin`, or `not-found` for a folder source) or could not route to any evidence source (`no-source`), or a path `render` refuses (`bad-path`: absolute, or with a `..` segment), when the path holds a letter or digit: such a cite has no line to show. The path is looked for among the paths of the lines in the reader's render log, so it may hold any character (a space, brackets, a non-ASCII letter), and a range may be written in either order.
-- **`r<R>/fixcheck-<K>-<part>.jsonl`** (fix-checker results, iteration `<K>`, in the reader schema): `record` reads them into `measure.json`'s `fixChecker`. A line without an `id`, or with a verdict other than `ok` or `wrong`, is a PROBLEM, and so is a `fixcheck-*.jsonl` file not named this way.
+- **`r<R>/fixcheck-<K>-<part>.jsonl`** (fix-checker results, iteration `<K>`, in the reader schema): `record` reads them into `measure.json`'s `fixChecker`. A line without an `id`, or with a verdict other than `ok` or `wrong`, is a PROBLEM, and so is a `fixcheck-*.jsonl` file named neither this way nor `fixcheck-<K>-<part>-input.jsonl` (the checker's input).
 - **`r<R>/render-<slot>.jsonl`** (render log, written only by render and show):
   - `{"t": "item", "id"}`: an item shown in a window;
   - `{"t": "cite", "cite", "path", "status", "id"?, "via"?}`: one cite attempt; `status` is `ok`, `beyond-eof`, `not-found-at-pin`, `key-not-found` or similar;

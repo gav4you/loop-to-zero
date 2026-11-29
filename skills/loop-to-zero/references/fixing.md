@@ -186,8 +186,8 @@ Every fix follows sub-steps 2 to 4 below (new facts read at the pin, proven boun
 1. **Subtraction** (dropping a false or unproven clause) is never softening. **If
    softening is allowed,** you may hedge: open the list with "such as"
    or "for example". **If it is not allowed,** subtract, or keep the claim and state its proven scope (for a
-   descriptive item). A requirement item is never narrowed to fit the evidence: a requirement the evidence does not meet
-   is a `defect`, not a fix (see "Requirement items").
+   descriptive item). A requirement item is never narrowed to fit the evidence without an owner ruling: a requirement the
+   evidence does not meet is a `defect`, not a fix (see "Requirement items").
 2. **State a new fact only if you have read it at the pin,** and cite it.
    - Before writing, list each new fact in the added text with its source line.
 3. **A bound stays only if it is proven.** Scope it, back it with an unlimited search, and name that search
@@ -255,7 +255,7 @@ First re-run the project's extract script, so that `S/items.jsonl` holds the edi
   in wording you may not change (wording a ruling approved, or a requirement's claim), or in a return a pin move
   calls for (`references/round.md`, "Between rounds only"): hold that item's fix as a draft and ask the owner
   "retire regression pattern <id>, or amend <ruling>?" ("retire it, or rule on the item's wording?" for a
-  requirement; "retire it?" for a pin move's return). On a retire, set its `"regression"` to false and apply the draft.
+  requirement; "retire it, or keep it and leave the item wrong (SKILL.md, "Owner overrides")?" for a pin move's return). On a retire, set its `"regression"` to false and apply the draft.
 - **Shape.** Check the whole changed field, not a window around the edit: run-on sentences from appended
   clauses, stacked parentheticals, a clause appended with no sentence stop.
 - **Change set.** Diff every field of every item against the round's snapshot. The changed set must match

@@ -175,8 +175,8 @@ At setup step 4, with the owner's OK (adopting forgoes discovery: setup question
 2. **Rebuild its past rounds** where the records allow, so replay and the repeat check work: for each round,
    `S/<unit>/r<R>/snapshot.jsonl` (the items as that round read them, from the item files at that round's
    commit) and `confirmed.json` (its find list, less any find its records show overturned later, mapped to item ids; at step 5, relabel each entry's class with the
-   new class names before any replay, and again if question 1 renames a class). Keep its round numbers (`r0` is reserved: `scripts/README.md`, "Round 0"). List any round that
-   can't be rebuilt in `research.md` as history without replay. At the end of setup (after step 8's re-extract),
+   new class names before any replay, and again if question 1 renames a class). Keep its round numbers (`r0` is reserved, so a round it numbered 0 can't be rebuilt: `scripts/README.md`,
+   "Round 0"). List any round that can't be rebuilt in `research.md` as history without replay. At the end of setup (after step 8's re-extract),
    take a baseline of every unit at its current items (`ltz snapshot <S> <unit>
    <its next round>`; that round takes it again when it starts): the rebuilt rounds have no fixlogs, so their own
    fixes would show as unexplained changes.

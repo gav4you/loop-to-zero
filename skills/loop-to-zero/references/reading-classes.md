@@ -51,7 +51,7 @@ bounds it.
 | C1 cite resolves | The named file, section or key | It doesn't exist at the pin, or says something else | Correct the cite |
 | C2 value | Numbers, periods, thresholds, units | They differ from the evidence | Correct the value and its unit. For a requirement item, only when the cite is the requirement's own source; a differing implementation is a `defect` |
 | C3 effective setting | "X is set to Y" | A default is overridden, inherited or disabled elsewhere | State the effective value and where it is set (for a requirement item, a differing implementation is a `defect`) |
-| C4 scope | "MFA is enforced" | The evidence covers only some environments or populations | For a descriptive item, state the scope ("in production"). A requirement item is never narrowed to fit: that is a `defect` |
+| C4 scope | "MFA is enforced" | The evidence covers only some environments or populations | For a descriptive item, state the scope ("in production"). A requirement item is never narrowed to fit without an owner ruling: that is a `defect` |
 | C5 names | Roles, owners, systems | A name is renamed or retired | Use the current name |
 | C6 evaluated expression | A quoted cron line, version range, regex, glob or CIDR, and what it covers ("so Node 20 and 21") | Evaluating the expression in its consumer's dialect gives a different set. A version claim also separates the declared range (a manifest such as package.json) from the resolved version (the lockfile or the runtime) | Evaluate it with a tool or a scratch helper, never by eye, and state what it covers in its own terms; or subtract the coverage clause |
 

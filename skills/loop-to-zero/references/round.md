@@ -318,7 +318,7 @@ There are two exceptions mid-round:
 
 ## Canaries (planted test items)
 - **What they are.** The writer writes them in a file and adds them with `ltz canary add <S> <unit> <R> --from
-  <file>`. They are known-wrong items, with the wrong varied in kind and class, plus known-ok tricky items. They are shown only inside readers' windows. After a pin move, re-check at the new pin each canary whose cited lines the move changed, before the next `canary plan`, and set `"retired": true` in `S/canaries.jsonl` on one that is no longer what it was written as: `canary plan` skips it, and the rounds that planted it still record it.
+  <file>`. They are known-wrong items, with the wrong varied in kind and class, plus known-ok tricky items. They are shown only inside readers' windows. After a pin move, re-check at the new pin each canary the move reaches (the three groups in "Moving the evidence pin", under "Between rounds only"), before the next `canary plan`, and set `"retired": true` in `S/canaries.jsonl` on one that is no longer what it was written as: `canary plan` skips it, and the rounds that planted it still record it.
 - **What must never happen.** They are never written into the items or the evidence. If `S/` is
   under version control, `canaries.jsonl`, every `canary-plan.json` and `canaries-src/` go in its `.gitignore`,
   with the readers' `scratch/` folders (probe copies of the code); `ltz canary gitignore` checks the file.
