@@ -220,7 +220,7 @@ Reply with the path, the counts, and one line per wrong.
      position (after a limit, once the wait is over: `references/queue-and-outages.md`, "Limits and credits"). A tail the owner dropped is not continued (`references/round.md`, step 8).
    - **A reader's cites never rendered** (listed in its `cites`, or named as a wrong's refuter in its note, but not in its render log), or a render command that errored:
      re-run the windows holding those items with a fresh reader of the round's kind (`references/queue-and-outages.md`,
-     "When a fresh launch is allowed"). A cite whose file `render` can't show at all (the three kinds above) is not this case: it is
+     "When a fresh launch is allowed"). A cite whose file `render` can't show at all (the three kinds above, its path holding a letter or digit) is not this case: it is
      logged as an attempt and may be cited. For one unrendered
      refuter, the range is just that window.
    - **Coverage is computed from the files,** never taken from a reader's word. A sampled pass once left 384
@@ -259,8 +259,8 @@ Reply with the path, the counts, and one line per wrong.
      point wrong (`references/round.md`, "Blocked only by what a re-read can't clear").
      Readers mark ruled wording ok, so this is how it surfaces. `ltz record` lists them as `ruledOks` and warns about
      any neither pending as `ruled-wording` nor in `ruledKept` under that ruling. If the owner then amends the ruling, the item is a wrong of
-     the round in which the amendment lands (`foundBy: "spot-check"`, unless its `pending` entry kept another; in text a fix wrote that round, a follow-up
-     instead, not counted in the round), or a lead if its unit is
+     the round in which the amendment lands (`foundBy: "spot-check"`, unless its `pending` entry kept another; in text a fix wrote that round, that point is fixed
+     in a follow-up and adds nothing to the count), or a lead if its unit is
      closed (a unit in `final-check` too, for an item its round F does not hold in `pending`: SKILL.md, "Cross-unit
      effects", and `references/round.md`, "Blocked only by what a re-read can't clear"). A ruled ok whose approved wording the evidence doesn't refute
      stays ok: its `record` warning stays too, and blocks nothing.
