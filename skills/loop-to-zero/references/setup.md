@@ -406,7 +406,8 @@ only when the item cites both the policy and the config, or a ruling says the co
 policy. When the policy differs from the config, that is a `defect` for the owner: a requirement item is left
 as it is, and so is a descriptive item that states both values correctly. A descriptive item that gives the
 policy's value as what the system does is `wrong` as well (it misstates the config); one that gives the
-config's value as what the system does but cites only the policy is `wrong` under C1 (its cite says something else), and keeps its
+config's value as what the system does but cites only the policy is `wrong` under the bar's cite-resolution class (C1 in the starter set; with none, as step 4
+says for an item flagged at extract), since its cite says something else, and keeps its
 value while its cite is corrected. Either way the mismatch is logged as its own defect entry
 (`references/round.md`, "Pending owner, defects, wishes").
 
