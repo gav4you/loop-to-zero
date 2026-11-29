@@ -127,8 +127,8 @@ refuting file:line), and the paths of any helper scripts.
 ## Fix-checker brief (after every fix commit, including follow-ups)
 
 Split a large fix batch into parts of about 70 changed items, one checker per part, named `p1`, `p2`, ... (the `{PART}`
-value; not a round chunk). Name the files by check iteration `{K}`: each fix check of the round takes the next
-number from 1, whatever commit it checks (the fix commit, a follow-up, a revert, edits an answer calls for), and by part. A fix checker is not queued, but it counts toward the concurrency cap, and the
+value; not a round chunk). Name the files by check iteration `{K}`, numbered from 1 in the order of the commits checked
+in the round (the fix commit, a follow-up, a revert, edits an answer calls for), and by part. A fix checker is not queued, but it counts toward the concurrency cap, and the
 limit rules in `references/queue-and-outages.md` cover it (wait, then continue it). Keep each filled brief, as
 sent, in `r<R>/briefs/fixcheck-<K>-<part>.md`. Record each fix checker's transcript path at launch in the round's
 `retro.md`, and add `ltz cost <those transcripts>` to the round's `ltz cost --queue` total.

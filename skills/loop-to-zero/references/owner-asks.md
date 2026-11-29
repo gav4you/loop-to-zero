@@ -38,12 +38,10 @@ it with options, including the override path (SKILL.md, "Owner overrides").
   accepted-by-ruling entry. A new standing
   instruction gets a new id. When the owner names an existing ruling and the words extend
   it, it is an amendment on that id; if its entry already covers the point, no amendment is recorded (above).
-- Any answer to an "amend <ruling>?" question that keeps the ruling ("keep it", "stop flagging those") counts as the
-  owner keeping it. Record it in that ruling's accepted-by-ruling entry ("kept after 'amend?', <date>", with the
+- Any answer to an "amend <ruling>?" question that keeps the ruling ("keep it", "stop flagging those", or one that
+  settles an unclear scope in its favour: "R-4 covers that case") counts as the owner keeping it. Record it in that ruling's accepted-by-ruling entry ("kept after 'amend?', <date>", with the
   owner's words); it
-  enters at once, like a ruling, and confirm check 1 then treats the item as ok. An answer that keeps the ruling by
-  settling a scope its text left unclear ("R-4 covers that case") is a dated amendment carrying that note: a reader
-  wrong it clears goes in `withdrawn`, and the item's "ruled:" ok in `ruledKept`.
+  enters at once, like a ruling, and confirm check 1 then treats the item as ok.
 - If its scope is unclear, ask one narrowing question rather than guess. A scope is unclear when the ruling's
   text admits two readings that would change at least one verdict. Record as `pending-owner` (`rule-meaning`; `boundary-silent` for the
   evidence boundary's ruling: SKILL.md, Terms, "rule") only the verdicts whose truth depends on that scope; where the evidence refutes the wording and the scope decides only
