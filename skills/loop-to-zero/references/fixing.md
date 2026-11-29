@@ -252,10 +252,9 @@ First re-run the project's extract script, so that `S/items.jsonl` holds the edi
   whole boundary (section 2, step 3).
 - **Closed units.** No changed item may belong to a closed unit.
 - **Patterns.** No changed item may still match a regression pattern. `ltz diffcheck` re-runs them all. A match only
-  in wording you may not change (wording a ruling approved, or a requirement's claim), or in a return a pin move
-  calls for (`references/round.md`, "Between rounds only"): hold that item's fix as a draft and ask the owner
-  "retire regression pattern <id>, or amend <ruling>?" ("retire it, or rule on the item's wording?" for a
-  requirement; "retire it, or close the unit with the item as a known wrong?" for a pin move's return: SKILL.md, "Owner overrides"). On a retire, set its `"regression"` to false and apply the draft.
+  in wording you may not change (wording a ruling approved, or a requirement's claim): hold that item's fix as a
+  draft and ask the owner "retire regression pattern <id>, or amend <ruling>?" ("retire it, or rule on the item's
+  wording?" for a requirement). On a retire, set its `"regression"` to false and apply the draft.
 - **Shape.** Check the whole changed field, not a window around the edit: run-on sentences from appended
   clauses, stacked parentheticals, a clause appended with no sentence stop.
 - **Change set.** Diff every field of every item against the round's snapshot. The changed set must match
