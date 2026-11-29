@@ -163,7 +163,7 @@ marked there that the re-run doesn't (`references/briefs.md`).
 - **Verdicts come only from result files.** A reader sometimes changes a verdict in its final reply without
   writing it to its file. Compare each reply with its file; if they differ, the file stands (a reader can't
   rewrite a line, and an item appears once). Re-judge the item yourself, and confirm a real wrong found only in
-  a reply as `foundBy: "spot-check"`, and note one you don't confirm in `retro.md` (`references/fixing.md`, "The confirm checks"). Never copy a
+  a reply as `foundBy: "spot-check"` (a fix checker's is its find: `references/round.md`, step 5), and note one you don't confirm in `retro.md` (`references/fixing.md`, "The confirm checks"). Never copy a
   reply-only verdict into a reader's file.
 - **Confirm what a stopped or killed run actually did,** after it has really stopped, before re-running it.
   A "nothing written" check made too early was wrong, and the re-run then failed on the leftover file.

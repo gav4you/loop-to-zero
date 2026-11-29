@@ -828,8 +828,14 @@ test('record: a wrong may name a cited file its reader found missing at the pin 
   fails(rec(), /c1-a: A02 .*src\/billing\.js:999/, 'a file that exists: its lines can be shown, so a line past its end is no refuter');
   fails(ltz(['show', S, 'u1', '1', 'c1-a', '../outside.js:1']), /could not be shown/);
   ok(rjl(path.join(RD(S), 'render-c1-a.jsonl')).some((e) => e.t === 'cite' && e.status === 'bad-path'), 'logged as bad-path');
-  note('C1: ../outside.js:1 is outside every evidence source');
-  passes(rec(), 'a path outside every evidence source has no line to show either: its attempt stands in');
+  note('C1: ../outside.js:1 is a path render refuses');
+  passes(rec(), 'a path render refuses (bad-path) has no line to show either: its attempt stands in');
+  // A path no evidence source claims (no-source) needs a prefixed source to arise; the render log line it writes is
+  // appended here as render would write it.
+  note('C1: other/x.js:1 is in no evidence source');
+  fails(rec(), /c1-a: A02 .*other\/x\.js:1/, 'control: never tried');
+  fs.appendFileSync(path.join(RD(S), 'render-c1-a.jsonl'), JSON.stringify({ t: 'cite', cite: 'other/x.js:1', path: 'other/x.js', status: 'no-source', id: 'A02' }) + '\n');
+  passes(rec(), 'a path no source claims (no-source) stands in too');
   fails(ltz(['show', S, 'u1', '1', 'c1-a', './:5']), /could not be shown/);
   fails(ltz(['show', S, 'u1', '1', 'c1-a', '/:1']), /could not be shown/);
   note('wrong because I think so.');
