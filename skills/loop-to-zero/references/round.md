@@ -231,8 +231,8 @@ the next round (or wait; see "Blocked only by what a re-read can't clear" above)
 measure.
 
 A reader's range dropped with the owner's approval (queue state `dropped-by-owner`, with the decision id, `P-n`) means the
-pass was not full depth, so it cannot close the unit, unless reruns read the whole dropped tail before any of the
-unit's items is edited (`scripts/README.md`, "Re-runs and supplementary reads").
+pass was not full depth, so it cannot close the unit, unless reruns read the whole dropped tail before step 3's
+spot-check draw (one per round: `spotcheck` refuses a second), and so before any of the unit's items is edited (`scripts/README.md`, "Re-runs and supplementary reads").
 
 ## Between rounds only
 - **Change modes only between rounds:** readers, concurrency, a stand-in for an external reviewer, canaries,
@@ -325,7 +325,9 @@ There are two exceptions mid-round:
 - **What a miss shows.** A reader who misses a canary gets a supplementary read of its whole range (its slot's FROM to TO, short of any tail the owner dropped) by a fresh reader of the round's kind,
   as for cites trimmed to pass the check, before the pass counts. The rerun carries no canaries (`canary plan` runs once, before
   the reading starts); its spot-checks check it (step 3). If its misses are in late windows only (it is tiring), also
-  shorten the chunks from the next round's snapshot (`snapshot --chunk-size`), and say so in the report.
+  shorten the chunks from the next round's snapshot (`snapshot --chunk-size`), and say so in the report. A canary
+  with no line in the reader's file (`record`'s "canary not judged") counts as a miss in a range the reader covered;
+  one in a tail the owner dropped is not scored.
 
 ## The remaining-wrongs estimate
 `record` estimates how many wrongs each chunk still holds, from the overlap of its two readers (the Chapman
