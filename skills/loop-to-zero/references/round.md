@@ -195,13 +195,13 @@ closed status `loop.md` kept for it ("was <status>", carried forward from `close
 statuses" does for an override's close), or to `closed-leads-pending` again, with the same "was" status, if a lead logged since
 round F's snapshot is still open. What "Blocked only by what a re-read can't clear" waits on (such as a `pending-owner` verdict round F records
 that blocks a close, an open defect when `defectsBlock` is set, or an owner question holding drafted fixes) keeps
-the unit in `final-check` until the owner answers. If round F confirmed any wrong in text the closing pass read (other than an "evidence moved" one, or a "missing ruling" one that a ruling given or amended, or a question answered, after the close made wrong: report those apart; and other than one on an item the closing count already holds, such as a known wrong's: "Known wrongs", below), the unit is reported with its adjusted closing
-count (`<closing count> (adj <closing count + n>, fixed in the final check, <date>)`), never as a clean zero. A `closed-known-wrongs` unit whose
+the unit in `final-check` until the owner answers. If round F finds any wrong in text the closing pass read that the pin the unit closed at refutes under the bar of its close (other than one on an item the closing count already holds, such as a known wrong's: "Known wrongs", below), the unit is reported with its adjusted closing
+count (`<closing count> (adj <closing count + n>, found in the final check, <date>)`), never as a clean zero; report apart each wrong it confirms that this test leaves out. A `closed-known-wrongs` unit whose
 known wrongs are all fixed or found no longer wrong stays `closed-known-wrongs`, with `loop.md` noting "known wrongs
 fixed or found no longer wrong in the final check (date)". If a known wrong that is still wrong remains unfixed, follow SKILL.md's "Owner overrides" (one challenge, the owner's choice).
 - **Round F needs readers only for a dropped range** from `S/known-wrongs.txt`, or for `evidence-moved` leads: queue just the chunks that cover them (a dropped range by its first and last item ids, not its old positions),
   read in the loop's reader mode even where another reader read it (`ltz queue <S> <unit> <F> init --opaque --per-chunk <readers per chunk> --chunks <chunk names, such as c2,c3>`; with neither a dropped range nor an `evidence-moved` lead, `init` alone writes an empty
-  queue). Other `wrong` leads, unless a reader marks them, are confirmed by you (`foundBy: "sweep"` or `"spot-check"`, or `"audit"` for a lead from an outside review). If the pin moved since the unit closed, count each wrong round F confirms by the two-pin test in "Reopening a closed unit for the move" (below), whether or not the owner reopened the unit for the move. A `revert` lead is applied as a revert (`references/fixing.md`, "Reverting", steps 1 to 4), never itself entered in `confirmed.json`, and adjusts no closing count: the earlier round whose wrong it overturns is written as adjusted (`references/learning.md`, "Counting"), unless that round is the closing pass (a unit closed with known wrongs or by a stopping rule), whose count stays as it was. A `stale` lead is applied as the dependent's edit (`references/fixing.md`, "3. Dependents"), never itself entered in `confirmed.json`, and adjusts no count. An `add` lead is made as an edit the owner's answer calls for, likewise never entered in `confirmed.json` and adjusting no count. A `re-judge` lead is judged with the confirm checks: an ok it overturns is then handled as a `wrong` lead, and a wrong it overturns as a `revert` lead. `ltz record` accepts a `final-check`
+  queue). Other `wrong` leads, unless a reader marks them, are confirmed by you (`foundBy: "sweep"` or `"spot-check"`, or `"audit"` for a lead from an outside review). If the pin moved since the unit closed, count each wrong round F confirms by the two-pin test in "Reopening a closed unit for the move" (below), whether or not the owner reopened the unit for the move. A `wrong` or `re-judge` lead whose item the pin the unit closed at refutes, but the current pin does not, takes no edit, and step 8 counts it. A `revert` lead is applied as a revert (`references/fixing.md`, "Reverting", steps 1 to 4), never itself entered in `confirmed.json`, and adjusts no closing count: the earlier round whose wrong it overturns is written as adjusted (`references/learning.md`, "Counting"), unless that round is the closing pass (a unit closed with known wrongs or by a stopping rule), whose count stays as it was. A `stale` lead is applied as the dependent's edit (`references/fixing.md`, "3. Dependents"), never itself entered in `confirmed.json`, and adjusts no count. An `add` lead is made as an edit the owner's answer calls for, likewise never entered in `confirmed.json` and adjusting no count. A `re-judge` lead is judged with the confirm checks: an ok it overturns is then handled as a `wrong` lead, and a wrong it overturns as a `revert` lead. `ltz record` accepts a `final-check`
   unit with chunks left unqueued, and reports them as not read.
 - **Known wrongs** from `S/known-wrongs.txt` are not confirmed again in round F: they stay confirmed in the round
   that closed with them, and a lead that restates one is settled with it, not confirmed again. Draft the fix now
@@ -256,7 +256,7 @@ During discovery, read "between rounds" here as "between passes".
   floor: a logged search can miss new code (a path built at run time), so read the diff itself and add any item
   whose claim it touches. Take that reach to the owner with the options (move now, at a
   unit's close, or not), and move only on their answer. Set it to a tag or commit, never a branch name (`snapshot` records the commit it resolves to). `reach` needs a single git evidence source: with folder or several sources, build the same three groups by hand from a diff of the old and new evidence (for the logged searches, run `ltz searches <S> --rounds all --at-current` on a scratch copy of the state folder whose `config.json` points at the new evidence), and pin a new folder by its sha256. Closed units stay closed at the pin they closed at (write it on `loop.md`'s Units
-  line), and their reach runs from that pin, or from the pin of a later "checked at <pin>, round F" note on that line (when
+  line; a unit in `final-check` counts as closed here), and their reach runs from that pin, or from the pin of a later "checked at <pin>, round F" note on that line (when
   it is not the current one, run `ltz reach` on a scratch copy of
   the state folder whose `config.json` pins it), and count in any item a later round F edited at another pin; tell the owner how many of their items the move reaches, and ask whether to reopen them.
   Re-check earlier fixes' bounds at the new pin with `ltz searches <S> --rounds all --at-current` (and on
@@ -276,9 +276,9 @@ During discovery, read "between rounds" here as "between passes".
     reached items in `closed-unit-leads.txt` (kind `evidence-moved`; in place of a refuter, the decision id and
     what reached the item: a changed file it cites, the search whose hits changed, the diff lines that touch its
     claim, or "counted in"; a universal item you cleared by hand is not logged), which makes the unit `closed-leads-pending`. Round F queues readers only for
-    the chunks holding those items (`--chunks`), read at the new pin. A wrong it confirms that only the new pin refutes
-    is fixed with origin "evidence moved" and does not adjust the unit's closing count: that count was true at its
-    pin. A wrong the old pin also refutes adjusts it only as step 8 says. The
+    the chunks holding those items (`--chunks`), read at the new pin. A wrong it confirms that the pin the unit closed at does not refute
+    adjusts no closing count (that count was true at its pin; the wrong's origin: `references/learning.md`, "The
+    retro"), and one that pin refutes adjusts it as step 8 says. The
     check runs when leads' final targeted check does (after every unit closes) unless the owner asks for it
     sooner, and then only between rounds of the open units. The Units line keeps the old pin and adds "checked at
     <new pin>, round F".
@@ -318,7 +318,7 @@ There are two exceptions mid-round:
 
 ## Canaries (planted test items)
 - **What they are.** The writer writes them in a file and adds them with `ltz canary add <S> <unit> <R> --from
-  <file>`. They are known-wrong items, with the wrong varied in kind and class, plus known-ok tricky items. They are shown only inside readers' windows.
+  <file>`. They are known-wrong items, with the wrong varied in kind and class, plus known-ok tricky items. They are shown only inside readers' windows. After a pin move, re-check at the new pin each canary whose cited lines the move changed, before the next `canary plan`, and delete from `S/canaries.jsonl` one that is no longer what it was written as.
 - **What must never happen.** They are never written into the items or the evidence. If `S/` is
   under version control, `canaries.jsonl`, every `canary-plan.json` and `canaries-src/` go in its `.gitignore`,
   with the readers' `scratch/` folders (probe copies of the code); `ltz canary gitignore` checks the file.
