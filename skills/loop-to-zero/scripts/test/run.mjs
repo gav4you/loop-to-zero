@@ -826,6 +826,14 @@ test('record: a wrong may name a cited file its reader could not show at all (mi
   fails(ltz(['show', S, 'u1', '1', 'c1-a', 'src/billing.js:999']), /could not be shown/);
   note('C1: src/billing.js:999 is past the end of the file');
   fails(rec(), /c1-a: A02 .*src\/billing\.js:999/, 'a file that exists: its lines can be shown, so a line past its end is no refuter');
+  // A key the file lacks: the lines shown where it would be are the refuter.
+  fails(ltz(['show', S, 'u1', '1', 'c1-a', 'config/nested.yml#client.port']), /could not be shown/);
+  note('C1: config/nested.yml#client.port is not in the file');
+  fails(rec(), /c1-a: A02 .*names no file:line/, 'the missing key alone names no line');
+  note('C1: config/nested.yml:7-8, the client block, holds no port key');
+  fails(rec(), /c1-a: A02 .*config\/nested\.yml:7-8/, 'control: lines not shown');
+  passes(ltz(['show', S, 'u1', '1', 'c1-a', 'config/nested.yml:7-8']));
+  passes(rec(), 'the lines shown where the key would be');
   fails(ltz(['show', S, 'u1', '1', 'c1-a', '../outside.js:1']), /could not be shown/);
   ok(rjl(path.join(RD(S), 'render-c1-a.jsonl')).some((e) => e.t === 'cite' && e.status === 'bad-path'), 'logged as bad-path');
   note('C1: ../outside.js:1 is a path render refuses');

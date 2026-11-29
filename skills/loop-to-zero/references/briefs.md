@@ -106,7 +106,7 @@ refutes its wording), note it in {SCRATCH}rulings.md, and go back to reading."}
 {S}/{UNIT}/r{R}/agent-{SLOT}.jsonl. After each window, APPEND one JSON line per item, in list order:
 Before citing a refuter you found by searching, show it with {SHOW_CMD}: a cite you never rendered is refused.
 {"unit":"{UNIT}","id":"…","verdict":"ok"|"wrong","class":["<class>", …],"note":"<why; a wrong names the
-refuting file:line at the pin (a vague relation: the link line you found, or the cited lines showing none; a cited file `render` can't show at all, missing at the pin or outside every source or a path it refuses: that cite)>","cites":["path:line", …]}
+refuting file:line at the pin (a vague relation: the link line you found, or the cited lines showing none; a cited file `render` can't show at all, missing at the pin or outside every source or a path it refuses: that cite; a key, heading or line a cited file lacks: the lines of that file you showed where it would be)>","cites":["path:line", …]}
 `cites` lists every line your verdict rests on: the item's cites you read, and any line you showed.
 List every class that applies, the first as classes.md's "When two classes fit" says.
 An item its own text refutes (its figures disagree: parts that don't add up to its total, a share that doesn't
@@ -219,7 +219,7 @@ Reply with the path, the counts, and one line per wrong.
    **When a check fails** (one rule; never fill an item by hand):
    - **A range left incomplete** (a limit, or the reader stopped early): continue that reader from its resume
      position (after a limit, once the wait is over: `references/queue-and-outages.md`, "Limits and credits"). A tail the owner dropped is not continued (`references/round.md`, step 8).
-   - **A reader's cites never rendered** (listed in its `cites`, or named as a wrong's refuter in its note, but not in its render log), or a render command that errored:
+   - **A reader's cites never rendered** (listed in its `cites`, or named as a wrong's refuter in its note, but not in its render log; or a wrong whose note names no line `record` accepts), or a render command that errored:
      re-run the windows holding those items with a fresh reader of the round's kind (`references/queue-and-outages.md`,
      "When a fresh launch is allowed"). A cite whose file `render` can't show at all (the three kinds above, its path holding a letter or digit) is not this case: it is
      logged as an attempt and may be cited. For one unrendered
@@ -235,7 +235,8 @@ Reply with the path, the counts, and one line per wrong.
      checked") gets a supplementary read of the ranges it names before acceptance, or of its whole range
      (its slot's FROM to TO, short of any tail the owner dropped) when it names no positions.
    - **After any re-run or supplementary read,** `record` takes the re-run's lines in place of the parent's for
-     that range, so run the confirm checks on any wrong the parent marked there that the re-run doesn't mark.
+     that range, so run the confirm checks on any wrong the parent marked there that the re-run doesn't mark, and the ruled-wording
+     check (below) on any "ruled:" ok the parent wrote there that the re-run doesn't repeat.
      Record the real ones as `foundBy: "spot-check"`, and note the others in `retro.md` (`references/fixing.md`, "The confirm checks") as that
      reader's false alarms, not in `rejected`: `record` no longer holds them. None is lost.
    - **A stricter standard one reader applies** enters the bar only as `references/learning.md` says (from
@@ -250,7 +251,7 @@ Reply with the path, the counts, and one line per wrong.
      ruled wording; `references/fixing.md`).
    - **Ruled wording.** Every ok (a reader's or a fix checker's) whose note starts "ruled:" and names a differing file:line is checked at the
      evidence. If the evidence refutes the approved wording, record it in `pending` (`ruled-wording`, with the
-     question "amend <ruling>?"; a fix checker's ok on another unit's item only gets that question, in
+     question "amend <ruling>?"; a fix checker's ok on another unit's item, a closed unit's included, only gets that question, in
      `S/owner-questions.md`, since `pending` holds this round's items), unless the ruling's entry records that the owner kept it after that question:
      then list it in `confirmed.json`'s `ruledKept` (`{"id", "ruling"}`), unless the id is also in the wrongs,
      `pending`, `defects`, `withdrawn`, `outsideBar` or `restated` (a `rejected` entry for the other reader's wrong is no bar; otherwise leave it out; its warning is expected).
@@ -262,13 +263,14 @@ Reply with the path, the counts, and one line per wrong.
      Readers mark ruled wording ok, so this is how it surfaces. `ltz record` lists them as `ruledOks` and warns about
      any neither pending as `ruled-wording` nor in `ruledKept` under that ruling. If the owner then amends the ruling, the item is a wrong of
      the round in which the amendment lands (`foundBy: "spot-check"`, unless its `pending` entry kept another; in text a fix wrote that round, that point is fixed
-     in a follow-up and adds nothing to the count), or a lead if its unit is
+     in a follow-up and adds nothing to the count), in another open unit a find handled like a sweep hit there
+     (SKILL.md, "Cross-unit effects"), or a lead if its unit is
      closed (a unit in `final-check` too, for an item its round F does not hold in `pending`: SKILL.md, "Cross-unit
      effects", and `references/round.md`, "Blocked only by what a re-read can't clear"). A ruled ok whose approved wording the evidence doesn't refute
      stays ok: its `record` warning stays too, and blocks nothing.
    - `confirmed.json` may be drafted while readers are still reading; run `record` only after the reading is done.
      A wrong confirmed before every reader of its chunk is done stays provisional: re-run the history check
-     against the other reader's line when it arrives.
+     against the other reader's line when it arrives, or when a re-run's line replaces it.
    - List every reader wrong you don't confirm in `rejected`, with its reason and the file:line that answers it
      (`references/fixing.md`, "The confirm checks").
    - Write `confirmed.json` and run `ltz record`: once its checks pass it scores the canaries. Give a reader that
