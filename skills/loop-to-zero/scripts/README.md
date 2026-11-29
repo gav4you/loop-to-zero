@@ -515,7 +515,8 @@ check) runs round F with readers only for the chunks covering a dropped range fr
 read that file. `wrong` leads that no reader marks (every one, in a chunk no reader reads) are confirmed by the
 writer, with a `foundBy`;
 `re-judge` leads are judged by the writer and then handled as `wrong` or `revert` leads; `revert` leads are
-applied as reverts, and `stale` leads as the dependent's edit, never themselves entered in `confirmed.json`. A round-F
+applied as reverts, `stale` leads as the dependent's edit, and `add` leads as the item the owner approved, never
+themselves entered in `confirmed.json`. A round-F
 reader's wrong that restates a known wrong that is still wrong, or such a lead's flaw, goes in `confirmed.json`'s `restated` list
 (`references/round.md`, step 8).
 - **`queue init`** accepts a subset of the chunks (`--pairs` naming only some, or `--opaque --chunks`),

@@ -450,8 +450,8 @@ readers per chunk or concurrency.
   leaves the `knownInstances` it entered as that finding (what a pattern then needs: `references/fixing.md`, "1. Sweep").
 - **A finding that maps to no item** (a missing control, a gap no item covers) is not a wrong. Put it in
   `S/defects.md` if the evidence falls short, under the unit whose items cover its area (ask the owner when no unit
-  clearly does: the unit decides which close it can block), or in `S/owner-questions.md` if it asks for a new item. Never add
-  items unasked.
+  clearly does: the unit decides which close it can block), or in `S/owner-questions.md` if it asks for a new item (one approved for a closed unit is an `add` lead:
+  `references/state-template.md`). Never add items unasked.
 
 ## The decision log (the master copy of rulings)
 - Put the log where question 9 decided (the recommendation: the project's own log if it has one, otherwise
