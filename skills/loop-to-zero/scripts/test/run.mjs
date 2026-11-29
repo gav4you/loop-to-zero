@@ -2761,6 +2761,105 @@ test('diffcheck: entries another round logged for a unit before that unit\'s sna
   wjl(path.join(RD(S2, 'u3', 2), 'fixlog.jsonl'), [fl('C01', 'title', 'the third one, edited by a u1 sweep', 'login calls only the third one')]);
   fails(ltz(['diffcheck', S2, 'u3', '2']), /FLAG: C01\.title: changed clause holds universal word\(s\) "only" with no fixlog "search" \+ "hits"/, 'the old search clears nothing');
 });
+/** crossS's units, with u1/r1's fixlog holding these rows when u3 r1 is snapshotted. */
+function crossAfter(rows) {
+  const S = makeS({
+    items: [...ITEMS, { id: 'C01', unit: 'u3', title: 'third one', plan: 'keep', reason: 'r', cites: [] }, { id: 'C02', unit: 'u3', title: 'third two', plan: 'keep', reason: 'r', cites: [] }],
+    config: { units: { u1: { status: 'open', itemFiles: ['docs/spec.md'] }, u2: { status: 'closed', itemFiles: ['docs/closed.md'] }, u3: { status: 'open', itemFiles: [] } } },
+  });
+  snap(S);
+  fixlog(S, rows);
+  passes(ltz(['snapshot', S, 'u3', '1']));
+  return S;
+}
+const appendFl = (S, row) => fs.appendFileSync(path.join(RD(S), 'fixlog.jsonl'), JSON.stringify(row) + '\n');
+/** u1 logs C01 "third one" -> "the third one, step one" for u3 in r1 and back in r2, then u3 r2 is snapshotted. */
+function crossCycle() {
+  const S = crossS();
+  setItems(S, [['C01', 'title', 'the third one, step one']]);
+  fixlog(S, [fl('C01', 'title', 'third one', 'the third one, step one', { unit: 'u3' })]);
+  passes(ltz(['snapshot', S, 'u1', '2', '--chunk-size', '6']), 'u1 r2');
+  setItems(S, [['C01', 'title', 'third one']]);
+  wjl(path.join(RD(S, 'u1', 2), 'fixlog.jsonl'), [fl('C01', 'title', 'the third one, step one', 'third one', { unit: 'u3' })]);
+  passes(ltz(['snapshot', S, 'u3', '2']), 'u3 r2');
+  return S;
+}
+test('diffcheck: the entries another round logged for a unit after its snapshot are told apart by content, not line (fixlog-marks.json)', () => {
+  const edit = fl('C01', 'title', 'third one', 'the third one, edited by a u1 sweep', { unit: 'u3' });
+  const S1 = crossAfter([]);
+  setItems(S1, [['C01', 'title', edit.new]]);
+  appendFl(S1, edit);
+  passes(ltz(['diffcheck', S1, 'u3', '1']), 'appended to a fixlog that was empty at the snapshot');
+  const S2 = crossAfter([fl('A01', 'plan', 'keep as is', 'kept')]);
+  setItems(S2, [['C01', 'title', edit.new]]);
+  appendFl(S2, edit);
+  passes(ltz(['diffcheck', S2, 'u3', '1']), 'appended to a fixlog that held an entry at the snapshot');
+  // An entry dropped (a revert to the snapshot value), then this one added on a line the fixlog had then.
+  const S3 = crossAfter([fl('A01', 'plan', 'keep as is', 'kept'), fl('A02', 'plan', 'keep as is', 'kept')]);
+  setItems(S3, [['C01', 'title', edit.new]]);
+  fixlog(S3, [fl('A02', 'plan', 'keep as is', 'kept'), edit]);
+  passes(ltz(['diffcheck', S3, 'u3', '1']), 'an entry dropped, then one added');
+  fixlog(S3, [fl('A02', 'plan', 'keep as is', 'kept')]);
+  fails(ltz(['diffcheck', S3, 'u3', '1']), /C01\.title changed .*but is not in fixlog\.jsonl/, 'control: unlogged');
+  // An entry logged before the snapshot stays old when amended later (a search field a diffcheck asked for).
+  const S4 = crossCycle();
+  fixlog(S4, [fl('C01', 'title', 'third one', 'the third one, step one', { unit: 'u3', blindSpots: 'names built at run time' })]);
+  setItems(S4, [['C01', 'title', 'the third one, step one']]);
+  fails(ltz(['diffcheck', S4, 'u3', '2']), /C01\.title changed .*but is not in fixlog\.jsonl/, 'an amended old entry explains nothing');
+  // Each recorded entry stands for one logged entry: the same edit logged again after the snapshot is new.
+  const S5 = crossS();
+  setItems(S5, [['C01', 'title', 'third one']]);
+  fixlog(S5, [fl('C01', 'title', 'third one', 'the third one, step one', { unit: 'u3' }), fl('C01', 'title', 'the third one, step one', 'third one', { unit: 'u3' })]);
+  passes(ltz(['snapshot', S5, 'u3', '2']), 'u3 r2 after a cycle in one fixlog');
+  setItems(S5, [['C01', 'title', 'the third one, step one']]);
+  fails(ltz(['diffcheck', S5, 'u3', '2']), /C01\.title changed .*but is not in fixlog\.jsonl/, 'control: unlogged');
+  appendFl(S5, fl('C01', 'title', 'third one', 'the third one, step one', { unit: 'u3' }));
+  passes(ltz(['diffcheck', S5, 'u3', '2']), 'the same edit logged again after the snapshot');
+});
+test('diffcheck: a missing or older fixlog-marks.json counts every entry, with a warning; an unreadable one fails', () => {
+  const S = crossCycle();
+  setItems(S, [['C01', 'title', 'the third one, step one']]);
+  const mp = path.join(RD(S, 'u3', 2), 'fixlog-marks.json');
+  fails(ltz(['diffcheck', S, 'u3', '2']), /C01\.title changed .*but is not in fixlog\.jsonl/, 'with the marks');
+  const keep = fs.readFileSync(mp, 'utf8');
+  fs.rmSync(mp);
+  const r = passes(ltz(['diffcheck', S, 'u3', '2']), 'missing');
+  ok(/u3\/r2 has no fixlog-marks\.json/.test(r.out) && /u1\/r1, u1\/r2/.test(r.out), r.out);
+  fs.writeFileSync(mp, JSON.stringify({ 'u1/r1': 2, 'u1/r2': 2 }));
+  const r2 = passes(ltz(['diffcheck', S, 'u3', '2']), 'line counts');
+  ok(/older format/.test(r2.out) && /u1\/r1, u1\/r2/.test(r2.out), r2.out);
+  fs.writeFileSync(mp, '{"u1/r1": 2,');
+  fails(ltz(['diffcheck', S, 'u3', '2']), /fixlog-marks\.json .*is not valid JSON/, 'unparsable');
+  for (const bad of ['null', '[]', '{"u1/r1": "x"}', '{"u1/r1": [1]}']) {
+    fs.writeFileSync(mp, bad);
+    fails(ltz(['diffcheck', S, 'u3', '2']), /fixlog-marks\.json is not in its format/, `wrong shape: ${bad}`);
+  }
+  fs.writeFileSync(mp, keep);
+  fails(ltz(['diffcheck', S, 'u3', '2']), /C01\.title changed .*but is not in fixlog\.jsonl/, 'control: restored');
+  // No warning when no entry is counted that way.
+  const S2 = crossS();
+  fs.rmSync(path.join(RD(S2, 'u3', 1), 'fixlog-marks.json'));
+  const r3 = passes(ltz(['diffcheck', S2, 'u3', '1']));
+  ok(!/fixlog-marks/.test(r3.out), r3.out);
+});
+test('diffcheck: a later edit to a field another round edited is logged from the value found; a return to the snapshot value has no entry', () => {
+  const S = crossS();
+  const own = path.join(RD(S, 'u3', 1), 'fixlog.jsonl');
+  const ax = fl('C01', 'title', 'third one', 'the third one, X');
+  const bc = fl('C01', 'title', 'the third one, B', 'the third one, C');
+  const xb = fl('C01', 'title', 'the third one, X', 'the third one, B', { unit: 'u3' });
+  setItems(S, [['C01', 'title', bc.new]]);
+  wjl(own, [ax, bc]);
+  fixlog(S, [xb]);
+  passes(ltz(['diffcheck', S, 'u3', '1']), 'u3 A->X, u1 X->B, u3 B->C');
+  passes(ltz(['flips', S, 'u3']), 'no flip');
+  // u1 edits C02 for u3, then u3 sets it back to its snapshot value: no entry.
+  const back = fl('C02', 'title', 'third two', 'the third two, by u1', { unit: 'u3' });
+  fixlog(S, [xb, back]);
+  passes(ltz(['diffcheck', S, 'u3', '1']), 'the return, unlogged');
+  wjl(own, [ax, bc, fl('C02', 'title', back.new, 'third two')]);
+  fails(ltz(['diffcheck', S, 'u3', '1']), /C02 is in fixlog\.jsonl but did not change/, 'control: the return logged');
+});
 test('diffcheck: a cross-unit edit to a unit with no snapshot is refused', () => {
   const S = makeS({
     items: [...ITEMS, { id: 'C01', unit: 'u3', title: 'third one', plan: 'keep', reason: 'r', cites: [] }],

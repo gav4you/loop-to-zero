@@ -85,6 +85,14 @@ export function sha256FileLf(p) {
   return crypto.createHash('sha256').update(Buffer.from(fs.readFileSync(p).toString('latin1').replace(/\r\n/g, '\n'), 'latin1')).digest('hex');
 }
 
+/**
+ * A fixlog entry's edit as a hash: the sha256 of [id, field, old, new] in canonical JSON. A line amended later
+ * (a search added, say) keeps its key. (scripts/README.md, "File formats", r<R>/fixlog-marks.json.)
+ */
+export function entryKey(e) {
+  return crypto.createHash('sha256').update(canon([e.id, e.field, e.old ?? null, e.new ?? null])).digest('hex');
+}
+
 /** Canonical JSON: object keys sorted recursively, so equal values compare equal. */
 export function canon(v) {
   if (v === undefined) return 'undefined';

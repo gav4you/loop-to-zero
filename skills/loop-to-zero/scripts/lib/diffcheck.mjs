@@ -1,7 +1,8 @@
-// diffcheck <S> <unit> <R>: the change set must equal fixlog.jsonl, and changed text is checked.
+// diffcheck <S> <unit> <R>: the change set must equal fixlog.jsonl (with the entries other rounds logged for this unit
+// after its snapshot), and changed text is checked.
 import fs from 'node:fs';
 import path from 'node:path';
-import { readJsonl, canon, listRounds, LtzError } from './util.mjs';
+import { readJsonl, readJson, canon, listRounds, entryKey, fail, LtzError } from './util.mjs';
 import { PinScanner, isStructuredSearch, scopeTextProblem, textOf, judgedShapeProblem, compareJudged, notTextWarning } from './searchverify.mjs';
 import { loadConfig, requireUnit, requireRoundDir, verifySnapshot, loadSnapshot, loadItems, loadCanaries, checkItems } from './state.mjs';
 import { addedUniversals, newClosedLists, shapeFlags, universalClauses } from './textchecks.mjs';
@@ -109,22 +110,50 @@ export function diffcheck({ S, unit, R, verifySearches = true }) {
         if (path.resolve(r.dir) === here) continue;
         const p = path.join(r.dir, 'fixlog.jsonl');
         if (!fs.existsSync(p)) continue;
-        for (const x of readJsonl(p, { what: p }).rows) if (x.obj && x.obj.unit === U) out.push({ ...x.obj, lineNo: x.lineNo, src: `${u2}/${r.name}` });
+        for (const x of readJsonl(p, { what: p }).rows) if (x.obj && x.obj.unit === U) out.push({ ...x.obj, lineNo: x.lineNo, src: `${u2}/${r.name}`, key: entryKey(x.obj) });
       }
     }
     return out;
   };
   // Edits other rounds made in this unit after its snapshot, logged for it ("unit": this unit), explain its changes
-  // too. The snapshot's fixlog-marks.json gives each fixlog's length when it was taken; lines past that are new. (A
-  // snapshot taken before the marks existed has none: every such entry is then a candidate.)
+  // too. fixlog-marks.json holds each fixlog's entries at the snapshot (scripts/README.md, "File formats"): an entry
+  // is new when no recorded one is left to match it, each recorded entry matching one.
+  const roundName = `${unit}/${path.basename(rd)}`;
   const marksP = path.join(rd, 'fixlog-marks.json');
-  let marks = null;
-  if (fs.existsSync(marksP)) {
-    try { marks = JSON.parse(fs.readFileSync(marksP, 'utf8')); } catch { marks = null; }
+  const hasMarks = fs.existsSync(marksP);
+  const marks = hasMarks ? readJson(marksP, `${roundName}/fixlog-marks.json`) : null;
+  if (hasMarks) {
+    const isList = (v) => Array.isArray(v) && v.every((k) => typeof k === 'string');
+    if (marks === null || typeof marks !== 'object' || Array.isArray(marks) || !Object.values(marks).every((v) => typeof v === 'number' || isList(v))) {
+      fail(`${roundName}/fixlog-marks.json is not in its format: {"<unit>/r<N>": ["<entry hash>", ...]} (scripts/README.md, "File formats")`);
+    }
   }
-  const sinceSnapshot = (e) => !marks || typeof marks[e.src] !== 'number' || e.lineNo > marks[e.src];
+  const left = new Map(); // fixlog -> Map(entry key -> recorded entries not yet matched)
+  for (const [src, v] of Object.entries(marks || {})) {
+    if (!Array.isArray(v)) continue;
+    const m = new Map();
+    for (const k of v) m.set(k, (m.get(k) || 0) + 1);
+    left.set(src, m);
+  }
+  const unmarked = new Set(); // fixlogs with no recorded entries to match against (marks missing, or a line count)
+  const sinceSnapshot = (e) => {
+    if (!hasMarks || typeof marks[e.src] === 'number') {
+      unmarked.add(e.src);
+      return true;
+    }
+    const m = left.get(e.src);
+    const k = m ? m.get(e.key) || 0 : 0;
+    if (k) m.set(e.key, k - 1);
+    return !k;
+  };
   const intoHere = new Map();
   for (const e of taggedElsewhere(unit)) if (sinceSnapshot(e)) add(intoHere, e);
+  if (unmarked.size) {
+    const list = [...unmarked].join(', ');
+    warnings.push(!hasMarks
+      ? `${roundName} has no fixlog-marks.json (snapshotted before it existed), so every entry another round logged for ${unit} counts as made after the snapshot: ${list}`
+      : `${roundName}/fixlog-marks.json holds a line count (an older format) for ${list}, so every entry those fixlogs hold for ${unit} counts as made after the snapshot`);
+  }
 
   for (const [id, fields] of changed) {
     for (const [f, d] of fields) {

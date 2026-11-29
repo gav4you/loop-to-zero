@@ -155,7 +155,8 @@ queue <S> <unit> <R> status
   diffcheck: `diffcheck <S> <unit> <R> [--verify-searches|--no-verify-searches]
   Compare r<R>/snapshot.jsonl with S/items.jsonl field by field; the changed set must equal
   r<R>/fixlog.jsonl ({id, field, old, new, unit?, search?, hits?, judged?, blindSpots?,
-  scopeNote?, scopeText?, ruling?, basis?, source?}). A changed field of an item whose "type" is
+  scopeNote?, scopeText?, ruling?, basis?, source?}), apart from changes other rounds logged for this
+  unit after the snapshot (scripts/README.md, "The diff check"). A changed field of an item whose "type" is
   "requirement" needs, on each entry, "basis": "copying-error" with a non-empty "source" (the
   file:line it copies) or a "ruling"; otherwise it is a PROBLEM (a requirement the evidence does not
   meet is a defect, not a fix). An entry for another unit's item needs "unit": "<that unit>";
