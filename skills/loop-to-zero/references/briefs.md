@@ -235,10 +235,11 @@ Reply with the path, the counts, and one line per wrong.
      checked") gets a supplementary read of the ranges it names before acceptance, or of its whole range
      (its slot's FROM to TO, short of any tail the owner dropped) when it names no positions.
    - **After any re-run or supplementary read,** `record` takes the re-run's lines in place of the parent's for
-     that range, so run the confirm checks on any wrong the parent marked there that the re-run doesn't mark, and the ruled-wording
-     check (below) on any "ruled:" ok the parent wrote there that the re-run doesn't repeat.
+     that range, so run the confirm checks on any wrong the parent marked there that the re-run doesn't mark.
      Record the real ones as `foundBy: "spot-check"`, and note the others in `retro.md` (`references/fixing.md`, "The confirm checks") as that
-     reader's false alarms, not in `rejected`: `record` no longer holds them. None is lost.
+     reader's false alarms, not in `rejected`: `record` no longer holds them. None is lost. Run the ruled-wording check
+     (below) too on any "ruled:" ok the parent wrote there that the re-run doesn't repeat; under a kept ruling it needs no
+     `ruledKept` entry, since `record` no longer reads that line.
    - **A stricter standard one reader applies** enters the bar only as `references/learning.md` says (from
      "Changing the bar's wording" to the class found mid-pass). Meanwhile its wrongs go through the confirm
      checks (`references/fixing.md`) like any other.

@@ -128,7 +128,8 @@ only a closing count keeps the bar of its close.
      the pin below doesn't refute the item even under today's bar); evidence moved (the owner moved the pin and only the new evidence
      refutes the item: the pin in the `pin.json` of the last round that judged that text ok (for a fix's text no
      round has read since, the fix's own round) doesn't refute it; such a wrong adjusts no
-     earlier round's count and is no miss of an earlier reading (an earlier round's reader's, an earlier pass's or the fix checker's): it
+     earlier round's count (a closed unit's closing count, and its closing pass's miss, go by `references/round.md`,
+     step 8) and is no miss of an earlier reading (an earlier round's reader's, an earlier pass's or the fix checker's): it
      writes no lesson for those and no `judgments.jsonl` line (the earlier verdict was right at its pin), is left out of
      the estimate's calibration (step 3), and does not count toward the escalation trigger;
      `references/round.md`, "Between rounds only"). A verdict of yours later overturned is "writer misjudgment"; when

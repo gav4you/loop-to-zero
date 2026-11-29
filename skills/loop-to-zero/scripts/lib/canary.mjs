@@ -8,7 +8,7 @@ import { fail, readJsonl, readJson, appendJsonl, writeJson, parsePosInt, prng, h
 import { loadConfig, requireUnit, requireRoundDir, loadItems, loadSnapshot, loadCanaries, checkItems } from './state.mjs';
 import { sourceBases } from './sources.mjs';
 
-const META = ['kind'];
+const META = ['kind', 'retired'];
 
 // Canaries must never be committed: a reader that can see them (in a repo's history) is no
 // longer blind to them. These lines go in S/.gitignore when S/ is under git.
@@ -309,7 +309,8 @@ export function plan({ S, unit, R, perSlot, seed }) {
   const qP = path.join(rd, 'queue.json');
   if (!fs.existsSync(qP)) fail('canary plan needs queue.json for the slots and their ranges (run queue init first)');
   const q = readJson(qP, 'queue.json');
-  const pool = loadCanaries(S).filter((c) => c.unit === unit);
+  // A retired canary (no longer what it was written as, after a pin move) is planted no more.
+  const pool = loadCanaries(S).filter((c) => c.unit === unit && c.retired !== true);
   if (pool.length < K) fail(`only ${pool.length} canaries for unit ${unit} in S/canaries.jsonl; --per-slot ${K} needs at least ${K}`);
   const out = {};
   for (const s of q.slots) {

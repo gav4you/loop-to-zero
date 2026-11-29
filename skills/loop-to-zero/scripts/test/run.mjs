@@ -1324,6 +1324,17 @@ test('canary plan: K per slot, inside each range, deterministic by seed', () => 
     fails(ltz(['canary', 'plan', S, 'u1', '1', '--per-slot', '2', '--seed', '7']), /already exists/);
   }
   eq(plans[0], plans[1], 'same seed -> same plan');
+  // A retired canary is planted no more; the rounds that planted it still render it, without the field.
+  const S2 = makeS();
+  snap(S2);
+  wjl(path.join(S2, 'canaries.jsonl'), [{ ...CANARIES[0], retired: true }, CANARIES[1]]);
+  passes(ltz(['queue', S2, 'u1', '1', 'init', '--pairs', 'c1=c1-a,c1-b', 'c2=c2-a,c2-b']));
+  fails(ltz(['canary', 'plan', S2, 'u1', '1', '--per-slot', '2', '--seed', '7']), /only 1 canaries for unit u1/, 'the retired one is not in the pool');
+  passes(ltz(['canary', 'plan', S2, 'u1', '1', '--per-slot', '1', '--seed', '7']));
+  ok(Object.values(rj(path.join(RD(S2), 'canary-plan.json'))).every((l) => l.every((e) => e.canaryId === 'A14')), 'only the live one is planted');
+  wj(path.join(RD(S2), 'canary-plan.json'), { 'c1-a': [{ canaryId: 'A13', atPosition: 2 }] });
+  passes(ltz(['render', S2, 'u1', '1', 'c1-a', '1', '3']), 'a plan that names a retired canary still renders');
+  ok(!/retired/.test(fs.readFileSync(path.join(RD(S2), 'w-c1-a-1.txt'), 'utf8')), 'the field is not shown');
   for (const [slot, list] of Object.entries(plans[0])) {
     eq(list.length, 2, `${slot} has 2`);
     const [lo, hi] = slot.startsWith('c1') ? [1, 6] : [7, 12];

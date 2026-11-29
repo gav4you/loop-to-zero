@@ -513,7 +513,7 @@ A unit whose `status` in `config.json` is `final-check` (a closed unit reopened 
 check) runs round F with readers only for the chunks covering a dropped range from
 `S/known-wrongs.txt` (even one another reader read), or holding `evidence-moved` leads after a pin move. The writer chooses those chunks; the tool does not
 read that file. `wrong` leads that no reader marks (every one, in a chunk no reader reads) are confirmed by the
-writer, with a `foundBy`;
+writer, with a `foundBy`, where the current pin refutes them (the others: `references/round.md`, step 8);
 `re-judge` leads are judged by the writer and then handled as `wrong` or `revert` leads; `revert` leads are
 applied as reverts, `stale` leads as the dependent's edit, and `add` leads as the item the owner approved, never
 themselves entered in `confirmed.json`. A round-F
@@ -536,8 +536,8 @@ reader's wrong that restates a known wrong that is still wrong, or such a lead's
 
 ### Re-runs and supplementary reads
 `node <skill>/scripts/ltz.mjs queue <S> <unit> <R> rerun <slot> --from P --to Q` adds a new slot that
-reads positions P-Q of `<slot>` again: a re-run of a range whose cites were never rendered or whose render errored (or of a reader's whole range
-after it trimmed its cites to pass the check),
+reads positions P-Q of `<slot>` again: a re-run of a range whose cites were never rendered or whose render errored, or that holds a wrong whose note
+names no line `record` accepts (or of a reader's whole range after it trimmed its cites to pass the check),
 a supplementary read of a skimming reader's range, in solo mode a re-read of items a sweep showed the writer
 before it read them, or (with the owner's OK) a read of an owner-dropped tail.
 - **The new slot.** It gets an opaque name and records its `parent`, and starts `queued`. The output
@@ -1027,7 +1027,7 @@ Notes on these fields:
 
 **Patterns and canaries:**
 - **`S/checks/patterns/*.json`** (also used by `sweep` and `replay`): `{"id", "class", "regex", "flags", "fields": [...], "knownInstances": ["<id>"], "regression": true}`. A class file for `sweep` or `replay` is an array of these, or `{"patterns": [...]}`.
-- **`S/canaries.jsonl`:** `{"id", "unit", "kind": "wrong|ok", <the same fields as real items>, "cites"}`. `kind` is never rendered.
+- **`S/canaries.jsonl`:** `{"id", "unit", "kind": "wrong|ok", "retired"?: true, <the same fields as real items>, "cites"}`. `kind` and `retired` are never rendered. `canary plan` skips a retired canary; `render` and `record` still read it for the rounds that planted it.
 - **`r<R>/canary-plan.json`:** `{"<slot>": [{"canaryId", "atPosition"}]}`. A canary is shown just before the real item at `atPosition`, and takes no list position.
 - **Never commit `S/canaries.jsonl`, any `canary-plan.json`, or `S/canaries-src/`** (the writer's
   source files for `canary add --from`). A reader that can find them in a repo is no longer blind to

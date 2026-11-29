@@ -17,7 +17,7 @@ const maskedNote = (log) => {
 export const NAMED_ITEM_MARK = '(named item, for context)';
 
 // Fields that only canaries carry; they are never rendered, so a canary looks like a real item.
-const CANARY_META = new Set(['kind']);
+const CANARY_META = new Set(['kind', 'retired']);
 
 function fmtValue(v) {
   if (typeof v === 'string') return v.includes('\n') ? v.replace(/\n/g, '\n    ') : v;

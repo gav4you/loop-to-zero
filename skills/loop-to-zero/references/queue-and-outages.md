@@ -100,7 +100,7 @@
 external reviewer under the same brief when it is the reader mode, a fresh stand-in in a stand-in round, and in
 solo mode your own read after a context reset (`references/modes.md`). A fresh launch never changes the round's reader mode (`references/round.md`,
 "Between rounds only"). There are six cases:
-- **cites never rendered, or a render that errored, or cites trimmed to pass the check,** in a reader's file
+- **cites never rendered (or a wrong whose note names no line `record` accepts), or a render that errored, or cites trimmed to pass the check,** in a reader's file
   (`references/briefs.md`, "When a check fails"): the windows holding those items are re-run with a fresh agent,
   and for trimmed cites the reader's whole range. A range that is only incomplete is continued, not
   re-run;
