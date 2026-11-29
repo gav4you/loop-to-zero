@@ -103,7 +103,8 @@ part of the fix, not a counted pass. Whole-unit re-reads have found several time
 - **A vague relation** ("A uses B", under the bar's vague-relation class, U13 in the starter set) is `wrong`
   without a refuting line: confirm that the verb names no action the evidence could show false, and record the
   cited link as the line the rewrite will state. With no link in the item's cited lines, search the whole boundary
-  for one first: rewrite to a link found, and subtract the relation only when none exists.
+  for one first: rewrite to a link found; with none, subtract the relation from a descriptive item (a requirement
+  item keeps it, and the gap is a `defect`: "Requirement items").
 - **Ambiguous wording** ("passes a timeout": the option, or its effect?) is a wrong under the bar's
   ambiguity class (if the bar has none: "A class found mid-pass" on an open bar). Rewrite the item to say one
   thing (a requirement item only by an owner ruling: "Requirement items", below). On a frozen bar with no such
