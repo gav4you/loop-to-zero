@@ -49,7 +49,7 @@ Its summary counts what each check examined, so a clean run shows that it checke
 ## Commands
 | Command | What it does |
 |---|---|
-| `node <skill>/scripts/ltz.mjs snapshot <S> <unit> <R> [--chunk-size N] [--order <file>]` | Copies the unit's items into `r<R>/snapshot.jsonl` and `S/classes.md` into `r<R>/classes.md`, and writes `list.json`, `chunks.json` and `snapshot.sha256`. `--order` takes a file of ids (one per line, or a JSON array) and writes `list.json` in that order, for example a discovery reading order; it must be a permutation of the unit's ids, or it is refused. It also writes `pin.json`: the evidence this round reads (each git source's pin resolved to its commit, or each folder with its sha256). A git pin that does not resolve to a commit is refused, and nothing is written. For `r0` the list and chunk hold the first window only. Refuses once reading has started (any result file, render log or window file). With `"requireRulingEntries": true`, also refuses while a ruling id of the decision log is not found in the "accepted by ruling" section (see "Rulings"). |
+| `node <skill>/scripts/ltz.mjs snapshot <S> <unit> <R> [--chunk-size N] [--order <file>]` | Copies the unit's items into `r<R>/snapshot.jsonl` and `S/classes.md` into `r<R>/classes.md`, and writes `list.json`, `chunks.json` and `snapshot.sha256`. `--order` takes a file of ids (one per line, or a JSON array) and writes `list.json` in that order, for example a discovery reading order; it must be a permutation of the unit's ids, or it is refused. It also writes `fixlog-marks.json` (each round's fixlog length then, for `diffcheck`) and `pin.json`: the evidence this round reads (each git source's pin resolved to its commit, or each folder with its sha256). A git pin that does not resolve to a commit is refused, and nothing is written. For `r0` the list and chunk hold the first window only. Refuses once reading has started (any result file, render log or window file). With `"requireRulingEntries": true`, also refuses while a ruling id of the decision log is not found in the "accepted by ruling" section (see "Rulings"). |
 | `node <skill>/scripts/ltz.mjs render <S> <unit> <R> <slot> <from> <count> [--list f]` | Writes `r<R>/w-<slot>-<from>.txt`: each item in full and every cited line at the pin (see "Cites"). Logs each line to `render-<slot>.jsonl`, masks secret values (see "Masking") and reports how many cited lines it masked. |
 | `node <skill>/scripts/ltz.mjs render <S> <unit> <R> <slot> show <cite>...` | The same as `show`. |
 | `node <skill>/scripts/ltz.mjs show <S> <unit> <R> <slot> <cite>...` | Prints those lines at the pin, logs them to the same render log, and reports the masked count. |
@@ -197,7 +197,8 @@ lines. Item text is never masked.
 `diffcheck` fails (non-zero) on any mismatch or flag:
 - **Change set.** Every changed field (cites included), added item and removed item must be in
   `fixlog.jsonl`, and every fixlog entry must be a real change. The first `old` must equal the snapshot
-  value, the last `new` the current value, and a chain of entries must link.
+  value, the last `new` the current value, and a chain of entries must link (for a field another round logged for
+  this unit after its snapshot, log this round's edit from the value it found: "Cross-unit edits").
 - **Cross-unit edits.** An entry for another unit's item carries `"unit": "<that unit>"`; without it, it
   is a mismatch. For every other open unit named this way:
   - the unit's items are compared with its latest round snapshot;
@@ -215,7 +216,8 @@ lines. Item text is never masked.
   The fields this round edits in that unit get the universal-clause, new-list, shape and regression
   checks below, cleared only by a search on this round's entry for that id and field. The unit's own
   fixes are left to its own diffcheck, which in turn accepts the entries other rounds logged for it ("unit": that
-  unit), checked the same way: some logged "old" is its snapshot value and some logged "new" the current one. A closed unit named this way is flagged by the closed-unit check
+  unit) after its snapshot (the snapshot's `fixlog-marks.json` records how long each fixlog was then): this round's
+  entries for such a field and theirs must make one chain from the snapshot value that reaches the current value. A closed unit named this way is flagged by the closed-unit check
   instead, and an entry for it that names no change since its latest snapshot is a mismatch.
 - **Universal clauses.** Each changed field is split into clauses: at sentence stops, `;`, `:`,
   parentheses, line breaks and spaced dashes, but not at commas. These are flagged:
@@ -999,7 +1001,7 @@ Notes on these fields:
   | `id` | yes | The item's id. |
   | `unit` | for another unit's item | That item's unit: a cross-unit edit, checked against that unit's latest snapshot (see "The diff check"). |
   | `field` | yes | The field edited; `"*"` logs a whole item added or removed (another unit's item too, with its `unit`). |
-  | `old` | yes | The value before the edit. The first entry for a field must equal the snapshot's value, and each later entry's `old` must equal the previous entry's `new`. `null` stands for "the item had no such field": a field added to an item is logged with `"old": null`. |
+  | `old` | yes | The value before the edit. The first entry for a field must equal the snapshot's value (or, for a field another round logged for this unit after its snapshot, the value it left: "The diff check"), and each later entry's `old` must equal the previous entry's `new`. `null` stands for "the item had no such field": a field added to an item is logged with `"old": null`. |
   | `new` | yes | The value after the edit. The last entry for a field must equal the current value. `null` stands for "no such field" here too: a field removed from an item is logged with `"new": null`. |
   | `search` | when the new text keeps or adds a universal | The backing search: structured (`{"regex", "flags"?, "paths"?, "count"?}`), or free text only with `--no-verify-searches` (see "Searches"). |
   | `hits` | with `search` | Its count, a number (0 allowed), in the search's `count` unit. |

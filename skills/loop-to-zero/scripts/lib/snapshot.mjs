@@ -1,7 +1,7 @@
 // snapshot <S> <unit> <R>
 import fs from 'node:fs';
 import path from 'node:path';
-import { fail, writeJson, writeJsonl, sha256File, parsePosInt, parseRound } from './util.mjs';
+import { fail, writeJson, writeJsonl, sha256File, parsePosInt, parseRound, listRounds } from './util.mjs';
 
 // An item may carry "type": "requirement" | "description"; the tools pass it through untouched
 // (diffcheck holds a requirement item's changes to a copying-error basis or a ruling).
@@ -122,6 +122,16 @@ export function snapshot({ S, unit, R, chunkSize, order }) {
   fs.copyFileSync(classes, path.join(rd, 'classes.md'));
   // The evidence this round reads, so later tools can tell when the pin has moved since.
   writeJson(path.join(rd, 'pin.json'), { sources: pins });
+  // How long every round's fixlog is now, so diffcheck can tell the cross-unit entries logged for this unit after
+  // this snapshot (which explain its changes) from the ones the snapshot already holds.
+  const marks = {};
+  for (const u of Object.keys(cfg.units)) {
+    for (const r of listRounds(path.join(S, u))) {
+      const p = path.join(r.dir, 'fixlog.jsonl');
+      if (fs.existsSync(p)) marks[`${u}/${r.name}`] = fs.readFileSync(p, 'utf8').split(/\r?\n/).length;
+    }
+  }
+  writeJson(path.join(rd, 'fixlog-marks.json'), marks);
   writeJson(path.join(rd, 'list.json'), listIds);
   const chunks = r0 ? { c1: { from: 1, to: listIds.length } } : cutChunks(listIds.length, size);
   writeJson(path.join(rd, 'chunks.json'), chunks);

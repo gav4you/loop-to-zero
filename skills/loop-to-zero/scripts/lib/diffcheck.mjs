@@ -109,25 +109,41 @@ export function diffcheck({ S, unit, R, verifySearches = true }) {
         if (path.resolve(r.dir) === here) continue;
         const p = path.join(r.dir, 'fixlog.jsonl');
         if (!fs.existsSync(p)) continue;
-        for (const x of readJsonl(p, { what: p }).rows) if (x.obj && x.obj.unit === U) out.push({ ...x.obj, lineNo: x.lineNo });
+        for (const x of readJsonl(p, { what: p }).rows) if (x.obj && x.obj.unit === U) out.push({ ...x.obj, lineNo: x.lineNo, src: `${u2}/${r.name}` });
       }
     }
     return out;
   };
-  // Edits other rounds made in this unit and logged for it ("unit": this unit) explain its changes too. They
-  // are checked as the cross-unit check below checks them: some logged "old" is the snapshot value and some
-  // logged "new" is the current value.
+  // Edits other rounds made in this unit after its snapshot, logged for it ("unit": this unit), explain its changes
+  // too. The snapshot's fixlog-marks.json gives each fixlog's length when it was taken; lines past that are new. (A
+  // snapshot taken before the marks existed has none: every such entry is then a candidate.)
+  const marksP = path.join(rd, 'fixlog-marks.json');
+  let marks = null;
+  if (fs.existsSync(marksP)) {
+    try { marks = JSON.parse(fs.readFileSync(marksP, 'utf8')); } catch { marks = null; }
+  }
+  const sinceSnapshot = (e) => !marks || typeof marks[e.src] !== 'number' || e.lineNo > marks[e.src];
   const intoHere = new Map();
-  for (const e of taggedElsewhere(unit)) add(intoHere, e);
+  for (const e of taggedElsewhere(unit)) if (sinceSnapshot(e)) add(intoHere, e);
 
   for (const [id, fields] of changed) {
     for (const [f, d] of fields) {
       const entries = logged.get(id)?.get(f);
       const elsewhere = intoHere.get(id)?.get(f);
       if (elsewhere) {
-        const es = [...(entries || []), ...elsewhere];
-        if (!es.some((e) => val(e.old) === val(d.old))) mismatches.push(`${id}.${f}: no logged "old" (here, or in another round's fixlog with "unit": "${unit}") is the snapshot value`);
-        if (!es.some((e) => val(e.new) === val(d.new))) mismatches.push(`${id}.${f}: no logged "new" (here, or in another round's fixlog with "unit": "${unit}") is the current value`);
+        // One chain from the snapshot value through this round's entries and the other rounds' ones (their order
+        // across files is unknown): every entry of this round must be on it, and it must reach the current value.
+        const own = entries || [];
+        const reached = new Set([val(d.old)]);
+        const kept = new Set();
+        for (let grew = true; grew; ) {
+          grew = false;
+          for (const e of [...own, ...elsewhere]) {
+            if (!kept.has(e) && reached.has(val(e.old))) { kept.add(e); reached.add(val(e.new)); grew = true; }
+          }
+        }
+        for (const e of own) if (!kept.has(e)) mismatches.push(`${id}.${f}: fixlog line ${e.lineNo} "old" follows neither the snapshot value nor a logged "new" (here, or in another round's fixlog with "unit": "${unit}")`);
+        if (!reached.has(val(d.new))) mismatches.push(`${id}.${f}: no logged "new" (here, or in another round's fixlog with "unit": "${unit}") is the current value`);
         continue;
       }
       if (!entries) {

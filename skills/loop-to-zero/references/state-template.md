@@ -80,6 +80,7 @@ S/
                      pinned by its sha256 in config.json's evidence (type dir), and named in the readers' paths
   <unit>/r<R>/       one folder per unit and round (r0 is the cost-measurement read):
                      snapshot.jsonl + snapshot.sha256, pin.json (the evidence pin this round reads),
+                     fixlog-marks.json (each fixlog's length at the snapshot, for diffcheck),
                      classes.md (the bar's copy for this round), precedents.md (its copy of S/precedents.md, if
                      one exists), list.json,
                      chunks.json,

@@ -2728,6 +2728,38 @@ test('diffcheck: a unit\'s own diffcheck accepts the edits another round logged 
   passes(ltz(['diffcheck', S, 'u3', '1']), 'its own entry and the other round\'s entry together');
   fixlog(S, [fl('C01', 'title', 'third one', 'something else', { unit: 'u3' })]);
   fails(ltz(['diffcheck', S, 'u3', '1']), /C01\.title: no logged "new" \(here, or in another round's fixlog with "unit": "u3"\) is the current value/, 'control: the other round\'s entry must match');
+  // This round's own entries for such a field still chain, through the other round's entry.
+  fixlog(S, [fl('C01', 'title', 'third one', 'the third one, edited by a u1 sweep', { unit: 'u3' })]);
+  setItems(S, [['C01', 'title', 'the third one, kept']]);
+  wjl(path.join(RD(S, 'u3', 1), 'fixlog.jsonl'), [fl('C02', 'title', 'third two', 'the third two, fixed by u3'), fl('C01', 'title', 'the third one, edited by a u1 sweep', 'the third one, kept')]);
+  passes(ltz(['diffcheck', S, 'u3', '1']), 'its own entry from the value the other round left');
+  wjl(path.join(RD(S, 'u3', 1), 'fixlog.jsonl'), [fl('C02', 'title', 'third two', 'the third two, fixed by u3'), fl('C01', 'title', 'not a value it held', 'the third one, kept')]);
+  fails(ltz(['diffcheck', S, 'u3', '1']), /C01\.title: fixlog line 2 "old" follows neither the snapshot value nor a logged "new"/, 'control: an own entry off the chain');
+});
+test('diffcheck: entries another round logged for a unit before that unit\'s snapshot explain none of its later changes', () => {
+  // A cycle u1 logged for u3 across two of u3's snapshots (fixlog-marks.json) can't excuse an unlogged edit.
+  const S = crossS();
+  setItems(S, [['C01', 'title', 'the third one, step one']]);
+  fixlog(S, [fl('C01', 'title', 'third one', 'the third one, step one', { unit: 'u3' })]);
+  passes(ltz(['diffcheck', S, 'u1', '1']), 'u1/r1 edits u3');
+  passes(ltz(['snapshot', S, 'u3', '2']), 'u3 r2');
+  passes(ltz(['snapshot', S, 'u1', '2', '--chunk-size', '6']), 'u1 r2');
+  setItems(S, [['C01', 'title', 'third one']]);
+  wjl(path.join(RD(S, 'u1', 2), 'fixlog.jsonl'), [fl('C01', 'title', 'the third one, step one', 'third one', { unit: 'u3' })]);
+  passes(ltz(['diffcheck', S, 'u1', '2']), 'u1/r2 reverts it');
+  passes(ltz(['snapshot', S, 'u3', '3']), 'u3 r3');
+  ok(Object.keys(rj(path.join(RD(S, 'u3', 3), 'fixlog-marks.json'))).includes('u1/r2'), 'the marks record u1/r2\'s fixlog');
+  setItems(S, [['C01', 'title', 'the third one, step one']]);
+  fails(ltz(['diffcheck', S, 'u3', '3']), /C01\.title changed .*but is not in fixlog\.jsonl/, 'u3\'s unlogged edit is caught');
+  // An old entry's search backs no text check of a new edit.
+  const S2 = crossS();
+  setItems(S2, [['C01', 'title', 'the third one, edited by a u1 sweep']]);
+  fixlog(S2, [fl('C01', 'title', 'third one', 'the third one, edited by a u1 sweep', { unit: 'u3', search: { regex: 'NO_SUCH_CALLER' }, hits: 0, judged: [], blindSpots: 'names built at run time' })]);
+  passes(ltz(['diffcheck', S2, 'u1', '1']), 'u1/r1 edits u3, with a search');
+  passes(ltz(['snapshot', S2, 'u3', '2']), 'u3 r2');
+  setItems(S2, [['C01', 'title', 'login calls only the third one']]);
+  wjl(path.join(RD(S2, 'u3', 2), 'fixlog.jsonl'), [fl('C01', 'title', 'the third one, edited by a u1 sweep', 'login calls only the third one')]);
+  fails(ltz(['diffcheck', S2, 'u3', '2']), /FLAG: C01\.title: changed clause holds universal word\(s\) "only" with no fixlog "search" \+ "hits"/, 'the old search clears nothing');
 });
 test('diffcheck: a cross-unit edit to a unit with no snapshot is refused', () => {
   const S = makeS({
