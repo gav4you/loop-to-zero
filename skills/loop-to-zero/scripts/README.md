@@ -513,7 +513,7 @@ A unit whose `status` in `config.json` is `final-check` (a closed unit reopened 
 check) runs round F with readers only for the chunks covering a dropped range from
 `S/known-wrongs.txt` (even one another reader read), or holding `evidence-moved` leads after a pin move. The writer chooses those chunks; the tool does not
 read that file. `wrong` leads that no reader marks (every one, in a chunk no reader reads) are confirmed by the
-writer, with a `foundBy`, where the current pin refutes them (the others: `references/round.md`, step 8);
+writer, with a `foundBy`;
 `re-judge` leads are judged by the writer and then handled as `wrong` or `revert` leads; `revert` leads are
 applied as reverts, `stale` leads as the dependent's edit, and `add` leads as the item the owner approved, never
 themselves entered in `confirmed.json`. A round-F

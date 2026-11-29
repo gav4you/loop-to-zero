@@ -8,7 +8,7 @@ round) to the `judgments.jsonl` of the state folder that holds that verdict's ro
 | Trigger | What it shows |
 |---|---|
 | The owner overrules a verdict, or gives a ruling (asked or not) | Your reading of a rule was off, or a ruling was missing from the bar |
-| A reader, a later round or the fix checker finds a wrong in an item you edited, or in one a past pass marked ok (not one of origin "evidence moved": "The retro", step 1; for a "missing ruling" one, "Back-propagation"; nor a `restated` one: `references/round.md`, "Known wrongs"; nor the same claim again, in the text an earlier round F's adjustment already counts: `references/round.md`, step 8) | Your fix overreached, or an earlier pass missed it |
+| A reader, a later round or the fix checker finds a wrong in an item you edited, or in one a past pass marked ok (not one of origin "evidence moved": "The retro", step 1; for a "missing ruling" one, "Back-propagation"; nor a `restated` one: `references/round.md`, "Known wrongs") | Your fix overreached, or an earlier pass missed it |
 | Confirmation overturns a reader's wrong, or a spot-check overturns one of its oks | The brief or the classes are unclear |
 | A repeat: an id an earlier round confirmed is confirmed again for an overlapping class (`ltz record` flags it) | The evidence plainly refutes it: your fix failed, or an earlier pass missed it (`earlier-miss`), so it is `wrong`. After a pin move, a repeat only the new evidence refutes is neither: origin "evidence moved" (`references/fixing.md`, "A repeat"; "The retro", step 1); for a "missing ruling" one, "Back-propagation". A rule's meaning (SKILL.md, Terms) is in dispute, and the item's truth turns on that meaning: it is `pending-owner` (`references/fixing.md`) |
 | A reader of the chunk missed a confirmed wrong that another reader found | Check the missing reader's render log first ("The retro", step 1). It showed the refuter and still passed: the class is easy to miss, so propose a sharper wording. It never showed it: it failed to look, so the remedy is reading depth, not wording |
@@ -113,7 +113,7 @@ re-reads the edits those verdicts caused (`references/fixing.md`, "Reverting").
   - in closed units, as `re-judge` leads (`references/state-template.md`).
 
 Every earlier count it changes is written as adjusted. A closed unit's closing count is adjusted only when
-the final targeted check finds a wrong in text its closing pass read that the pin it closed at refutes under the bar of its close (the other
+the final targeted check confirms a wrong in text its closing pass read that the pin it closed at refutes under the bar of its close (the other
 exceptions: `references/round.md`, step 8). Its status is `closed-leads-pending` from when the first lead is logged
 until that check. In an open unit, a "missing ruling" wrong counts as any later find does: its earlier pass adjusted, its repeat reason,
 the escalation trigger and the calibration all as for one, though its lesson is the first Triggers row's (a ruling
