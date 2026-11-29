@@ -34,8 +34,8 @@ round) to the `judgments.jsonl` of the state folder that holds that verdict's ro
 Replay its entry before the next snapshot, and watch that round's count. Your rewording of an entry's text is a
 bar-wording change instead (steps 1 to 3).
 
-A class found mid-pass on an open bar is the other mid-round exception, as set out in `references/reading-classes.md`
-("A class found mid-pass"). It is still replayed before it joins the next round's copy.
+A class found mid-pass on an open bar is swept, and its hits confirmed, in the round that finds it; its entry waits
+like a wording change (`references/reading-classes.md`, "A class found mid-pass").
 
 ## Lesson format
 The same format is used in `S/lessons.md` and in the global `lessons.md`:

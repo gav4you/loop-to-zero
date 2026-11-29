@@ -64,7 +64,9 @@ test read may run (its reader, and an external reviewer on the same window when 
    agent only if the owner has
    already allowed agents (otherwise ask that first). With agents ruled out, its reader is a fresh session the owner
    opens with the reader brief filled for r0 (if the owner rules that out too, it is read after the owner clears the conversation, as a solo
-   reading session is: `references/modes.md`; it needs a session that has not seen the research), and that session's transcript is the one measured. If an external reviewer is an option, it also reads r0's window, with the owner's OK and outside the queue (its verdicts don't count either), and its own usage output gives that option's cost (`references/modes.md`, "External reviewer"). Queue its one reader with `ltz queue <S> <unit> 0 init --opaque
+   reading session is: `references/modes.md`; it needs a session that has not seen the research), and that session's transcript is the one measured. If an external reviewer is an option, it also reads r0's window, with the owner's OK and outside the queue (under an opaque slot name of its own,
+   writing to `{SCRATCH}agent-<slot>.jsonl`, as the solo cold sample does: `references/modes.md`, "Solo"; its verdicts
+   don't count either), and its own usage output gives that option's cost (`references/modes.md`, "External reviewer"). Queue its one reader with `ltz queue <S> <unit> 0 init --opaque
    --per-chunk 1`. r0 writes `confirmed.json` as `{}`, so a `record` run on r0 reports one PROBLEM per reader wrong; run it only
    for the coverage lines, and take r0's cost from `ltz cost`. A real wrong r0 surfaces is noted in r0's `retro.md`,
    confirmed by the writer in the first pass that reads that window (discovery's first pass, or round 1 if there
@@ -132,7 +134,8 @@ test read may run (its reader, and an external reviewer on the same window when 
    before round 1. The tools read it as the
    state folder, so it also holds copies of `classes.md`, `items.jsonl` and `checks/patterns/` (copy
    `S/items.jsonl` there after each extract). Each pass reads every unit, one
-   round per unit there, with readers and canaries as in rounds; then fix by class, with the fix check as in rounds. Set each pass's reading order with
+   round per unit there, with readers and canaries as in rounds; then fix by class, with the fix check as in rounds, logging each edit (its expected effect and fix-check part too) in the
+   discovery round of its item's unit. Set each pass's reading order with
    `ltz snapshot --order <file>`, one file per unit (a permutation of its ids). Discovery verdicts count as earlier passes for the history check, the
    escalation trigger, the known instances sweep patterns test, and the rounds `replay` measures (set
    `historyFolders: ["discovery"]` in the main config only; the discovery folder's own copy
@@ -146,8 +149,8 @@ test read may run (its reader, and an external reviewer on the same window when 
    first); the fix checker reads
    `S/discovery/classes.md` there. Discovery writes its own `S/discovery/judgments.jsonl`, since
    its pass numbers would clash with the units' round numbers. Readers judge every item under the three lenses
-   (`references/reading-classes.md`). Cross-unit edits are allowed, because no unit is
-   closed yet. A discovery pass never closes a unit, even at zero: units close only through their own rounds.
+   (`references/reading-classes.md`). So a fix may edit any unit (none is closed yet), with
+   no `cross-unit-edits.txt` line. A discovery pass never closes a unit, even at zero: units close only through their own rounds.
    Then round 1 of the first unit. Discovery's fixes don't count as a unit's first fix round:
    round 1's fix still re-reads the whole unit.
    - **Change the reading order each pass.** Use orders such as reverse, by area, by cited file, by
