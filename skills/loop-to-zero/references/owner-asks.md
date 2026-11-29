@@ -197,4 +197,4 @@ Then report, in this order:
    proposed wording change with its replay numbers, a lesson promotion, a wish, and hedges left in place of a
    revert. Note each in the round's `retro.md` when it happens, so the report can list it.
 
-**If the count rose, say why.** A widened bar is not a regression; wrongs in items you edited are.
+**If the count rose, say why.** A widened bar is not a regression; wrongs of origin "your own edit" are.
