@@ -32,13 +32,13 @@ test read may run (its reader, and an external reviewer on the same window when 
      maps back to the source. List the orphans on either side and settle each. Matching totals prove nothing: a
      missed requirement and a split item cancel out. Write the flagged ids, and each orphan with how it was
      settled, at the top of `S/research.md` (step 5 continues that file).
-   - **Ids stay stable for the whole loop.** A fix that splits an item keeps the old id with a suffix
-     (`3.2.1a`), and never renumbers.
+   - **Ids, and each id's unit, stay stable for the whole loop.** A fix that splits an item keeps the old id with a
+     suffix (`3.2.1a`), and never renumbers.
    - **Granularity** (is "3.2.1(a)" its own item?) is a question for the owner when it is unclear.
    - **Items that are not text** (a DOCX or PDF manual): the extract script reads the source straight into
      `S/items.jsonl`, which is the text mirror. The writer applies fixes in the source and re-extracts.
-   - **Auto-numbered sources** renumber after a split or a deletion. Key ids on a stable anchor (a hidden id or
-     a heading slug) and keep the displayed number as a field. `itemFiles` names the source file. Edits made by a script, such as a DOCX writer,
+   - **Auto-numbered sources** renumber after a split or a deletion. Key ids on a stable anchor (a hidden id) and
+     keep the displayed number as a field. `itemFiles` names the source file. Edits made by a script, such as a DOCX writer,
      aren't guarded by the hook; `diffcheck` still flags changes to closed units.
    - **Items flagged at extract** (no cite, or one that can't be parsed) enter the first pass that reads them
      (discovery's first pass, or round 1 if there is no discovery) as candidate wrongs of the project's
@@ -138,7 +138,7 @@ test read may run (its reader, and an external reviewer on the same window when 
    omits it). `S/`'s `classes.md` and decision log stay the master copies, and lessons, `defects.md`,
    `owner-questions.md`, `owed-rechecks.txt` and `cross-unit-edits.txt` (with its "deferred" lines, which round 1
    reads there) stay in `S/`; carry each change to `S/config.json` into `S/discovery/config.json` (`historyFolders`
-   and `decisionLog` aside); copy `S/classes.md` (and `S/precedents.md`, if it exists) into `S/discovery/`, and mirror `S/checks/patterns/` to
+   and `decisionLog` aside) when it takes effect (`references/round.md`, "Between rounds only"); copy `S/classes.md` (and `S/precedents.md`, if it exists) into `S/discovery/`, and mirror `S/checks/patterns/` to
    `S/discovery/checks/patterns/`, before each discovery snapshot and each `diffcheck`
    there, and again at once whenever they change (a ruling, a new class,
    a fix's new pattern or a pattern retired after a revert, each pattern change made in `S/checks/patterns/`

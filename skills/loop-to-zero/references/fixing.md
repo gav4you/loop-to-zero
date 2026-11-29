@@ -48,7 +48,7 @@ part of the fix, not a counted pass. Whole-unit re-reads have found several time
 
 - **History.** Earlier reasoned oks live in each round's `report.json` notes, readers' `agent-*.jsonl` lines and
   `fixcheck-*.jsonl` lines (r0 excluded; this round's included), and your near-misses in `S/boundaries.md` and dismissals in each round's `retro.md`; earlier wrongs in
-  `confirmed.json`. Look up the item's id in
+  `confirmed.json`. Look up the item's id (and a split part's old id: `references/setup.md`, step 4) in
   those, in the unit's earlier `S/<unit>/r*/confirmed.json` files, in `S/judgments.jsonl`,
   in an adopted loop's own records of its rounds (`references/setup.md`, "Adopting a loop that already runs"),
   and in any discovery state folder (the same files under `S/discovery/`, its `boundaries.md` and `judgments.jsonl`
@@ -291,7 +291,7 @@ or a fix.
   State in the note what the search cannot see.
 - **When an item states a rule and its exceptions,** read the whole implementation once and list every
   case. Patching one exception per round kept the same item wrong for three rounds.
-- **After two fixes of the same universal have failed** (the id is confirmed wrong a third time, an `evidence-moved` confirm
+- **After two fixes of the same universal have failed** (the id is confirmed wrong a third time, a split part's old id counted with it, an `evidence-moved` confirm
   not counted, and each earlier fix narrowed the claim), don't narrow it a third time, and say so in the `repeatNote`. Adding an exception
   ("every X except Y") or another qualifier is a narrowing too, proven or not. Subtract the universal, or
   replace it with a claim with no universal that the cited lines show (what the code does there, not what it

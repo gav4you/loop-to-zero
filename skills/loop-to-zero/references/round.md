@@ -236,8 +236,9 @@ pass was not full depth, so it cannot close the unit, unless reruns read the who
 spot-check draw (one per round: `spotcheck` refuses a second), and so before any of the unit's items is edited (`scripts/README.md`, "Re-runs and supplementary reads").
 
 ## Between rounds only
+During discovery, read "between rounds" here as "between passes".
 - **Change modes only between rounds:** readers, concurrency, a stand-in for an external reviewer, canaries,
-  freezing the bar.
+  a change that masks less (a newly found secret is masked at once), freezing the bar.
 - **If a reader or the external reviewer becomes unavailable mid-round, wait** (`references/queue-and-outages.md`, "Limits
   and credits"), rather than switch.
 - **Moving the evidence pin** (the owner's decision, setup question 5) is also between rounds only, and even when the owner

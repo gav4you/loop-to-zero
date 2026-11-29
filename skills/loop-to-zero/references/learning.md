@@ -213,7 +213,8 @@ round (its snapshot), and compare: the confirmed wrongs each finds, false alarms
 (`ltz cost --queue`). Run the trial in its own state folder (a copy of `config.json` with no `historyFolders` and with
 `decisionLog` pointing at `S/`'s log, `classes.md` and that chunk's items, snapshotted there), never in a slot of a real round, so `record` and the
 commit guard never see it. Adopt the new setup only if it finds every confirmed wrong the old one found, and take the
-comparison to the owner (it is their mode decision). It takes effect from the next snapshot, never mid-round.
+comparison to the owner (it is their mode decision). It takes effect between rounds only (`references/round.md`,
+"Between rounds only").
 
 ## Promotion
 - **Moving a lesson up.** A project lesson goes into the skill's `lessons.md`, as a new lesson or merged into one
