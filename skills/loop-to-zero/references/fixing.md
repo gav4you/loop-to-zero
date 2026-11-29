@@ -324,7 +324,7 @@ into the items, an applied owner answer) overturns nothing: note it in `retro.md
 only the new text. On a fix, it means the wrong the fix answered was false: confirm it at the pin, then treat it as an
 overturned verdict ("Reverting fixes caused by false wrongs", below) and log a lesson. Fix its other real wrongs as a follow-up commit (a find in old text is swept first: steps 1 to 6), then run the fix
 checker on that follow-up's items (the next
-iteration). Repeat until a check returns 0; it usually takes one or two. A check counts once each input item has a line in it:
+iteration). Repeat until a check returns 0; it usually takes one or two. A check counts once each part's result file has a line for each of its input items:
 continue a part `record` shows with `notJudged` or `notRun` from the first input position its result file lacks. A fix checker's wrong you don't confirm goes in
 the round's `retro.md` under its iteration, with its reason and the file:line that answers it, or, where the
 confirm checks park it, the question it waits on; a check whose only wrongs are so noted, or placed where no follow-up fixes them (such as an `outsideBar` entry, a
