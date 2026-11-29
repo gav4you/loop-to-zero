@@ -324,10 +324,11 @@ into the items, an applied owner answer) overturns nothing: note it in `retro.md
 only the new text. On a fix, it means the wrong the fix answered was false: confirm it at the pin, then treat it as an
 overturned verdict ("Reverting fixes caused by false wrongs", below) and log a lesson. Fix its other real wrongs as a follow-up commit (a find in old text is swept first: steps 1 to 6), then run the fix
 checker on that follow-up's items (the next
-iteration). Repeat until a check returns 0; it usually takes one or two. A check counts once it covers its whole input and every
-cite its lines list is in its render log (`render-fixcheck-<K>-<part>.jsonl`): a part `record` shows with `notJudged`
-or `notRun` is continued from its next input position, and one that cites a line it never rendered is checked
-again as a new part of its iteration. A fix checker's wrong you don't confirm goes in
+iteration). Repeat until a check returns 0; it usually takes one or two. A check counts once each input item has a line whose
+cites are all in its part's render log (`render-fixcheck-<K>-<part>.jsonl`; check this by hand, since `record` checks
+only readers' cites). Continue a part `record` shows with `notJudged` or `notRun` from the first input position its
+result file lacks, and give the items whose cites a part never rendered a fresh fix check as a new part of the
+iteration (`references/queue-and-outages.md`, "When a fresh launch is allowed"). A fix checker's wrong you don't confirm goes in
 the round's `retro.md` under its iteration, with its reason and the file:line that answers it, or, where the
 confirm checks park it, the question it waits on; a check whose only wrongs are so noted, or placed where no follow-up fixes them (such as an `outsideBar` entry, a
 lead or a "deferred" line), counts as returning 0 (`record` still counts them, so report it as "returned 0 after

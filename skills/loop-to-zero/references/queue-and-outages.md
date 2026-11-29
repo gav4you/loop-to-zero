@@ -118,7 +118,8 @@ solo mode your own read after a context reset (`references/modes.md`). A fresh l
 A fix checker has no queue slot: in either of the last two cases, relaunch it from the same
 `briefs/fixcheck-<K>-<part>.md` plus "continue from position P", where P is the first input position its result
 file lacks. One that admits shortcuts or unchecked areas (the second case) gets a fresh fix check of the items it
-names (all its input when it names none), as a new part of iteration K.
+names (all its input when it names none), as a new part of iteration K, and so do the items whose cites a fix checker
+never rendered (the first case).
 
 **Recording re-runs and supplementary reads:** `ltz queue <S> <unit> <R> rerun <slot> --from P --to Q` makes a
 new slot for the range; `record` uses its lines in place of the parent's. Confirm yourself any wrong the parent
