@@ -123,8 +123,8 @@ only a closing count keeps the bar of its close.
 ## The retro (`r<R>/retro.md`)
 1. **Sort each confirmed wrong on two axes.**
    - **Origin:** pre-existing text (only when no other origin fits); your own edit (for a wrong in text a fix wrote
-     that no earlier round has read, it wins over a new class and writer misjudgment, and yields to evidence moved or a missing ruling where only the
-     new pin or only a ruling given since made it wrong); a new class; a missing ruling; evidence moved (the owner moved the pin and only the new evidence
+     that no earlier round has read, it wins over a new class and writer misjudgment, and yields to evidence moved or a missing ruling where nothing but the
+     new pin or a ruling given since made it wrong); a new class; a missing ruling; evidence moved (the owner moved the pin and only the new evidence
      refutes the item: the pin in the `pin.json` of the last round that judged that text ok (for a fix's text no
      round has read since, the fix's own round) doesn't refute it; such a wrong adjusts no
      earlier round's count and is no miss of any kind (an earlier round's reader's, an earlier pass's or the fix checker's): it
@@ -147,8 +147,8 @@ only a closing count keeps the bar of its close.
    covered the point is "writer misjudgment" and goes in `rejected`: `references/fixing.md`, "Reverting"), listed apart from the confirmed wrongs' origins. Record it in `confirmed.json`'s
    `withdrawn` list with the ruling id, so `ltz record` counts it apart. A wrong outside a frozen bar is not a false
    alarm either: it goes in the `outsideBar` list.
-2. **If the count rose,** say whether the bar moved (old text, newly seen), the evidence moved (a pin move), or
-   your edits regressed.
+2. **If the count rose,** say whether the bar moved, the evidence moved (a pin move), or your edits regressed
+   (origin "your own edit").
    **Break the trend down by class** from the rounds' `confirmed.json` files (wrongs per class per round, each
    wrong under its first-listed class, computed with a tool). A
    falling total can hide a class that is flat or rising; name any such class in the report.
