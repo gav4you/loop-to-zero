@@ -369,5 +369,5 @@ When an item states a requirement (a control or a policy) and the evidence does 
 
 `ltz diffcheck` enforces this for items whose `type` is `"requirement"`: every changed field's fixlog entry needs
 `"basis": "copying-error"` with `"source"` (the file:line the item copies), or a `"ruling"` id. It accepts any
-non-empty `ruling`, so checking what it names is yours: a bar ruling, a revert's `judgment:` reference, or the decision id
-of the owner's answer that approved adding the item; a pin move's `P-n` only beside `"basis": "copying-error"`.
+non-empty `ruling`, so checking what it names is yours: a bar ruling, a revert's `judgment:` reference, or, on the `"*"`
+entry that adds the item, the decision id of the owner's answer that approved adding it; a pin move's `P-n` only beside `"basis": "copying-error"`.
