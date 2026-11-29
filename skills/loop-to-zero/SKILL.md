@@ -219,7 +219,7 @@ Nothing is edited and no counted reader runs until the owner has answered. Only 
   the verdict and the refuter). The round's fix checker reads those items with the rest; that unit's next round
   then reads them normally. A unit with no snapshot yet (r0's doesn't count) needs a baseline before the first such edit:
   `ltz snapshot <S> <unit> 1`, which that unit's round 1 takes again when it starts. That unit's next
-  snapshot (the baseline again, or any round's start) waits for the editing round's last `diffcheck` and commit (its
+  snapshot waits for the editing round's last `diffcheck` and commit (its
   fix checks' follow-ups and any reverts included), or that diffcheck fails on its own logged edits. That unit's own
   `diffcheck` accepts the edits other rounds logged for it.
 - **Units whose round 1 hasn't started** may instead have their hits logged for them, verdict "deferred", in

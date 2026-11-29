@@ -195,7 +195,8 @@ bar).
 
 Write {S}/{UNIT}/r{R}/fixcheck-{K}-{PART}.jsonl, one line per item, in the reader schema, appending each item's
 line as you finish it. If your context runs low, stop after an item and reply with the next input position. If
-you are sent "continue from position P", carry on from P.
+you are sent "continue from position P", carry on from P. If your result file already holds lines when you start
+and you are sent no position, P is the first input position it lacks.
 Reply with the path, the counts, and one line per wrong.
 ```
 

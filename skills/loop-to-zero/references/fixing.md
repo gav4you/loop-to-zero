@@ -225,7 +225,6 @@ Re-read the whole of every changed item:
 
 ## 5. The diff check (mechanical: `ltz diffcheck`)
 First re-run the project's extract script, so that `S/items.jsonl` holds the edited items.
-- **Every field this round changed goes in `fixlog.jsonl`,** cites included.
 - **Universals.** Any changed clause that holds a universal word (`references/reading-classes.md`), whether
   added or kept, is cleared only by `search` and `hits` in `fixlog.jsonl` for that id and field, or by an edit
   that removes the universal word. A qualifier alone ("probably", "usually") does not clear it. A universal word
@@ -237,7 +236,8 @@ First re-run the project's extract script, so that `S/items.jsonl` holds the edi
   tools' universal check doesn't flag by default (`references/reading-classes.md`, "The universal words"). One
   logged search clears every flagged clause and list in its field, so a second bound in the same field needs its
   own search: log the edit as two chained entries for that field (the first one's `new` holds only the first
-  bound), each with its search. Clauses you didn't change aren't flagged: the readers judged
+  bound), each with its search. An added item has only `"*"` entries, and one search there clears all its fields:
+  give each bound its own chained `"*"` entry. Clauses you didn't change aren't flagged: the readers judged
   them, and your re-read (section 4) covers how your edit changes what they mean.
 - **`judged`.** A search that backs a universal lists every hit you judged at the pin, one entry each:
   `"judged": [{"at": "path:line", "why": "<short reason>"}]`. `ltz diffcheck` re-runs the search and requires the

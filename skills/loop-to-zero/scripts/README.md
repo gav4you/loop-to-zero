@@ -61,7 +61,7 @@ Its summary counts what each check examined, so a clean run shows that it checke
 | `node <skill>/scripts/ltz.mjs queue <S> <unit> <R> replace <slot> --agent <newId> [--from P] [--transcript path]` | Puts a fresh agent on the same slot after an account change, in a new session, when a continue fails because the agent's context is full, or to restart an external reviewer's run after a wait (it can't take a message). The slot stays open (see "Replacing an agent"). |
 | `node <skill>/scripts/ltz.mjs queue <S> <unit> <R> rerun <slot> --from P --to Q` | Adds a new slot, with an opaque name and its parent recorded, that reads positions P-Q of that slot again. `record` uses its lines there (see "Re-runs and supplementary reads"). |
 | `node <skill>/scripts/ltz.mjs queue <S> <unit> <R> status` | Prints each slot's state, result lines, resume position, any dropped range and earlier agents. |
-| `node <skill>/scripts/ltz.mjs diffcheck <S> <unit> <R> [--verify-searches\|--no-verify-searches]` | Checks that the snapshot-to-current change set equals `fixlog.jsonl`, then runs the text, regression and closed-unit checks. It runs every structured search at the pin unless `--no-verify-searches` is given; `--verify-searches` is the default, so it is accepted and changes nothing (see "The diff check" and "Searches"). |
+| `node <skill>/scripts/ltz.mjs diffcheck <S> <unit> <R> [--verify-searches\|--no-verify-searches]` | Checks the snapshot-to-current change set against `fixlog.jsonl`, then runs the text, regression and closed-unit checks. It runs every structured search at the pin unless `--no-verify-searches` is given; `--verify-searches` is the default, so it is accepted and changes nothing (see "The diff check" and "Searches"). |
 | `node <skill>/scripts/ltz.mjs searches <S> [--rounds <unit>,...\|all] [--at-current]` | Re-runs every structured fixlog search of those rounds over `boundaryPaths`, each round at the pin its `pin.json` recorded (with `--at-current`, at the current pin), and reports each scope that was too narrow (see "Searches"). |
 | `node <skill>/scripts/ltz.mjs reach <S> --to <rev> [--unit <unit>]` | Before a pin move, lists the files changed between the pin and <rev> inside `boundaryPaths` and, per unit, the items that cite one, the universal items whose last structured search finds different hits at <rev>, and the universal items with no search to re-run (see "Reach"). |
 | `node <skill>/scripts/ltz.mjs crosscheck <S> [--unit <unit>]` | Lists every cite two or more items share (grouped by the line cited, however the path is spelled), and flags the cite groups whose items state different numbers. A unit written against a number is left out (`30s` is 30), and a number inside a word or a dotted version (`v2`, `1.2.3`) is not compared. Reports only: it exits 0 whatever it flags. |
@@ -965,7 +965,8 @@ Notes on these fields:
     - `estimate`: `{pair, n1, n2, m, N, foundByReaders, remaining, range, lowConfidence, why?, caveat, partial?,
       note?}` (`note` with more than two readers), or `{pair: null, reason, caveat}` with fewer than two.
       `range` is a rough 95% range on `remaining` from Chapman's variance (Seber); `lowConfidence` is true when
-      the overlap `m` is under 3, and `why` says why (a pass with no finds gives 0 by construction).
+      the overlap `m` is under 3, and `why` says why. `why` also says when one reader found no wrong the other
+      missed (a pass with no finds included): `remaining` is then 0 and `range` 0–0 by construction.
   - `total` holds:
     - the chunks' counts, summed (the `.<slot>` ones stay per slot), except `unionSize`; of the id
       lists, only `outsideBarIds`;

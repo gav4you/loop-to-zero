@@ -111,7 +111,7 @@ Item type: <describes evidence | states requirements>; defects block close: <yes
 Units: <id: item count, status open|closed|closed-leads-pending|closed-owner-questions-open|closed-known-wrongs|closed-by-stopping-rule|final-check (date, round, and the pin a closed unit closed at); for closed-leads-pending and final-check, "was <status>": the closed status it returns to (references/round.md, "Closed statuses"), which final-check carries forward from closed-leads-pending; and any note references/round.md adds: "checked at <new pin>, round F", "known wrongs fixed or found no longer wrong in the final check (date)", or the open rule-meaning questions of a unit closed by an override or a stopping rule, or left open by its round F>
 Unit order: <ids in order>; the next unit waits for the owner's go: <yes|no>
 Rulings: <ids with one-line summaries; the decision log is the master copy>
-Reader mode: <solo | N readers per chunk | external>; chunk ≈ 70 items; concurrency cap <n>; probes <yes|no>
+Reader mode: <solo | N readers per chunk | external>; chunk <size> items (≈ 70, or the `--chunk-size` in use); concurrency cap <n>; probes <yes|no>
 Fix-checker mode: <agent | fresh session | self-check after reset | external>
 Canaries: <per reader per round, or off>; hooks: <on (project settings) | off>
 Bar: <open | frozen at round R (owner, date)>

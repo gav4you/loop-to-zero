@@ -147,8 +147,8 @@ only a closing count keeps the bar of its close.
    covered the point is "writer misjudgment" and goes in `rejected`: `references/fixing.md`, "Reverting"), listed apart from the confirmed wrongs' origins. Record it in `confirmed.json`'s
    `withdrawn` list with the ruling id, so `ltz record` counts it apart. A wrong outside a frozen bar is not a false
    alarm either: it goes in the `outsideBar` list.
-2. **If the count rose,** say whether the bar moved, the evidence moved (a pin move), or your edits regressed
-   (origin "your own edit").
+2. **If the count rose,** say why: for example, the bar moved, the evidence moved (a pin move), or your edits
+   regressed (origin "your own edit").
    **Break the trend down by class** from the rounds' `confirmed.json` files (wrongs per class per round, each
    wrong under its first-listed class, computed with a tool). A
    falling total can hide a class that is flat or rising; name any such class in the report.

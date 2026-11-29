@@ -4104,6 +4104,11 @@ test('estimate: a 95% range on the remaining wrongs (Chapman variance), and lowC
   eq(estimateRange(14, 4, 2), { remainingLow: 0, remainingHigh: 21.86, lowConfidence: true, why: 'overlap m = 2 (under 3): the estimate is unstable' }, 'small overlap');
   eq(estimateRange(20, 20, 10), { remainingLow: 0, remainingHigh: 19.89, lowConfidence: false }, 'good overlap');
   eq(estimateRange(0, 0, 0), { remainingLow: 0, remainingHigh: 0, lowConfidence: true, why: 'no reader found a wrong: the estimate is 0 by construction and shows nothing' }, 'a zero pass');
+  const subset = 'one reader found no wrong the other missed: the estimate 0 and its range 0-0 are by construction and show nothing';
+  eq(estimateRange(4, 4, 4), { remainingLow: 0, remainingHigh: 0, lowConfidence: false, why: subset }, 'the same finds');
+  eq(estimateRange(8, 4, 4), { remainingLow: 0, remainingHigh: 0, lowConfidence: false, why: subset }, 'one reader\'s finds inside the other\'s');
+  eq(estimateRange(5, 2, 2).why, `${subset}; overlap m = 2 (under 3): the estimate is unstable`, 'and a small overlap');
+  eq(estimateRange(5, 0, 0).why, `${subset}; overlap m = 0 (under 3): the estimate is unstable`, 'one reader found none');
   eq(estimateRange(40, 40, 30).lowConfidence, false, 'control');
   ok(estimateRange(40, 40, 30).remainingHigh > 0, 'a positive upper bound');
 });

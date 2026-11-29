@@ -236,7 +236,7 @@ the loop that improves this skill's own text: repeated cold reads of one text, e
   - **Change:** `fixing.md`, steps 1 and 5.
   - **Seen:** 14 passes.
 - **✓ Diff every field against the round's snapshot.**
-  - **Rule:** the changed set must equal the logged set.
+  - **Rule:** check the changed set against the logged set.
   - **Why:** it caught a categorical change the fix log missed.
   - **Change:** `fixing.md`, step 5.
   - **Seen:** every pass.

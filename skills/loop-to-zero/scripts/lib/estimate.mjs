@@ -18,8 +18,9 @@ export function estimateRemaining(n1, n2, m) {
 /**
  * A rough 95% range on the remaining wrongs, from Chapman's variance (Seber 1970):
  * Var(N) = (n1+1)(n2+1)(n1-m)(n2-m) / ((m+1)^2 (m+2)); N +- 1.96 sd, less the wrongs already found, floored at 0.
- * lowConfidence when the overlap m is under 3: the estimator is unstable there, and a pass with no finds gives 0
- * by construction.
+ * lowConfidence when the overlap m is under 3: the estimator is unstable there. When one reader found no wrong the
+ * other missed (m equals the smaller count, a pass with no finds included), the variance is 0: the estimate 0 and its
+ * range 0-0 are by construction.
  */
 export function estimateRange(n1, n2, m) {
   const N = chapman(n1, n2, m);
@@ -30,8 +31,10 @@ export function estimateRange(n1, n2, m) {
     remainingHigh: round2(Math.max(0, N + 1.96 * sd - found)),
     lowConfidence: m < 3,
   };
+  const unstable = `overlap m = ${m} (under 3): the estimate is unstable`;
   if (found === 0) out.why = 'no reader found a wrong: the estimate is 0 by construction and shows nothing';
-  else if (m < 3) out.why = `overlap m = ${m} (under 3): the estimate is unstable`;
+  else if (m === Math.min(n1, n2)) out.why = `one reader found no wrong the other missed: the estimate 0 and its range 0-0 are by construction and show nothing${m < 3 ? `; ${unstable}` : ''}`;
+  else if (m < 3) out.why = unstable;
   return out;
 }
 

@@ -115,8 +115,9 @@ measure counts them as found by none.
   "The confirm checks" and "After the fix checker"), the `restated` list and the near-misses in `S/boundaries.md` before the round ends. A wrong it raises that you confirm is handled like a
   fix checker's find (above), with `"foundBy": "spot-check"` where it goes into `confirmed.json` (a wrong dismissed in `retro.md` keeps the value
   its source takes, such as `"fixcheck"` for a fix checker's); one from the
-  `rejected` list, or a `restated` one the reviewer shows is another claim than its `of` names, instead moves
-  out of that list into the wrongs with no `foundBy` (the reader's find, confirmed late). The writer
+  `rejected` list (or a fix checker's find on such an id, in text a revert restored), or a `restated` one the
+  reviewer shows is another claim than its `of` names, instead moves out of that list into the wrongs with no
+  `foundBy` (the reader's find, confirmed late). The writer
   adds to `boundaries.md` in step 3: an
   item confirmed ok after real doubt (a near-miss), with one line on why.
 
@@ -347,8 +348,8 @@ capture-recapture estimator: N = (n1+1)(n2+1)/(m+1) − 1 wrongs in all, so rema
 
 ## What a clean result shows
 A round with no finds is still a sample. Say what each clean result can and cannot show:
-- **The estimate is 0 by construction** when no reader found anything, and its range is 0–0 for the same reason:
-  report both as showing nothing, not as a precise zero.
+- **The estimate is 0, and its range 0–0, by construction** whenever one reader found no wrong the other missed
+  (a pass with no finds included): report both as showing nothing, not as a precise zero.
 - **Clean spot-checks bound only loosely the share of a reader's ok verdicts that are wrong** (not the share of
   real wrongs it missed: with few wrongs left, the two differ a lot). With none wrong out of n random picks, the
   95% upper bound on that share is 1 − 0.05^(1/n): 45% for 5 (one reader's random picks in a round), 26% for 10,
