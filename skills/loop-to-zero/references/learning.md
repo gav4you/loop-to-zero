@@ -221,8 +221,8 @@ comparison to the owner (it is their mode decision). It takes effect between rou
 ## Promotion
 - **Moving a lesson up.** A project lesson goes into the skill's `lessons.md`, as a new lesson or merged into one
   that says the same thing, only when:
-  - it can be stated without project names: the promoted text names no item, unit, file, path, ruling id or
-    project term;
+  - it can be stated without project names: the promoted text names no project item, unit, file, path, ruling id
+    or term (this skill's own files and steps, and generic `S/` paths, may be named);
   - and it has a **Replay** result that held up, or "n/a (process lesson)" for a cost or process lesson.
     - "Held up" means the replay ran with the source rounds held out, recalled past wrongs of its kind, and its
       false hits were judged. "No history yet" and "no held-out history yet" are not results that held up: the
