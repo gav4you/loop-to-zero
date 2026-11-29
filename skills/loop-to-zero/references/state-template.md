@@ -70,7 +70,8 @@ S/
                      (references/setup.md, step 9); lessons, defects, owner questions and
                      cross-unit-edits.txt stay in S/
   known-wrongs.txt   items a `closed-known-wrongs` unit closed with, and ranges dropped by override, for the final
-                     targeted check: one line each, with the date and status open|settled (round F, date). A known
+                     targeted check: one line each, with the date and status open|settled (round F, date; for a known wrong found no longer
+                     wrong, also why and any decision id that settled it). A known
                      wrong's line has unit, id, refuter, decision id and the drafted fix's path
                      (<unit>/r<R>/drafts/<id>.md, if any); a dropped range's has unit, round, slot, positions
                      from-to, the range's first and last item ids, and decision id
@@ -106,7 +107,7 @@ Evidence: <what the items are judged against>, pinned at <tag/commit/dated expor
 Evidence boundary: <what counts; what is excluded>
 Zero: <what it is for>; `rule-meaning` questions block close: <yes|no>; escalation trigger: <rule>
 Item type: <describes evidence | states requirements>; defects block close: <yes|no>; softening: <yes|no>
-Units: <id: item count, status open|closed|closed-leads-pending|closed-owner-questions-open|closed-known-wrongs|closed-by-stopping-rule|final-check (date, round, and the pin a closed unit closed at); for closed-leads-pending and final-check, "was <status>": the closed status it returns to (references/round.md, "Closed statuses"), which final-check carries forward from closed-leads-pending; and any note references/round.md adds: "checked at <new pin>, round F", "known wrongs fixed in the final check (date)", or the open rule-meaning questions of a unit closed by an override or a stopping rule, or left open by its round F>
+Units: <id: item count, status open|closed|closed-leads-pending|closed-owner-questions-open|closed-known-wrongs|closed-by-stopping-rule|final-check (date, round, and the pin a closed unit closed at); for closed-leads-pending and final-check, "was <status>": the closed status it returns to (references/round.md, "Closed statuses"), which final-check carries forward from closed-leads-pending; and any note references/round.md adds: "checked at <new pin>, round F", "known wrongs fixed or found no longer wrong in the final check (date)", or the open rule-meaning questions of a unit closed by an override or a stopping rule, or left open by its round F>
 Unit order: <ids in order>; the next unit waits for the owner's go: <yes|no>
 Rulings: <ids with one-line summaries; the decision log is the master copy>
 Reader mode: <solo | N readers per chunk | external>; chunk ≈ 70 items; concurrency cap <n>; probes <yes|no>
