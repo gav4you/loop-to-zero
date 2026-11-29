@@ -48,7 +48,7 @@ part of the fix, not a counted pass. Whole-unit re-reads have found several time
 
 - **History.** Earlier reasoned oks live in each round's `report.json` notes, readers' `agent-*.jsonl` lines and
   `fixcheck-*.jsonl` lines (r0 excluded; this round's included), and your near-misses in `S/boundaries.md` and dismissals in each round's `retro.md`; earlier wrongs in
-  `confirmed.json`. Look up the item's id (and a split part's old id: `references/setup.md`, step 4) in
+  `confirmed.json`. Look up the item's id (and, for an item split from another, its old id: `references/setup.md`, step 4) in
   those, in the unit's earlier `S/<unit>/r*/confirmed.json` files, in `S/judgments.jsonl`,
   in an adopted loop's own records of its rounds (`references/setup.md`, "Adopting a loop that already runs"),
   and in any discovery state folder (the same files under `S/discovery/`, its `boundaries.md` and `judgments.jsonl`
@@ -294,8 +294,8 @@ or a fix.
   State in the note what the search cannot see.
 - **When an item states a rule and its exceptions,** read the whole implementation once and list every
   case. Patching one exception per round kept the same item wrong for three rounds.
-- **After two fixes of the same universal have failed** (the id is confirmed wrong a third time, a split part's old id counted with it, an `evidence-moved` confirm
-  not counted, and each earlier fix narrowed the claim), don't narrow it a third time, and say so in the `repeatNote` (for a split part, whose old id `record` does not
+- **After two fixes of the same universal have failed** (the id is confirmed wrong a third time, the old id of an item split from another counted with it, an `evidence-moved` confirm
+  not counted, and each earlier fix narrowed the claim), don't narrow it a third time, and say so in the `repeatNote` (for an item split from another, whose old id `record` does not
   match, in its note, with no `repeatReason`). Adding an exception
   ("every X except Y") or another qualifier is a narrowing too, proven or not. Subtract the universal, or
   replace it with a claim with no universal that the cited lines show (what the code does there, not what it
@@ -324,7 +324,10 @@ into the items, an applied owner answer) overturns nothing: note it in `retro.md
 only the new text. On a fix, it means the wrong the fix answered was false: confirm it at the pin, then treat it as an
 overturned verdict ("Reverting fixes caused by false wrongs", below) and log a lesson. Fix its other real wrongs as a follow-up commit (a find in old text is swept first: steps 1 to 6), then run the fix
 checker on that follow-up's items (the next
-iteration). Repeat until a check returns 0; it usually takes one or two. A fix checker's wrong you don't confirm goes in
+iteration). Repeat until a check returns 0; it usually takes one or two. A check counts once it covers its whole input and every
+cite its lines list is in its render log (`render-fixcheck-<K>-<part>.jsonl`): a part `record` shows with `notJudged`
+or `notRun` is continued from its next input position, and one that cites a line it never rendered is checked
+again as a new part of its iteration. A fix checker's wrong you don't confirm goes in
 the round's `retro.md` under its iteration, with its reason and the file:line that answers it, or, where the
 confirm checks park it, the question it waits on; a check whose only wrongs are so noted, or placed where no follow-up fixes them (such as an `outsideBar` entry, a
 lead or a "deferred" line), counts as returning 0 (`record` still counts them, so report it as "returned 0 after

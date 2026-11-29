@@ -28,7 +28,7 @@ Map the project's own words onto these, and use the project's words with the own
 | writer | You: the only one who records, fixes and commits. |
 | unit | What closes. The project may call it a wave, slice, batch, phase, module, chapter or area. |
 | item | What is judged: a row, claim, requirement, statement or test. |
-| round | One read, fix, check and learn cycle on one unit. |
+| round | One read, fix, check and learn cycle on one unit (in discovery, one unit's read within a pass, which fixes by class once every unit is read: `references/setup.md`, step 9). |
 | pass | One read of every item in a unit from one snapshot. It counts toward zero only at full depth. A discovery pass is one such read of every unit. |
 | chunk | A range of about 70 items. Each of its readers is one job. |
 | part | A fix-check part: a split of a fix batch into about 70 changed items, one fix checker each, named `p1`, `p2`, ... (`fixcheck-<K>-<part>`). Not a chunk. |
@@ -203,7 +203,7 @@ Nothing is edited and no counted reader runs until the owner has answered. Only 
    re-record the measure with the sweep's finds counted as "found by none". Finds in other units go to
    their logs, never into this unit's find list.
 5. **Check:** the fix checker reads every changed and named item; follow-ups are checked until a check
-   returns 0. A stronger reviewer, if available, re-judges the find list, the `rejected` list, the wrongs
+   returns 0 (`references/fixing.md`, "After the fix checker"). A stronger reviewer, if available, re-judges the find list, the `rejected` list, the wrongs
    dismissed in `retro.md` (`references/fixing.md`, "The confirm checks" and "After the fix checker"), the
    `restated` list and the near-misses in `boundaries.md`.
 6. **Learn:** the retro (`references/learning.md`).
