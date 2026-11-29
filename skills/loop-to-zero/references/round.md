@@ -153,7 +153,8 @@ answer an existing entry already covers, it goes in `rejected` with the entry's 
 (`references/fixing.md`, "Carrying a ruling into the items" and "Reverting"); then that pass counts if it still meets the conditions
 above. If the answer makes the item wrong, it is a wrong of that
 pass (one no reader marked takes the `foundBy` its `pending` entry kept; a point it makes wrong in text a fix wrote this
-round is fixed in a follow-up and adds nothing to the pass): fix it and continue.
+round is fixed in a follow-up and adds nothing to the pass, and the id leaves `pending` for its other list,
+if any): fix it and continue.
 The same holds while any open owner question holds drafted fixes (such as an override question or a ruling-level lead):
 a new round would read text known to be wrong. Wait for the answer, then apply the drafts (or close as the owner
 chose).
