@@ -807,7 +807,7 @@ test('record: a wrong naming a file:line the reader never rendered is a PROBLEM'
   editJsonl(path.join(RD(S), 'agent-c1-a.jsonl'), (rows) => rows.map((r) => (r.id === 'A02' ? { ...r, note: 'see src/billing.js:9' } : r)));
   fails(ltz(['record', S, 'u1', '1', ...READERS]), /c1-a: A02 .*none of the file:line refs in its note \(src\/billing\.js:9\) is in its render log/);
 });
-test('record: a wrong may name a cited file its reader found missing at the pin (C1), and nothing else unrendered', () => {
+test('record: a wrong may name a cited file its reader could not show at all (missing, unrouted, or a refused path with a letter or digit), and nothing else unrendered', () => {
   const S = baseCopy();
   const note = (n) => editJsonl(path.join(RD(S), 'agent-c1-a.jsonl'), (rows) => rows.map((r) => (r.id === 'A02' ? { ...r, note: n } : r)));
   const rec = () => ltz(['record', S, 'u1', '1', ...READERS]);
