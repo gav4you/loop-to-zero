@@ -195,7 +195,7 @@ closed status `loop.md` kept for it ("was <status>", carried forward from `close
 statuses" does for an override's close), or to `closed-leads-pending` again, with the same "was" status, if a lead logged since
 round F's snapshot is still open. What "Blocked only by what a re-read can't clear" waits on (such as a `pending-owner` verdict round F records
 that blocks a close, an open defect when `defectsBlock` is set, or an owner question holding drafted fixes) keeps
-the unit in `final-check` until the owner answers. If round F finds any wrong in text the closing pass read that the pin the unit closed at refutes under the bar of its close (other than one on an item the closing count already holds, such as a known wrong's: "Known wrongs", below), the unit is reported with its adjusted closing
+the unit in `final-check` until the owner answers. If round F finds any wrong in text the closing pass read that the pin the unit closed at refutes under the bar of its close (other than one on an item the closing count already holds, an earlier round F's adjustment included, such as a known wrong's: "Known wrongs", below), the unit is reported with its adjusted closing
 count (`<closing count> (adj <closing count + n>, found in the final check, <date>)`), never as a clean zero; report apart each wrong it confirms that this test leaves out. A `closed-known-wrongs` unit whose
 known wrongs are all fixed or found no longer wrong stays `closed-known-wrongs`, with `loop.md` noting "known wrongs
 fixed or found no longer wrong in the final check (date)". If a known wrong that is still wrong remains unfixed, follow SKILL.md's "Owner overrides" (one challenge, the owner's choice).
