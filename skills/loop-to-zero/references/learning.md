@@ -125,11 +125,12 @@ only a closing count keeps the bar of its close.
 1. **Sort each confirmed wrong on two axes.**
    - **Origin:** pre-existing text (only when no other origin fits); your own edit (for a wrong in text a fix wrote
      that no earlier round has read, it wins over a new class and writer misjudgment, and yields to evidence moved or a missing ruling where nothing but the
-     new pin or a ruling given since made it wrong); a new class; a missing ruling; evidence moved (the owner moved the pin and only the new evidence
+     new pin or a ruling given since made it wrong); a new class; a missing ruling (for either, evidence moved instead where
+     the pin below doesn't refute the item even under today's bar); evidence moved (the owner moved the pin and only the new evidence
      refutes the item: the pin in the `pin.json` of the last round that judged that text ok (for a fix's text no
      round has read since, the fix's own round) doesn't refute it; such a wrong adjusts no
-     earlier round's count and is no miss of any kind (an earlier round's reader's, an earlier pass's or the fix checker's): it
-     writes no lesson and no `judgments.jsonl` line (the earlier verdict was right at its pin), is left out of
+     earlier round's count and is no miss of an earlier reading (an earlier round's reader's, an earlier pass's or the fix checker's): it
+     writes no lesson for those and no `judgments.jsonl` line (the earlier verdict was right at its pin), is left out of
      the estimate's calibration (step 3), and does not count toward the escalation trigger;
      `references/round.md`, "Between rounds only"). A verdict of yours later overturned is "writer misjudgment"; when
      a ruling overturns it, it is "missing ruling" if the bar lacked the ruling's point, and "writer misjudgment"

@@ -70,7 +70,7 @@ part of the fix, not a counted pass. Whole-unit re-reads have found several time
       - `earlier-miss`: a different claim of the same class, in old text, that earlier passes missed;
       - `evidence-moved`: only the new evidence refutes it, after a pin move (origin "evidence moved":
         `references/learning.md`, "The retro"); the `repeatNote` names the pin move's decision id. It is no fix
-        failure and no miss: it logs no lesson and does not count toward the escalation trigger.
+        failure and no earlier miss: it logs no lesson for either, and does not count toward the escalation trigger.
 
       Where several fit, `plain-fix-failure` wins while the refuted claim still stands, and then
       `evidence-moved` when only the new evidence refutes it.

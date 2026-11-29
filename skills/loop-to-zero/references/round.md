@@ -258,7 +258,7 @@ During discovery, read "between rounds" here as "between passes".
   unit's close, or not), and move only on their answer. Set it to a tag or commit, never a branch name (`snapshot` records the commit it resolves to). `reach` needs a single git evidence source: with folder or several sources, build the same three groups by hand from a diff of the old and new evidence (for the logged searches, run `ltz searches <S> --rounds all --at-current` on a scratch copy of the state folder whose `config.json` points at the new evidence), and pin a new folder by its sha256. Closed units stay closed at the pin they closed at (write it on `loop.md`'s Units
   line), and their reach runs from that pin, or from the pin of a later "checked at <pin>, round F" note on that line (when
   it is not the current one, run `ltz reach` on a scratch copy of
-  the state folder whose `config.json` pins it); tell the owner how many of their items the move reaches, and ask whether to reopen them.
+  the state folder whose `config.json` pins it), and count in any item a later round F edited at another pin; tell the owner how many of their items the move reaches, and ask whether to reopen them.
   Re-check earlier fixes' bounds at the new pin with `ltz searches <S> --rounds all --at-current` (and on
   `S/discovery` too, if discovery ran, after pointing its `config.json` evidence at the new pin). A wrong only
   the new evidence refutes has origin "evidence moved" (`references/learning.md`, "The retro"). When its fix
