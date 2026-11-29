@@ -555,7 +555,8 @@ before it read them, or (with the owner's OK) a read of an owner-dropped tail.
   - each file must cover exactly the positions it supplies, once, so the parent's lines inside a
     rerun's range, and an earlier rerun's lines a later one supersedes, are not needed or used. A
     file that supplies no position (a parent whose whole range was re-read, or a rerun wholly
-    superseded) need not exist, nor its render log; when it exists, its wrongs still get that warning;
+    superseded) need not exist, nor its render log; when it exists, its wrongs still get that warning. Nor
+    need those of a slot the owner dropped before its first line (`dropped-by-owner`: "Dropped ranges");
   - a line outside a rerun's own P-Q is a PROBLEM;
   - each line is checked against the render log of the slot whose file it came from (a rerun's own
     `render-<slot>.jsonl`), for rendering, cites and the file:line of a `wrong` note, and `cites_read`

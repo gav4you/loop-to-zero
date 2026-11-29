@@ -234,6 +234,9 @@ measure.
 A reader's range dropped with the owner's approval (queue state `dropped-by-owner`, with the decision id, `P-n`) means the
 pass was not full depth, so it cannot close the unit, unless reruns read the whole dropped tail before step 3's
 spot-check draw (one per round: `spotcheck` refuses a second), and so before any of the unit's items is edited (`scripts/README.md`, "Re-runs and supplementary reads").
+A wrong in a dropped range no rerun read, found by another reader, is no miss of the dropped reader (no render-log
+remedy, no lesson). That chunk's found-by-one-reader count and its estimate (`partial` in `measure.json`), and the
+total and any calibration ratio that include them, are partial: report them so, and not as one reader missing things.
 
 ## Between rounds only
 During discovery, read "between rounds" here as "between passes".

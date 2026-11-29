@@ -623,14 +623,18 @@ export function record({ S, unit, R, chunkReaders }) {
           }
           continue;
         }
-        if (!fs.existsSync(rp)) {
+        // A slot the owner dropped before it wrote a line supplies only dropped positions: neither its result file
+        // nor its render log need exist.
+        const onlyDropped = [...sup].every((p) => inDrop(src.slot, p));
+        const hasFile = fs.existsSync(rp);
+        if (!hasFile && !onlyDropped) {
           problems.push(`${lab}: result file is missing (${rp})${src.parent ? `; it supplies positions ${src.from}-${src.to}` : ''}`);
           continue;
         }
-        const { rows, errors } = readJsonl(rp, { strict: false });
+        const { rows, errors } = hasFile ? readJsonl(rp, { strict: false }) : { rows: [], errors: [] };
         for (const e of errors) problems.push(`${lab}: ${e}`);
         const log = loadRenderLog(renderLogPath(rd, src.slot));
-        if (log.missing) problems.push(`${lab}: render log is missing (render-${src.slot}.jsonl); nothing it judged was rendered`);
+        if (log.missing && !(onlyDropped && !rows.length)) problems.push(`${lab}: render log is missing (render-${src.slot}.jsonl); nothing it judged was rendered`);
         for (const e of log.errors) problems.push(`${lab}: render log ${e}`);
         for (const lp of log.lines.keys()) renderedPaths.add(lp);
         const cov = slotCoverage({ list, from: src.from, to: src.to, rows, canaryIds: plantedFor(plan, src.slot) });

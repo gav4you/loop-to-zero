@@ -92,7 +92,8 @@ retire; quiet is not a reason to delete one.
 - **"Who found it"** includes "none (writer)" for the writer's own re-check of a past verdict, recorded as
   `foundBy: "spot-check"` unless a sweep found it.
 - **A round still being read** is reported as "r9: at least 1 (reading incomplete)".
-- **A chunk's measure counts only when all its readers are done.**
+- **A chunk's measure counts only when all its readers are done** (one the owner dropped counts as done:
+  `references/round.md`, step 8).
 
 ## Back-propagation
 A lesson that exposes a flaw also re-judges the earlier verdicts the same flaw could have produced, and
@@ -133,7 +134,7 @@ only a closing count keeps the bar of its close.
      `references/round.md`, "Between rounds only"). A verdict of yours later overturned is "writer misjudgment"; when
      a ruling overturns it, it is "missing ruling" if the bar lacked the ruling's point, and "writer misjudgment"
      if the entry covered it and you misread it.
-   - **Who found it:** every reader of its chunk; some but not all (name the reader that missed it); none (the writer's own check (`spot-check`), a sweep, an audit, the fix
+   - **Who found it:** every reader of its chunk; some but not all (name the reader that missed it, but not for a range the owner dropped: `references/round.md`, step 8); none (the writer's own check (`spot-check`), a sweep, an audit, the fix
      checker in old text, or the extract).
 
    **For each wrong a reader missed, check its render log** before choosing a remedy. If the reader never

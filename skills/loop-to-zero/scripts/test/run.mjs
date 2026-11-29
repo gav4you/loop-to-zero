@@ -1488,6 +1488,25 @@ test('record: a chunk with an owner-dropped range is not full depth and the roun
   eq([by.A06.verdict, rep.counts.unread, rep.countsAsZero], ['unread', 1, false], 'unread, not ok');
 });
 
+test('record: a slot the owner dropped before its first line needs no result file or render log', () => {
+  const S = baseCopy();
+  wj(path.join(RD(S), 'confirmed.json'), {});
+  fs.rmSync(path.join(RD(S), 'agent-c1-b.jsonl'));
+  fs.rmSync(path.join(RD(S), 'render-c1-b.jsonl'));
+  fails(ltz(['record', S, 'u1', '1', ...READERS]), /c1-b: result file is missing/, 'control: not dropped');
+  passes(ltz(['queue', S, 'u1', '1', 'init', '--pairs', 'c1=c1-a,c1-b', 'c2=c2-a,c2-b']));
+  passes(ltz(['queue', S, 'u1', '1', 'mark', 'c1-b', 'dropped-by-owner', '--ruling', 'D-9']));
+  const r = passes(ltz(['record', S, 'u1', '1', ...READERS]));
+  ok(!/render log is missing/.test(r.out), r.out);
+  const m = rj(path.join(RD(S), 'measure.json'));
+  eq([m.fullDepth, m.chunks.c1.fullDepth, m.chunks.c2.fullDepth], [false, false, true], 'not full depth');
+  eq(m.chunks.c1.droppedRanges, [{ slot: 'c1-b', from: 1, to: 6, ruling: 'D-9' }], 'its whole range dropped');
+  ok(m.chunks.c1.estimate.partial, 'its estimate is partial');
+  // A render log alone, with no result file, is still read.
+  fs.writeFileSync(path.join(RD(S), 'render-c1-b.jsonl'), 'not json\n');
+  fails(ltz(['record', S, 'u1', '1', ...READERS]), /c1-b: render log/, 'a broken render log');
+});
+
 test('r0: snapshot writes a one-window list; queue init, mark done and record work; round 0 can close', () => {
   const S = makeS();
   const r = passes(ltz(['snapshot', S, 'u1', '0']));
