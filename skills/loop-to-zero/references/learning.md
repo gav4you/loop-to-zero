@@ -8,7 +8,7 @@ round) to the `judgments.jsonl` of the state folder that holds that verdict's ro
 | Trigger | What it shows |
 |---|---|
 | The owner overrules a verdict, or gives a ruling (asked or not) | Your reading of a rule was off, or a ruling was missing from the bar |
-| A reader, a later round or the fix checker finds a wrong in an item you edited, or in one a past pass marked ok (not one of origin "evidence moved": "The retro", step 1; for a "missing ruling" one, "Back-propagation"; nor a `restated` one: `references/round.md`, "Known wrongs") | Your fix overreached, or an earlier pass missed it |
+| A reader, a later round or the fix checker finds a wrong in an item you edited, or in one a past pass marked ok (not one of origin "evidence moved": "The retro", step 1; for a "missing ruling" one, "Back-propagation"; nor a `restated` one: `references/round.md`, "Known wrongs"; nor one on an item an earlier round F's adjustment already counts: `references/round.md`, step 8) | Your fix overreached, or an earlier pass missed it |
 | Confirmation overturns a reader's wrong, or a spot-check overturns one of its oks | The brief or the classes are unclear |
 | A repeat: an id an earlier round confirmed is confirmed again for an overlapping class (`ltz record` flags it) | The evidence plainly refutes it: your fix failed, or an earlier pass missed it (`earlier-miss`), so it is `wrong`. After a pin move, a repeat only the new evidence refutes is neither: origin "evidence moved" (`references/fixing.md`, "A repeat"; "The retro", step 1); for a "missing ruling" one, "Back-propagation". A rule's meaning (SKILL.md, Terms) is in dispute, and the item's truth turns on that meaning: it is `pending-owner` (`references/fixing.md`) |
 | A reader of the chunk missed a confirmed wrong that another reader found | Check the missing reader's render log first ("The retro", step 1). It showed the refuter and still passed: the class is easy to miss, so propose a sharper wording. It never showed it: it failed to look, so the remedy is reading depth, not wording |
@@ -128,7 +128,8 @@ only a closing count keeps the bar of its close.
      the pin below doesn't refute the item even under today's bar); evidence moved (the owner moved the pin and only the new evidence
      refutes the item: the pin in the `pin.json` of the last round that judged that text ok (for a fix's text no
      round has read since, the fix's own round) doesn't refute it; such a wrong adjusts no
-     earlier round's count (a closed unit's closing count goes by `references/round.md`, step 8) and is no miss of an earlier reading (an earlier round's reader's, an earlier pass's or the fix checker's): it
+     earlier round's count (a closed unit's closing count goes by `references/round.md`, step 8; one that adjusts it writes
+     the closing round's `judgments.jsonl` line, but no lesson) and is no miss of an earlier reading (an earlier round's reader's, an earlier pass's or the fix checker's): it
      writes no lesson for those and no `judgments.jsonl` line (the earlier verdict was right at its pin), is left out of
      the estimate's calibration (step 3), and does not count toward the escalation trigger;
      `references/round.md`, "Between rounds only"). A verdict of yours later overturned is "writer misjudgment"; when
