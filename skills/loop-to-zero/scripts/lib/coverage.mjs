@@ -148,7 +148,8 @@ export function noteNamesLoggedLine(log, note) {
  * named: "a.md" is not found inside "docs/ba.md" or "a.mdx".
  */
 export function noteNamesAbsentPath(log, note) {
-  const text = String(note ?? '').replace(/\\/g, '/');
+  // Slashes as normPath logs them: backslashes turned, doubled slashes collapsed (a UNC path, "docs//x.md").
+  const text = String(note ?? '').replace(/\\/g, '/').replace(/\/{2,}/g, '/');
   for (const p of log.absent) {
     if (!p) continue;
     let i = -1;

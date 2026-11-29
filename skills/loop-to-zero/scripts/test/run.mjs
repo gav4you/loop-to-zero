@@ -830,6 +830,9 @@ test('record: a wrong may name a cited file its reader could not show at all (mi
   ok(rjl(path.join(RD(S), 'render-c1-a.jsonl')).some((e) => e.t === 'cite' && e.status === 'bad-path'), 'logged as bad-path');
   note('C1: ../outside.js:1 is a path render refuses');
   passes(rec(), 'a path render refuses (bad-path) has no line to show either: its attempt stands in');
+  fails(ltz(['show', S, 'u1', '1', 'c1-a', '\\\\srv\\share\\x.md:3']), /could not be shown/);
+  note('C1: \\\\srv\\share\\x.md:3 is a UNC path, refused');
+  passes(rec(), 'a UNC path named as cited matches its logged form (slashes collapsed)');
   // A path no evidence source claims (no-source) needs a prefixed source to arise; the render log line it writes is
   // appended here as render would write it.
   note('C1: other/x.js:1 is in no evidence source');
