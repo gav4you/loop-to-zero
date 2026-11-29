@@ -892,7 +892,7 @@ Notes on these fields:
       - `"new-text"`: the wrong is in text an earlier fix introduced;
       - `"earlier-miss"`: a different claim of the same class, in old text, that was missed earlier;
       - `"evidence-moved"`: only the new evidence refutes it, after a pin move. It is no fix failure and no
-        miss (`references/learning.md`, "The retro").
+        earlier miss (`references/learning.md`, "The retro").
 
       **Tie-break:** if the refuted claim is still standing, it is `"plain-fix-failure"`; otherwise, if only the
       new evidence refutes it, `"evidence-moved"`.

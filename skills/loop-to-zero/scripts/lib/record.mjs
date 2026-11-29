@@ -16,7 +16,7 @@ import { estimateRemaining, estimateRange, ESTIMATE_CAVEAT, round2 } from './est
 const RESERVED = new Set(['pending', 'defects', 'withdrawn', 'outsideBar', 'ruledKept', 'rejected', 'restated']);
 // plain-fix-failure: the earlier fix did not settle it; new-text: the wrong is in text an earlier fix
 // introduced; earlier-miss: a different claim of the same class in old text, missed earlier;
-// evidence-moved: only the new evidence refutes it, after a pin move (no fix failure and no miss).
+// evidence-moved: only the new evidence refutes it, after a pin move (no fix failure and no earlier miss).
 export const REPEAT_REASONS = ['plain-fix-failure', 'new-text', 'earlier-miss', 'evidence-moved'];
 // Verdicts: readers give ok or wrong; the writer records pending-owner and defect; report.json adds
 // unread for an item no reader read, and outside-bar for a reader wrong the writer listed as outside a

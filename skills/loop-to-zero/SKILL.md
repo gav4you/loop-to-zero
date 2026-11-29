@@ -37,7 +37,7 @@ Map the project's own words onto these, and use the project's words with the own
 | bar | What counts as wrong, kept in `classes.md`: the approved classes, the accepted-by-ruling entries, the three lenses, the universal words, "When two classes fit", "Accepted forms" and any reader guidance. Open: classes found later are added and reported. Frozen: no new classes after a stated round (owner rulings still enter); a wrong the snapshot already held that fits none of the classes goes in `confirmed.json`'s `outsideBar` list (not a false alarm) and is listed for the owner, not counted. |
 | class | A named kind of wrong, with a definition and a fix form. |
 | sweep / seed | A search over every item for one class. The seed is the confirmed wrong that starts it. |
-| refuter | The file:line at the pin that shows an item wrong. A lead or a `cross-unit-edits.txt` line with no such line (a revert, a stale dependent, a re-judge, a pin move's reach) holds instead what its format in `references/state-template.md` gives. |
+| refuter | The file:line at the pin that shows an item wrong. A lead or a `cross-unit-edits.txt` line with no such line holds instead what its format in `references/state-template.md` gives. |
 | cold | Reading without earlier verdicts, fix reasons or lessons. |
 | union | Every wrong that any reader of a chunk marked. |
 | find list | `confirmed.json`: the round's confirmed wrongs. |
@@ -250,7 +250,7 @@ Nothing is edited and no counted reader runs until the owner has answered. Only 
 | "The sweep for the fixed wording came back clean" | That proves no regression. Sweep by subject, cite and file |
 | "I read the diff; the fix is fine" | Open every named item, and every field of the changed item |
 | "My fix is obviously right; skip the fix checker" | Your own clauses are the most-missed wrongs |
-| "It was flagged again; park it with the owner" | If the evidence plainly refutes it, your earlier fix failed or an earlier pass missed it (after a pin move, a repeat only the new evidence refutes is neither, and logs no lesson: `references/fixing.md`): it is `wrong`, so fix it and log a lesson. Only the Verdicts exceptions go to the owner: a dispute over a rule's meaning, a boundary silent on the refuter, or wording a ruling approved |
+| "It was flagged again; park it with the owner" | If the evidence plainly refutes it, your earlier fix failed or an earlier pass missed it (after a pin move, a repeat only the new evidence refutes is neither, and logs no lesson for either: `references/fixing.md`): it is `wrong`, so fix it and log a lesson. Only the Verdicts exceptions go to the owner: a dispute over a rule's meaning, a boundary silent on the refuter, or wording a ruling approved |
 | "The option conflicts with a past ruling; leave it out" | Offer it as "amend <ruling>" |
 | "Make up a class now" | Classes come from repo research; a new one also logs a lesson |
 | "Freeze the bar to finish faster" | That is the owner's call |

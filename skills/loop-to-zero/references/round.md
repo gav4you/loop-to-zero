@@ -106,7 +106,8 @@ measure counts them as found by none.
   this unit's old text (snapshot text the fix did not change, already wrong before it: a named item, an unchanged field, or a clause the fix kept word for word; one the fix made wrong counts as text it
   wrote: `references/learning.md`, "Counting") go into
   `confirmed.json` (`"foundBy": "fixcheck"`). An "old text held" find is not one: it overturns the fix's wrong
-  (`references/fixing.md`, "After the fix checker"). Re-run `record` after every fix check, a clean one included: it reads the checker's
+  (`references/fixing.md`, "After the fix checker"). A find on a `rejected` id, in text a revert restored, moves out
+  of that list into the wrongs with no `foundBy` (the reader's find, confirmed late). Re-run `record` after every fix check, a clean one included: it reads the checker's
   result files (the fix-check counts, and any "ruled:" ok). A find in another
   unit's old text is handled like a sweep hit there (SKILL.md, "Cross-unit effects", under the owner's cross-unit
   policy); an `outside-bar` one there is not edited or counted: list it for the owner in the report, with its unit.
@@ -115,9 +116,8 @@ measure counts them as found by none.
   "The confirm checks" and "After the fix checker"), the `restated` list and the near-misses in `S/boundaries.md` before the round ends. A wrong it raises that you confirm is handled like a
   fix checker's find (above), with `"foundBy": "spot-check"` where it goes into `confirmed.json` (a wrong dismissed in `retro.md` keeps the value
   its source takes, such as `"fixcheck"` for a fix checker's); one from the
-  `rejected` list (or a fix checker's find on such an id, in text a revert restored), or a `restated` one the
-  reviewer shows is another claim than its `of` names, instead moves out of that list into the wrongs with no
-  `foundBy` (the reader's find, confirmed late). The writer
+  `rejected` list, or a `restated` one the reviewer shows is another claim than its `of` names, instead moves
+  out of that list into the wrongs with no `foundBy` (the reader's find, confirmed late). The writer
   adds to `boundaries.md` in step 3: an
   item confirmed ok after real doubt (a near-miss), with one line on why.
 

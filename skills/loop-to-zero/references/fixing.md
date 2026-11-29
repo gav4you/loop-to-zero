@@ -292,7 +292,8 @@ or a fix.
 - **When an item states a rule and its exceptions,** read the whole implementation once and list every
   case. Patching one exception per round kept the same item wrong for three rounds.
 - **After two fixes of the same universal have failed** (the id is confirmed wrong a third time, a split part's old id counted with it, an `evidence-moved` confirm
-  not counted, and each earlier fix narrowed the claim), don't narrow it a third time, and say so in the `repeatNote`. Adding an exception
+  not counted, and each earlier fix narrowed the claim), don't narrow it a third time, and say so in the `repeatNote` (for a split part, whose old id `record` does not
+  match, in its note, with no `repeatReason`). Adding an exception
   ("every X except Y") or another qualifier is a narrowing too, proven or not. Subtract the universal, or
   replace it with a claim with no universal that the cited lines show (what the code does there, not what it
   does everywhere). This wins over section 2's "keep the claim, state its scope" even where exclusivity is the

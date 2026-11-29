@@ -89,9 +89,9 @@ Your judgments get no independent check, so the mode makes up for it with order 
   that such an audit found.
 - **Poll a background run until it completes,** and fetch the result before counting it. A run that returns
   early reports a fake clean pass.
-- **When the reviewer is unavailable** (out of credits, say), ask the owner at a round boundary. Either wait,
-  or have a fresh Claude reader stand in, with the same brief, for the whole next round. If it becomes
-  unavailable mid-round, wait. The stand-in's reading is the round's reading, and commits follow it as
+- **When the reviewer is unavailable** (out of credits, say), ask the owner at a round boundary (during discovery, a pass
+  boundary: `references/round.md`, "Between rounds only"). Either wait, or have a fresh Claude reader stand in,
+  with the same brief, for the whole next round or pass. If it becomes unavailable mid-round or mid-pass, wait. The stand-in's reading is the round's reading, and commits follow it as
   usual. When the external reviewer returns, ask the owner how it re-checks the open owed items (a process
   decision), listing them by unit and saying which units have closed or are in `final-check` (a find there is a lead, below). A report
   from a re-check outside the rounds is an outside finding (`references/setup.md`, "Existing outside
