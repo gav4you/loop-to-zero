@@ -226,7 +226,8 @@ Reply with the path, the counts, and one line per wrong.
    - **Coverage is computed from the files,** never taken from a reader's word. A sampled pass once left 384
      items uncovered.
    - **A reader that trims its cites to pass the check** (a result line whose note relies on a line its `cites`
-     omit, or with no `cites` for an item that has some) has its whole range (its slot's FROM to TO, short of any tail the owner dropped) re-read.
+     omit, or with no `cites` for an item that has some; `record` does not flag this, so check each reader's lines
+     for it at coverage) has its whole range (its slot's FROM to TO, short of any tail the owner dropped) re-read.
    - **A reader whose ok notes repeat one text, or are blank,** on 5 or more items (`ltz record` warns, refs
      and numbers aside) wrote a default, not a reading: give that reader's whole range (its slot's FROM to TO, short of any tail the owner dropped) a supplementary read, as below.
    - **A reader that admits shortcuts or unchecked areas** ("read only the first lines", "area 2 not

@@ -140,9 +140,11 @@ The unit closes when one pass meets all of these:
   readers mark ok an item that describes a code fault accurately, so the round's verdicts can miss one);
 - none of its items edited after the pass read them (a past round adjusted to 0 included).
 
-Before the close, judge as step 3 does each open "deferred" line in `S/cross-unit-edits.txt` logged for the unit
-after its step 3. A wrong it confirms is a wrong of this pass, and a revert it calls for is an edit after the
-read: either goes through steps 4 and 5, and the unit stays open.
+Before any close (a stopping rule's or an override's too), judge as step 3 does each open "deferred" line in
+`S/cross-unit-edits.txt` logged for the unit after its step 3. A wrong it confirms is a wrong of this pass, and a
+revert it calls for is an edit after the read: either goes through steps 4 and 5, and the unit stays open (under an
+override, its fix is held, and the item goes to `S/known-wrongs.txt` if the owner keeps the close: SKILL.md, "Owner
+overrides").
 
 **Blocked only by what a re-read can't clear.** When a pass's only blockers are `pending-owner` items, or open
 defects when `defectsBlock` is set, and nothing was edited after it was read, don't start another round:
@@ -192,7 +194,7 @@ closed status `loop.md` kept for it ("was <status>", carried forward from `close
 statuses" does for an override's close), or to `closed-leads-pending` again, with the same "was" status, if a lead logged since
 round F's snapshot is still open. What "Blocked only by what a re-read can't clear" waits on (such as a `pending-owner` verdict round F records
 that blocks a close, an open defect when `defectsBlock` is set, or an owner question holding drafted fixes) keeps
-the unit in `final-check` until the owner answers. If round F confirmed any wrong in text the closing pass read (other than an "evidence moved" one, or a "missing ruling" one that a ruling given or amended, or a question answered, after the close made wrong: report those apart; and other than one on a known wrong's, or a `revert` or `stale` lead's, item that the closing count already holds: "Known wrongs", below), the unit is reported with its adjusted closing
+the unit in `final-check` until the owner answers. If round F confirmed any wrong in text the closing pass read (other than an "evidence moved" one, or a "missing ruling" one that a ruling given or amended, or a question answered, after the close made wrong: report those apart; and other than one on an item the closing count already holds, such as a known wrong's or a `revert` or `stale` lead's: "Known wrongs", below), the unit is reported with its adjusted closing
 count (`<closing count> (adj <closing count + n>, fixed in the final check, <date>)`), never as a clean zero. A `closed-known-wrongs` unit whose
 known wrongs are all fixed stays `closed-known-wrongs`, with `loop.md` noting "known wrongs fixed in the final check
 (date)". If a known wrong remains unfixed, follow SKILL.md's "Owner overrides" (one challenge, the owner's choice).

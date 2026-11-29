@@ -97,8 +97,8 @@
 
 ## When a fresh launch is allowed
 "A fresh agent" here means a fresh reader of the round's own kind: a new agent in agent mode, a fresh run of the
-external reviewer under the same brief when it is the reader mode, and in solo mode your own read after a context
-reset (`references/modes.md`). A fresh launch never changes the round's reader mode (`references/round.md`,
+external reviewer under the same brief when it is the reader mode, a fresh stand-in in a stand-in round, and in
+solo mode your own read after a context reset (`references/modes.md`). A fresh launch never changes the round's reader mode (`references/round.md`,
 "Between rounds only"). There are six cases:
 - **cites never rendered, or a render that errored, or cites trimmed to pass the check,** in a reader's file
   (`references/briefs.md`, "When a check fails"): the windows holding those items are re-run with a fresh agent,

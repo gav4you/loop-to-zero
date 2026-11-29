@@ -63,7 +63,8 @@ retire; quiet is not a reason to delete one.
 - **A find in another open unit's old text counts for that unit** (`references/round.md`, step 5; a unit in `final-check` counts as closed here: SKILL.md, "Cross-unit effects"), never in the finding round's count: show that
   unit's latest full pass that read it as adjusted, and count it toward that unit's escalation trigger (an
   "evidence moved" one does neither: "The retro", step 1). If that
-  unit's current round already holds it in its find list, it counts there only, and that round fixes it. A hit
+  unit's current round holds it in its find list, or a reader of that round marked it and its step 3 has not run,
+  it counts there only, and that round fixes it. A hit
   logged for it as "deferred" counts in the round that judges it (`references/round.md`, step 3). A find edited
   into a unit with no full pass yet counts in the report's cross-unit counts (`references/owner-asks.md`,
   "Reporting a round", item 4), never in its round 1's count, since round 1 reads the fixed text, and toward that
@@ -125,7 +126,7 @@ only a closing count keeps the bar of its close.
      that no earlier round has read, it wins over a new class and writer misjudgment); a new class; a missing ruling; evidence moved (the owner moved the pin and only the new evidence
      refutes the item: the pin in the `pin.json` of the last round that judged that text ok (for a fix's text no
      round has read since, the fix's own round) doesn't refute it; such a wrong adjusts no
-     earlier round's count and is no miss of any kind (a reader's, an earlier pass's or the fix checker's): it
+     earlier round's count and is no miss of any kind (an earlier round's reader's, an earlier pass's or the fix checker's): it
      writes no lesson and no `judgments.jsonl` line (the earlier verdict was right at its pin), is left out of
      the estimate's calibration (step 3), and does not count toward the escalation trigger;
      `references/round.md`, "Between rounds only"). A verdict of yours later overturned is "writer misjudgment"; when
@@ -145,7 +146,8 @@ only a closing count keeps the bar of its close.
    covered the point is "writer misjudgment" and goes in `rejected`: `references/fixing.md`, "Reverting"), listed apart from the confirmed wrongs' origins. Record it in `confirmed.json`'s
    `withdrawn` list with the ruling id, so `ltz record` counts it apart. A wrong outside a frozen bar is not a false
    alarm either: it goes in the `outsideBar` list.
-2. **If the count rose,** say whether the bar moved (old text, newly seen) or your edits regressed.
+2. **If the count rose,** say whether the bar moved (old text, newly seen), the evidence moved (a pin move), or
+   your edits regressed.
    **Break the trend down by class** from the rounds' `confirmed.json` files (wrongs per class per round, each
    wrong under its first-listed class, computed with a tool). A
    falling total can hide a class that is flat or rising; name any such class in the report.
