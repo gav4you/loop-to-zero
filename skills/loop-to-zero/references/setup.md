@@ -136,7 +136,9 @@ test read may run (its reader, and an external reviewer on the same window when 
    escalation trigger, the known instances sweep patterns test, and the rounds `replay` measures (set
    `historyFolders: ["discovery"]` in the main config only; the discovery folder's own copy
    omits it). `S/`'s `classes.md` and decision log stay the master copies, and lessons, `defects.md`,
-   `owner-questions.md` and `cross-unit-edits.txt` (with its "deferred" lines, which round 1 reads there) stay in `S/`: copy `S/classes.md` (and `S/precedents.md`, if it exists) into `S/discovery/`, and mirror `S/checks/patterns/` to
+   `owner-questions.md`, `owed-rechecks.txt` and `cross-unit-edits.txt` (with its "deferred" lines, which round 1
+   reads there) stay in `S/`; carry each change to `S/config.json` into `S/discovery/config.json` (`historyFolders`
+   and `decisionLog` aside); copy `S/classes.md` (and `S/precedents.md`, if it exists) into `S/discovery/`, and mirror `S/checks/patterns/` to
    `S/discovery/checks/patterns/`, before each discovery snapshot and each `diffcheck`
    there, and again at once whenever they change (a ruling, a new class,
    a fix's new pattern or a pattern retired after a revert, each pattern change made in `S/checks/patterns/`

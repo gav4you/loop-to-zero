@@ -67,8 +67,8 @@ S/
   checks/            the project's extract script and any project checks
   checks/patterns/   class patterns (JSON); those marked "regression": true are re-run by ltz diffcheck
   discovery/         the discovery state folder, if discovery runs: the tools read it as the state folder
-                     (references/setup.md, step 9); lessons, defects, owner questions and
-                     cross-unit-edits.txt stay in S/
+                     (references/setup.md, step 9); lessons, defects, owner questions,
+                     owed-rechecks.txt and cross-unit-edits.txt stay in S/
   known-wrongs.txt   items a `closed-known-wrongs` unit closed with, and ranges dropped by override, for the final
                      targeted check: one line each, with the date and status open|settled (round F, date; for a known wrong found no longer
                      wrong, also why and any decision id that settled it). A known
