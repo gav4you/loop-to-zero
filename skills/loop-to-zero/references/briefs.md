@@ -260,7 +260,7 @@ Reply with the path, the counts, and one line per wrong.
      Readers mark ruled wording ok, so this is how it surfaces. `ltz record` lists them as `ruledOks` and warns about
      any neither pending as `ruled-wording` nor in `ruledKept` under that ruling. If the owner then amends the ruling, the item is a wrong of
      the round in which the amendment lands (`foundBy: "spot-check"`, unless its `pending` entry kept another; in text a fix wrote that round, a follow-up
-     instead: `references/learning.md`, "Counting"), or a lead if its unit is
+     instead, not counted in the round), or a lead if its unit is
      closed (a unit in `final-check` too, for an item its round F does not hold in `pending`: SKILL.md, "Cross-unit
      effects", and `references/round.md`, "Blocked only by what a re-read can't clear"). A ruled ok whose approved wording the evidence doesn't refute
      stays ok: its `record` warning stays too, and blocks nothing.

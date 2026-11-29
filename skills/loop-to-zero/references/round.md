@@ -153,7 +153,7 @@ answer an existing entry already covers, it goes in `rejected` with the entry's 
 (`references/fixing.md`, "Carrying a ruling into the items" and "Reverting"); then that pass counts if it still meets the conditions
 above. If the answer makes the item wrong, it is a wrong of that
 pass (one no reader marked takes the `foundBy` its `pending` entry kept; one in text a fix wrote this round is
-fixed in a follow-up instead, as `references/learning.md`, "Counting", says): fix it and continue.
+fixed in a follow-up instead, not counted in the pass): fix it and continue.
 The same holds while any open owner question holds drafted fixes (such as an override question or a ruling-level lead):
 a new round would read text known to be wrong. Wait for the answer, then apply the drafts (or close as the owner
 chose).
@@ -165,8 +165,7 @@ may still count it. If a later round finds it again at the same pin, it stays cl
 - `closed`;
 - `closed-owner-questions-open`, if the owner decided that owner questions (`rule-meaning`) don't block and the
   closing pass left `rule-meaning` items open (with none, the status is `closed`). If a later answer makes one of
-  its items wrong, log that as a lead (SKILL.md, "Cross-unit effects"), unless the unit is in `final-check` and its round F
-  holds it in `pending`, as `references/briefs.md`, "Ruled wording", says for an amended ruling's item. When the last of them is
+  its items wrong, log that as a lead (SKILL.md, "Cross-unit effects"). When the last of them is
   answered (`S/owner-questions.md` shows each one's decision id), the status becomes `closed`; if the unit is `closed-leads-pending` or `final-check` by then, its "was"
   status does. Only a unit closed on a zero pass takes this status: one that closes by an override or a stopping
   rule is `closed-known-wrongs` or `closed-by-stopping-rule` (below), which win, and its open `rule-meaning`
