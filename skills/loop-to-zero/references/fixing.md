@@ -102,9 +102,10 @@ part of the fix, not a counted pass. Whole-unit re-reads have found several time
 - **Partly true items** count as one wrong.
 - **A vague relation** ("A uses B", under the bar's vague-relation class, U13 in the starter set) is `wrong`
   without a refuting line: confirm that the verb names no action the evidence could show false, and record the
-  cited link as the line the rewrite will state. With no link in the item's cited lines, search the whole boundary
-  for one first: rewrite to a link found; with none, subtract the relation from a descriptive item (a requirement
-  item keeps it, and the gap is a `defect`: "Requirement items").
+  cited link as the line the rewrite will state (a requirement item is rewritten only by an owner ruling, with the
+  draft held: "Requirement items"). With no link in the item's cited lines, search the whole boundary for one
+  first: rewrite to a link found; with none, subtract the relation from a descriptive item (a requirement item
+  keeps it, and the gap is a `defect`).
 - **Ambiguous wording** ("passes a timeout": the option, or its effect?) is a wrong under the bar's
   ambiguity class (if the bar has none: "A class found mid-pass" on an open bar). Rewrite the item to say one
   thing (a requirement item only by an owner ruling: "Requirement items", below). On a frozen bar with no such
@@ -370,4 +371,4 @@ When an item states a requirement (a control or a policy) and the evidence does 
 `ltz diffcheck` enforces this for items whose `type` is `"requirement"`: every changed field's fixlog entry needs
 `"basis": "copying-error"` with `"source"` (the file:line the item copies), or a `"ruling"` id. It accepts any
 non-empty `ruling`, so checking what it names is yours: a bar ruling, a revert's `judgment:` reference, or, on the `"*"`
-entry that adds the item, the decision id of the owner's answer that approved adding it; a pin move's `P-n` only beside `"basis": "copying-error"`.
+entries that add the item, the decision id of the owner's answer that approved adding it; a pin move's `P-n` only beside `"basis": "copying-error"`.

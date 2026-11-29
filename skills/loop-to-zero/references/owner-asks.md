@@ -24,8 +24,8 @@ decision whose words settle it, even one given on another topic, withdraws it: m
 with that decision id and the date, report it as withdrawn (with your reading of how the decision settles it,
 labelled for the owner to correct), and stop asking it.
 
-**Unprompted rulings** are recorded the same way, for example "stop flagging those" or "that's covered by
-R-12". An owner's overturn of a verdict that rests on a rule, scope or definition ("those are in scope") is recorded as
+**Unprompted rulings** are recorded the same way, for example "test files are outside the boundary" or "that's
+covered by R-12". An owner's overturn of a verdict that rests on a rule, scope or definition ("those are in scope") is recorded as
 a bar ruling (`R-n`) with its accepted-by-ruling entry, so the overturned reader wrong can go in `withdrawn`. When
 it names an existing ruling ("that's covered by R-12"): if R-12's entry already covers the point, record no new
 ruling and no amendment: log the owner's words, dated, in the decision log as a note under R-12, and the wrong goes in `rejected` with the entry's `S/classes.md:<line>`; if the owner's words extend it,

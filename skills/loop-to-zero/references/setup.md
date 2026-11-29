@@ -419,7 +419,7 @@ value while its cite is corrected. Either way the mismatch is logged as its own 
   concurrency, canaries, probes, hooks, masking, granularity, the evidence pin and any move of it (the boundary
   stays a bar ruling), the bar's open or frozen state, the branch and
   approver, overrides and drops, approving a new item, and every other setup answer not listed as a bar ruling (the cross-unit policy,
-  the escalation trigger, the unit order, the fix-checker mode, version control and publishing). Readers never see them (the brief states the probe and bar settings as
+  the escalation trigger, the unit order, the fix-checker mode, version control and publishing). Readers never see them (the brief states the pin, the probe and the bar settings as
   instructions).
 - **Approving the names, classes and rules** (question 1) is a process decision: its content is `classes.md` and
   `rules.md` themselves, which readers already read, so it needs no accepted-by-ruling entry. So is approving a
