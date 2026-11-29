@@ -196,8 +196,8 @@ round F's snapshot is still open. What "Blocked only by what a re-read can't cle
 that blocks a close, an open defect when `defectsBlock` is set, or an owner question holding drafted fixes) keeps
 the unit in `final-check` until the owner answers. If round F confirmed any wrong in text the closing pass read (other than an "evidence moved" one, or a "missing ruling" one that a ruling given or amended, or a question answered, after the close made wrong: report those apart; and other than one on an item the closing count already holds, such as a known wrong's: "Known wrongs", below), the unit is reported with its adjusted closing
 count (`<closing count> (adj <closing count + n>, fixed in the final check, <date>)`), never as a clean zero. A `closed-known-wrongs` unit whose
-known wrongs are all fixed stays `closed-known-wrongs`, with `loop.md` noting "known wrongs fixed in the final check
-(date)". If a known wrong remains unfixed, follow SKILL.md's "Owner overrides" (one challenge, the owner's choice).
+known wrongs are all fixed or settled stays `closed-known-wrongs`, with `loop.md` noting "known wrongs fixed in the
+final check (date)". If a known wrong that is still wrong remains unfixed, follow SKILL.md's "Owner overrides" (one challenge, the owner's choice).
 - **Round F needs readers only for a dropped range** from `S/known-wrongs.txt`, or for `evidence-moved` leads: queue just the chunks that cover them (a dropped range by its first and last item ids, not its old positions),
   read in the loop's reader mode even where another reader read it (`ltz queue <S> <unit> <F> init --opaque --per-chunk <readers per chunk> --chunks <chunk names, such as c2,c3>`; with neither a dropped range nor an `evidence-moved` lead, `init` alone writes an empty
   queue). Other `wrong` leads, unless a reader marks them, are confirmed by you (`foundBy: "sweep"` or `"spot-check"`, or `"audit"` for a lead from an outside review). If the pin moved since the unit closed, count each wrong round F confirms by the two-pin test in "Reopening a closed unit for the move" (below), whether or not the owner reopened the unit for the move. A `revert` lead is applied as a revert (`references/fixing.md`, "Reverting", steps 1 to 4), never itself entered in `confirmed.json`, and adjusts no closing count: the earlier round whose wrong it overturns is written as adjusted (`references/learning.md`, "Counting"), unless that round is the closing pass (a unit closed with known wrongs or by a stopping rule), whose count stays as it was. A `stale` lead is applied as the dependent's edit (`references/fixing.md`, "3. Dependents"), never itself entered in `confirmed.json`, and adjusts no count. A `re-judge` lead is judged with the confirm checks: an ok it overturns is then handled as a `wrong` lead, and a wrong it overturns as a `revert` lead. `ltz record` accepts a `final-check`
@@ -205,7 +205,9 @@ known wrongs are all fixed stays `closed-known-wrongs`, with `loop.md` noting "k
 - **Known wrongs** from `S/known-wrongs.txt` are not confirmed again in round F: they stay confirmed in the round
   that closed with them, and a lead that restates one is settled with it, not confirmed again. Draft the fix now
   if its line names none; once its item is not `pending` (`references/fixing.md`, check 2), re-check the draft
-  against today's bar, rulings and pin, apply it, log it in round F's fixlog, and fix-check it. A round-F reader's wrong that restates a known wrong, or the flaw a `revert` or `stale` lead's
+  against today's bar, rulings and pin, apply it, log it in round F's fixlog, and fix-check it. One the re-check finds
+  no longer wrong (a ruling given or kept since, or only the old pin refutes it) takes no edit: mark its line settled
+  with why and that decision id (one a `re-judge` lead overturns is a `revert` lead with nothing to revert). A round-F reader's wrong that restates a known wrong, or the flaw a `revert` or `stale` lead's
   edit fixes, goes in `confirmed.json`'s `restated` list (`{"id", "of"}`, `of` naming the `known-wrongs.txt`
   line or the lead): it is not confirmed again, so it adds to no count and logs no lesson. A reader's wrong on
   another claim of such an item is judged as any round-F reader wrong is; the id stays one wrong in
