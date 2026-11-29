@@ -35,7 +35,7 @@ Replay its entry before the next snapshot, and watch that round's count. Your re
 bar-wording change instead (steps 1 to 3).
 
 A class found mid-pass on an open bar is swept, and its hits confirmed, in the round that finds it; its entry waits
-like a wording change (`references/reading-classes.md`, "A class found mid-pass").
+for the round's last fix check (`references/reading-classes.md`, "A class found mid-pass").
 
 ## Lesson format
 The same format is used in `S/lessons.md` and in the global `lessons.md`:
