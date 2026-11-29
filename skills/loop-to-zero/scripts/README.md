@@ -214,7 +214,8 @@ lines. Item text is never masked.
 
   The fields this round edits in that unit get the universal-clause, new-list, shape and regression
   checks below, cleared only by a search on this round's entry for that id and field. The unit's own
-  fixes are left to its own diffcheck. A closed unit named this way is flagged by the closed-unit check
+  fixes are left to its own diffcheck, which in turn accepts the entries other rounds logged for it ("unit": that
+  unit), checked the same way: some logged "old" is its snapshot value and some logged "new" the current one. A closed unit named this way is flagged by the closed-unit check
   instead, and an entry for it that names no change since its latest snapshot is a mismatch.
 - **Universal clauses.** Each changed field is split into clauses: at sentence stops, `;`, `:`,
   parentheses, line breaks and spaced dashes, but not at commas. These are flagged:

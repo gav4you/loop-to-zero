@@ -101,9 +101,35 @@ export function diffcheck({ S, unit, R, verifySearches = true }) {
     add(logged, e);
   }
 
+  const here = path.resolve(rd);
+  const taggedElsewhere = (U) => {
+    const out = [];
+    for (const u2 of Object.keys(cfg.units)) {
+      for (const r of listRounds(path.join(S, u2))) {
+        if (path.resolve(r.dir) === here) continue;
+        const p = path.join(r.dir, 'fixlog.jsonl');
+        if (!fs.existsSync(p)) continue;
+        for (const x of readJsonl(p, { what: p }).rows) if (x.obj && x.obj.unit === U) out.push({ ...x.obj, lineNo: x.lineNo });
+      }
+    }
+    return out;
+  };
+  // Edits other rounds made in this unit and logged for it ("unit": this unit) explain its changes too. They
+  // are checked as the cross-unit check below checks them: some logged "old" is the snapshot value and some
+  // logged "new" is the current value.
+  const intoHere = new Map();
+  for (const e of taggedElsewhere(unit)) add(intoHere, e);
+
   for (const [id, fields] of changed) {
     for (const [f, d] of fields) {
       const entries = logged.get(id)?.get(f);
+      const elsewhere = intoHere.get(id)?.get(f);
+      if (elsewhere) {
+        const es = [...(entries || []), ...elsewhere];
+        if (!es.some((e) => val(e.old) === val(d.old))) mismatches.push(`${id}.${f}: no logged "old" (here, or in another round's fixlog with "unit": "${unit}") is the snapshot value`);
+        if (!es.some((e) => val(e.new) === val(d.new))) mismatches.push(`${id}.${f}: no logged "new" (here, or in another round's fixlog with "unit": "${unit}") is the current value`);
+        continue;
+      }
       if (!entries) {
         mismatches.push(`${id}.${f} changed (${short(d.old)} -> ${short(d.new)}) but is not in fixlog.jsonl`);
         continue;
@@ -129,19 +155,6 @@ export function diffcheck({ S, unit, R, verifySearches = true }) {
   // latest round's fixlog (fixes it made since that snapshot), and the entries with "unit": U in any
   // other round's fixlog (cross-unit edits from earlier rounds while U was not snapshotted again).
   // "Logged but did not change" is checked for this round's entries only.
-  const here = path.resolve(rd);
-  const taggedElsewhere = (U) => {
-    const out = [];
-    for (const u2 of Object.keys(cfg.units)) {
-      for (const r of listRounds(path.join(S, u2))) {
-        if (path.resolve(r.dir) === here) continue;
-        const p = path.join(r.dir, 'fixlog.jsonl');
-        if (!fs.existsSync(p)) continue;
-        for (const x of readJsonl(p, { what: p }).rows) if (x.obj && x.obj.unit === U) out.push({ ...x.obj, lineNo: x.lineNo });
-      }
-    }
-    return out;
-  };
   const crossText = []; // [{id, f, old, new, backing}] for the text checks below
   const crossIds = new Set(); // for the regression patterns below
   for (const [U, entries] of cross) {
@@ -306,7 +319,8 @@ export function diffcheck({ S, unit, R, verifySearches = true }) {
   // A bound is backed only by a logged search with a numeric hit count for that id AND field.
   const isBacking = (e) =>
     ((typeof e.search === 'string' && e.search.trim()) || isStructuredSearch(e.search)) && typeof e.hits === 'number' && Number.isFinite(e.hits);
-  const backed = (id, f) => [...(logged.get(id)?.get(f) || []), ...(logged.get(id)?.get('*') || [])].some(isBacking);
+  const backed = (id, f) =>
+    [...(logged.get(id)?.get(f) || []), ...(logged.get(id)?.get('*') || []), ...(intoHere.get(id)?.get(f) || []), ...(intoHere.get(id)?.get('*') || [])].some(isBacking);
   const checkText = (id, f, o, n, isBacked = backed) => {
     if (typeof n !== 'string') return;
     const oldT = typeof o === 'string' ? o : '';

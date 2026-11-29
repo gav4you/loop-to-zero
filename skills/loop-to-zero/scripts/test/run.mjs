@@ -2716,6 +2716,19 @@ test('diffcheck: cross-unit edits (entries with "unit") must equal that unit\'s 
   fixlog(S, [fl('C01', 'title', 'third one', 'the third one, edited by a u1 sweep', { unit: 'u9' })]);
   fails(ltz(['diffcheck', S, 'u1', '1']), /"unit": "u9" is not a unit in config\.json/);
 });
+test('diffcheck: a unit\'s own diffcheck accepts the edits another round logged for it ("unit": that unit)', () => {
+  const S = crossS();
+  setItems(S, [['C01', 'title', 'the third one, edited by a u1 sweep']]);
+  fixlog(S, [fl('C01', 'title', 'third one', 'the third one, edited by a u1 sweep', { unit: 'u3' })]);
+  passes(ltz(['diffcheck', S, 'u1', '1']), 'u1\'s cross-unit check');
+  passes(ltz(['diffcheck', S, 'u3', '1']), 'u3\'s own check takes the edit u1/r1 logged for it');
+  setItems(S, [['C02', 'title', 'the third two, fixed by u3']]);
+  fails(ltz(['diffcheck', S, 'u3', '1']), /C02\.title changed .*but is not in fixlog\.jsonl/, 'control: an unlogged own change still fails');
+  wjl(path.join(RD(S, 'u3', 1), 'fixlog.jsonl'), [fl('C02', 'title', 'third two', 'the third two, fixed by u3')]);
+  passes(ltz(['diffcheck', S, 'u3', '1']), 'its own entry and the other round\'s entry together');
+  fixlog(S, [fl('C01', 'title', 'third one', 'something else', { unit: 'u3' })]);
+  fails(ltz(['diffcheck', S, 'u3', '1']), /C01\.title: no logged "new" \(here, or in another round's fixlog with "unit": "u3"\) is the current value/, 'control: the other round\'s entry must match');
+});
 test('diffcheck: a cross-unit edit to a unit with no snapshot is refused', () => {
   const S = makeS({
     items: [...ITEMS, { id: 'C01', unit: 'u3', title: 'third one', plan: 'keep', reason: 'r', cites: [] }],
