@@ -2842,6 +2842,17 @@ test('diffcheck: a missing or older fixlog-marks.json counts every entry, with a
   const r3 = passes(ltz(['diffcheck', S2, 'u3', '1']));
   ok(!/fixlog-marks/.test(r3.out), r3.out);
 });
+test('snapshot: a fixlog line that does not parse is refused before anything is written', () => {
+  const S = crossS();
+  const e = fl('C01', 'title', 'third one', 'the third one, step one', { unit: 'u3' });
+  fixlog(S, [e]);
+  fs.appendFileSync(path.join(RD(S), 'fixlog.jsonl'), '{"id": "C01", "field": "title",\n');
+  fails(ltz(['snapshot', S, 'u3', '2']), /refusing: a fixlog line does not parse \(.*fixlog\.jsonl line 2: not valid JSON/, 'a broken line');
+  ok(!fs.existsSync(RD(S, 'u3', 2)), 'nothing written');
+  fixlog(S, [e]);
+  passes(ltz(['snapshot', S, 'u3', '2']), 'repaired');
+  ok(rj(path.join(RD(S, 'u3', 2), 'fixlog-marks.json'))['u1/r1'].length === 1, 'its entry recorded');
+});
 test('diffcheck: a later edit to a field another round edited is logged from the value found; a return to the snapshot value has no entry', () => {
   const S = crossS();
   const own = path.join(RD(S, 'u3', 1), 'fixlog.jsonl');

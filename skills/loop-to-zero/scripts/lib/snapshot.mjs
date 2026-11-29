@@ -115,6 +115,19 @@ export function snapshot({ S, unit, R, chunkSize, order }) {
   for (const src of pins) {
     if (src.type === 'git' && !src.commit) fail(`the evidence pin ${src.pin} does not resolve to a commit in ${src.repo}; nothing was snapshotted`);
   }
+  // The entries every round's fixlog holds now, for diffcheck (scripts/README.md, "File formats"). A line that does
+  // not parse would get no entry here, and would count as new once repaired, so it is refused before anything is
+  // written.
+  const marks = {};
+  for (const u of Object.keys(cfg.units)) {
+    for (const r of listRounds(path.join(S, u))) {
+      const p = path.join(r.dir, 'fixlog.jsonl');
+      if (!fs.existsSync(p)) continue;
+      const { rows, errors } = readJsonl(p, { what: p, strict: false });
+      if (errors.length) fail(`refusing: a fixlog line does not parse (${errors[0]}${errors.length > 1 ? `, and ${errors.length - 1} more` : ''}); fix it, then snapshot; nothing was snapshotted`);
+      if (rows.length) marks[`${u}/${r.name}`] = rows.map((x) => entryKey(x.obj));
+    }
+  }
   fs.mkdirSync(rd, { recursive: true });
   const snap = path.join(rd, 'snapshot.jsonl');
   writeJsonl(snap, items);
@@ -122,17 +135,6 @@ export function snapshot({ S, unit, R, chunkSize, order }) {
   fs.copyFileSync(classes, path.join(rd, 'classes.md'));
   // The evidence this round reads, so later tools can tell when the pin has moved since.
   writeJson(path.join(rd, 'pin.json'), { sources: pins });
-  // The entries every round's fixlog holds now, for diffcheck (scripts/README.md, "File formats"). Lines that do not
-  // parse are skipped here: diffcheck names them.
-  const marks = {};
-  for (const u of Object.keys(cfg.units)) {
-    for (const r of listRounds(path.join(S, u))) {
-      const p = path.join(r.dir, 'fixlog.jsonl');
-      if (!fs.existsSync(p)) continue;
-      const keys = readJsonl(p, { what: p, strict: false }).rows.map((x) => entryKey(x.obj));
-      if (keys.length) marks[`${u}/${r.name}`] = keys;
-    }
-  }
   writeJson(path.join(rd, 'fixlog-marks.json'), marks);
   writeJson(path.join(rd, 'list.json'), listIds);
   const chunks = r0 ? { c1: { from: 1, to: listIds.length } } : cutChunks(listIds.length, size);

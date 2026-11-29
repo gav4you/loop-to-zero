@@ -225,7 +225,7 @@ Re-read the whole of every changed item:
 
 ## 5. The diff check (mechanical: `ltz diffcheck`)
 First re-run the project's extract script, so that `S/items.jsonl` holds the edited items.
-- **Every changed field goes in `fixlog.jsonl`,** cites included.
+- **Every field this round changed goes in `fixlog.jsonl`,** cites included.
 - **Universals.** Any changed clause that holds a universal word (`references/reading-classes.md`), whether
   added or kept, is cleared only by `search` and `hits` in `fixlog.jsonl` for that id and field, or by an edit
   that removes the universal word. A qualifier alone ("probably", "usually") does not clear it. A universal word
@@ -257,8 +257,8 @@ First re-run the project's extract script, so that `S/items.jsonl` holds the edi
   wording?" for a requirement). On a retire, set its `"regression"` to false and apply the draft.
 - **Shape.** Check the whole changed field, not a window around the edit: run-on sentences from appended
   clauses, stacked parentheticals, a clause appended with no sentence stop.
-- **Change set.** Diff every field of every item against the round's snapshot. The changed set must equal
-  the set logged in `fixlog.jsonl`. If an external reviewer is in use, a categorical value change (a field with a fixed
+- **Change set.** Diff every field of every item against the round's snapshot. The changed set must match
+  `fixlog.jsonl` as `scripts/README.md`, "The diff check", "Change set" says. If an external reviewer is in use, a categorical value change (a field with a fixed
   set of values, such as a status) also goes on `S/owed-rechecks.txt`.
 
 A lesson that keeps recurring needs a check that runs, not more words.
