@@ -35,7 +35,7 @@ it with options, including the override path (SKILL.md, "Owner overrides").
   wording is yours, so quote the ruling verbatim, replay a pattern that encodes its point (or write n/a), and show the entry's text to the owner
   in the report.
 - A ruling that clarifies or extends an existing one becomes a dated amendment on that id, in its
-  accepted-by-ruling entry. A new standing
+  accepted-by-ruling entry (an answer to "amend <ruling>?" that keeps it is a keep, below). A new standing
   instruction gets a new id. When the owner names an existing ruling and the words extend
   it, it is an amendment on that id; if its entry already covers the point, no amendment is recorded (above).
 - Any answer to an "amend <ruling>?" question that keeps the ruling ("keep it", "stop flagging those", or one that

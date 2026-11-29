@@ -203,7 +203,7 @@ Every fix follows sub-steps 2 to 4 below (new facts read at the pin, proven boun
    already found correct (not `S/precedents.md`, which readers read) or the source's own words. Don't write fresh prose for each item.
    - **A wording no fix of the class has used yet is tried on one item first:** take that item through steps 3
      to 6 (dependents, re-read, diff check, commit) and the fix check of that commit (iteration K); once that check returns 0 for the
-     item, apply the wording to the other hits in the next follow-up commit (iteration K+1).
+     item, apply the wording to the other hits in the next follow-up commit (the next iteration).
 5. **Write each fix's expected effect before applying a fix batch,** in the round's `retro.md` under that fix batch: the
    ids and fields it changes, and what it should leave unchanged. After the commit, compare the diff and `fixlog.jsonl` with it; a change you didn't
    expect (another field, another item, a fix that didn't land) is checked before the fix checker, and is a lesson.
@@ -323,8 +323,8 @@ An "old text held" find on an edit that answered no wrong (a revert, a stale dep
 into the items, an applied owner answer) overturns nothing: note it in `retro.md` with the edit's basis, and judge
 only the new text. On a fix, it means the wrong the fix answered was false: confirm it at the pin, then treat it as an
 overturned verdict ("Reverting fixes caused by false wrongs", below) and log a lesson. Fix its other real wrongs as a follow-up commit (a find in old text is swept first: steps 1 to 6), then run the fix
-checker on that follow-up's items (iteration
-K+1). Repeat until a check returns 0; it usually takes one or two. A fix checker's wrong you don't confirm goes in
+checker on that follow-up's items (the next
+iteration). Repeat until a check returns 0; it usually takes one or two. A fix checker's wrong you don't confirm goes in
 the round's `retro.md` under its iteration, with its reason and the file:line that answers it, or, where the
 confirm checks park it, the question it waits on; a check whose only wrongs are so noted, or placed where no follow-up fixes them (such as an `outsideBar` entry, a
 lead or a "deferred" line), counts as returning 0 (`record` still counts them, so report it as "returned 0 after
