@@ -608,8 +608,8 @@ verdicts do not count.
 round counts as zero only when all of these hold:
 - it is a full pass: not r0, and `list.json` lists every item of the unit (`fullPass`);
 - it was read at full depth, as far as the tool can see: no chunk in `measure.json` with a non-empty
-  `droppedRanges` or with `notRead: true` (see "Dropped ranges" and "Final-check rounds"). A skimmed range, and
-  an item edited after the pass read it, are the writer's checks (`references/round.md`, step 8);
+  `droppedRanges` or with `notRead: true` (see "Dropped ranges" and "Final-check rounds"). A skimmed range, a
+  dropped tail read after the spot-check draw, and an item edited after the pass read it, are the writer's checks (`references/round.md`, step 8);
 - it has no `wrong` (a confirmed one, or a `restated` one) and nothing `unread` (an `outside-bar` item,
   listed for the owner, does not block it);
 - it has no `pending-owner` item with `pendingReason` `boundary-silent` or `ruled-wording`, ever. Those

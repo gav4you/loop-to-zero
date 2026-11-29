@@ -327,7 +327,7 @@ There are two exceptions mid-round:
   the reading starts); its spot-checks check it (step 3). If its misses are in late windows only (it is tiring), also
   shorten the chunks from the next round's snapshot (`snapshot --chunk-size`), and say so in the report. A canary
   with no line in the reader's file (`record`'s "canary not judged") counts as a miss in a range the reader covered;
-  one in a tail the owner dropped is not scored.
+  one in a tail the owner dropped is no miss (`record` still counts it as planted and not judged).
 
 ## The remaining-wrongs estimate
 `record` estimates how many wrongs each chunk still holds, from the overlap of its two readers (the Chapman
