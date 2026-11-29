@@ -311,7 +311,7 @@ export function plan({ S, unit, R, perSlot, seed }) {
   const q = readJson(qP, 'queue.json');
   // A retired canary (no longer what it was written as, after a pin move) is planted no more.
   const pool = loadCanaries(S).filter((c) => c.unit === unit && c.retired !== true);
-  if (pool.length < K) fail(`only ${pool.length} canaries for unit ${unit} in S/canaries.jsonl; --per-slot ${K} needs at least ${K}`);
+  if (pool.length < K) fail(`only ${pool.length} canaries for unit ${unit} in S/canaries.jsonl that are not retired; --per-slot ${K} needs at least ${K}`);
   const out = {};
   for (const s of q.slots) {
     const started = fs.readdirSync(rd).filter((f) => f === `agent-${s.slot}.jsonl` || f.startsWith(`w-${s.slot}-`));

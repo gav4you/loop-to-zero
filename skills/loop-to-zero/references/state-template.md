@@ -40,7 +40,7 @@ S/
                           status open|settled (round, date)
   closed-unit-leads.txt   matches in closed units (unit, id, kind wrong|revert|stale|re-judge|evidence-moved|add, class,
                           refuter: a refuting file:line, a ruling id or a judgment reference (stale: a dependent another unit's fix made stale, class none, refuter the changed item's id; re-judge: a back-propagation re-judge, class the flaw's class (or none), refuter the lesson or ruling it follows, as in cross-unit-edits.txt; evidence-moved: what reached the item (a changed file it cites, the search whose hits changed, the diff lines that touch its claim, or "counted in") and the pin decision id; class none; source the pin decision; add: an item the owner approved adding, under the id it will take, class none, refuter and source the answer's decision id), source unit+round (or an outside review and its date, or the decision id of an answer or a new or amended ruling), ruling-level: yes|no,
-                          status open|settled (round F, date))
+                          status open|settled (round F, date; for a lead only the pin the unit closed at refutes, also why))
   defects.md         `defect` verdicts (behaviour defects and unmet requirements), in the entry form of
                      references/debugging.md (expected, actual, reproduction, root cause, proposed fix,
                      prevention), and code faults noticed while
