@@ -506,7 +506,7 @@ read that file. `wrong` leads that no reader marks (every one, in a chunk no rea
 writer, with a `foundBy`;
 `re-judge` leads are judged by the writer and then handled as `wrong` or `revert` leads; `revert` leads are
 applied as reverts, and `stale` leads as the dependent's edit, never themselves entered in `confirmed.json`. A round-F
-reader's wrong that restates a known wrong or such a lead's flaw goes in `confirmed.json`'s `restated` list
+reader's wrong that restates a known wrong that is still wrong, or such a lead's flaw, goes in `confirmed.json`'s `restated` list
 (`references/round.md`, step 8).
 - **`queue init`** accepts a subset of the chunks (`--pairs` naming only some, or `--opaque --chunks`),
   or none: `init` with neither `--pairs` nor `--opaque` writes an empty queue (`groups` and `slots`
@@ -832,7 +832,7 @@ Notes on these fields:
     The tool reads neither `S/classes.md` nor the decision log for this: the writer checks the
     ruling's entry.
   - **`restated`** (optional; a `final-check` unit's round only) lists round-F reader wrongs that restate a
-    known wrong, or the flaw a `revert` or `stale` lead's edit fixes: the round fixes them without confirming
+    known wrong that is still wrong, or the flaw a `revert` or `stale` lead's edit fixes: the round fixes them without confirming
     them again (`references/round.md`, step 8). They are not confirmed wrongs (so not repeats, and out of the
     confirmed count, the `foundBy` counts and the remaining-wrongs estimate) and not false alarms; `measure.json`
     counts them as `restated` (per chunk and in total), `report.json` shows each one `wrong` with `restated`
