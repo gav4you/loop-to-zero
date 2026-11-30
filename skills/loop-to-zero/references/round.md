@@ -133,7 +133,7 @@ The retro, as in `references/learning.md`.
 
 ## 8. Close or continue
 The unit closes when one pass meets all of these:
-- every item was read at full depth (a filtered or tiered pass never counts; a partly skimmed one counts only once supplementary reads have re-read every skimmed range);
+- every item was read at full depth (a filtered or tiered pass never counts; a partly skimmed one counts only once each skim's supplementary read is done: SKILL.md, Terms, "skim");
 - 0 confirmed wrongs;
 - no `boundary-silent` or `ruled-wording` `pending-owner` verdicts (no close setting lets these through); and no `rule-meaning` ones, unless the
   owner decided (a process decision) that they don't block a close (see the closed statuses below);

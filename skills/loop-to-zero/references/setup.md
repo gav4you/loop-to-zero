@@ -59,8 +59,8 @@ test read may run (its reader, and an external reviewer on the same window when 
 
    Run r0 with `ltz snapshot <S> <unit> 0`, using the recommended values for any question not yet answered,
    labelled provisional in the report, except probes (r0 runs read only), hooks (you install none before the
-   owner answers), masking (r0 keeps `render`'s default, and question 6 reports what it masked) and the reader
-   mode: its reader is an
+   owner answers), masking (r0 keeps `render`'s default, and question 6 reports what it masked), canaries (r0 carries
+   none), readers per chunk (one) and the reader mode: its reader is an
    agent only if the owner has
    already allowed agents (otherwise ask that first). With agents ruled out, its reader is a fresh session the owner
    opens with the reader brief filled for r0 (if the owner rules that out too, it is read after the owner clears the conversation, as a solo
@@ -75,7 +75,7 @@ test read may run (its reader, and an external reviewer on the same window when 
    round makes the guard block item commits. If the evidence is live or not text, split the setup sitting in two:
    settle question 5's pin and export scope (and who takes the export and strips its secrets, or the text
    conversion) first. Leave the boundary itself for the rest of the questions (asked after research source 2). Then take the export or make the conversion (into `S/evidence/<date>/`; point config `evidence` at it then, as
-   step 8 describes), research its parts, run r0, then ask the rest. r0 carries no canaries.
+   step 8 describes), research its parts, run r0, then ask the rest.
 
    **Quoting r0's cost to the owner:**
    - Split startup from per-item tokens with `ltz cost --timeline` on r0's transcript, and read minutes per
@@ -297,7 +297,7 @@ the skill's maintainer).
    - Recommend writing down that a zero pass:
      - records no confirmed wrong (an item outside a frozen bar is listed for the owner, not counted);
      - read every item at full depth. A filtered or tiered pass never counts; a partly skimmed one counts
-       only once supplementary reads have re-read every skimmed range.
+       only once each skim's supplementary read is done (SKILL.md, Terms, "skim").
    - Recommend that owner-only questions about a rule's meaning (`rule-meaning`) are listed at each pass end and
      don't block zero, and that a unit closing on a zero pass with such items open is marked `closed-owner-questions-open`
      (`references/round.md`, "Closed statuses"). The owner may rule that they

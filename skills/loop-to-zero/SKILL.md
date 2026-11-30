@@ -60,7 +60,7 @@ Map the project's own words onto these, and use the project's words with the own
 | stopping rule | An owner-approved condition for closing a unit other than a zero pass. A unit closed that way is `closed-by-stopping-rule`, unless it closes with a confirmed wrong unfixed or over a dropped range (then `closed-known-wrongs`: `references/round.md`, "Closed statuses"). |
 | hint | Same as reader guidance (not the guard's session hint, `S/.session-hint`). |
 | rule | In the `rule-meaning` exception: a verification rule (the text the briefs quote as `{RULES}`: the project's own, or `S/rules.md` when drafted at setup) or a bar ruling's text. A dispute over a class's wording is not one: it is a bar-wording change (`references/learning.md`, "Changing the bar's wording"), and the item goes through the confirm checks meanwhile. Nor is a dispute over what the evidence boundary admits: it is `boundary-silent`. |
-| outside finding | An audit's or review's finding, mapped to items and confirmed as `foundBy: "audit"` (`references/setup.md`, "Existing outside findings"). Not an outside report: a user report, ticket, incident note or log, which is only something to reproduce (`references/debugging.md`). |
+| outside finding | An audit's or review's finding, mapped to items and confirmed as `foundBy: "audit"` when no reader marked it (`references/setup.md`, "Existing outside findings"). Not an outside report: a user report, ticket, incident note or log, which is only something to reproduce (`references/debugging.md`). |
 | origin | Where a wrong came from: pre-existing text, your own edit, a new class, a missing ruling, writer misjudgment (a verdict of yours later overturned; `references/learning.md`), or evidence moved (only a new pin refutes it; `references/round.md`, "Between rounds only"). |
 | writer's lock | `S/writer.lock`: only one session writes to a loop (`ltz lock`). |
 | session | One Claude Code conversation. The writer and each agent count as separate sessions: each has its own context. Under the writer's lock an agent the writer launches is not the writer, though Claude Code runs it under the launching conversation's session id; a writer that itself runs as an agent holds the lock by its agent id (`scripts/hooks/README.md`, "Who the holder is"). |
@@ -241,7 +241,7 @@ Nothing is edited and no counted reader runs until the owner has answered. Only 
 |---|---|
 | "One wrong left, close it anyway" | Closing needs a full-depth pass at 0 |
 | "Stitch this round's partial pass to the last one" | A pass is one full read of one snapshot |
-| "This pass skimmed the tail; it still counts" | Only a full-depth pass counts: re-read the skimmed range with a supplementary read first |
+| "This pass skimmed the tail; it still counts" | Only a full-depth pass counts: give each skim its supplementary read first (Terms, "skim") |
 | "The reader stopped at the limit; relaunch it fresh" | Continue it. Launch fresh only in the cases `references/queue-and-outages.md` lists ("When a fresh launch is allowed") |
 | "Commit fixes while a reader is still reading" | Readers judge the snapshot |
 | "Copy the item's cites into cites_read", or "fill a missing item myself" | The coverage check would pass while checking nothing |
