@@ -59,9 +59,9 @@ To install it as a personal skill instead, copy `skills/loop-to-zero/` into `~/.
 
 ## Status
 
-Version 0.2.0. The text has been through 23 rounds of its own improve-and-harden loop, and gets one more round a
-week. Its own consistency reads still find a few small wording problems each round; none found in the last round was
-serious.
+Version 0.2.0. Batch 20 of the skill's own improve-and-harden loop ran its consistency read to zero (2026-11-30): a
+round of four cold readers confirmed no defect, on a commit whose diff review also found none. That is the loop's own
+stopping rule, not proof that no wording problem remains.
 
 ## License
 
