@@ -59,7 +59,7 @@ To install it as a personal skill instead, copy `skills/loop-to-zero/` into `~/.
 
 ## Status
 
-Version 0.2.0. Batch 20 of the skill's own improve-and-harden loop ran its consistency read to zero (2026-11-30): a
+Version 0.3.0. Batch 20 of the skill's own improve-and-harden loop ran its consistency read to zero (2026-11-30): a
 round of four cold readers confirmed no defect, on a commit whose diff review also found none. That is the loop's own
 stopping rule, not proof that no wording problem remains.
 
