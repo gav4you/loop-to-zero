@@ -15,7 +15,8 @@ Loops run from the project folder, so every command is written with the skill's 
 regex of test names (`LTZ_TEST_ONLY=record`); then run them all.
 
 **Test 0: run `node <skill>/scripts/skillcheck.mjs` after any doc or script change** (see "Skillcheck"). It lints
-the skill's own markdown against the tool kit and exits non-zero on any finding.
+the skill's own markdown against the tool kit and exits non-zero on any finding. `tests/README.md` names every
+test and when each runs.
 
 ## Skillcheck
 `node <skill>/scripts/skillcheck.mjs [--root <skill folder>]` lints these files:
@@ -64,7 +65,7 @@ Its summary counts what each check examined, so a clean run shows that it checke
 | `node <skill>/scripts/ltz.mjs diffcheck <S> <unit> <R> [--verify-searches\|--no-verify-searches]` | Checks the snapshot-to-current change set against `fixlog.jsonl`, then runs the text, regression and closed-unit checks. It runs every structured search at the pin unless `--no-verify-searches` is given; `--verify-searches` is the default, so it is accepted and changes nothing (see "The diff check" and "Searches"). |
 | `node <skill>/scripts/ltz.mjs searches <S> [--rounds <unit>,...\|all] [--at-current]` | Re-runs every structured fixlog search of those rounds over `boundaryPaths`, each round at the pin its `pin.json` recorded (with `--at-current`, at the current pin), and reports each scope that was too narrow (see "Searches"). |
 | `node <skill>/scripts/ltz.mjs reach <S> --to <rev> [--unit <unit>]` | Before a pin move, lists the files changed between the pin and <rev> inside `boundaryPaths` and, per unit, the items that cite one, the universal items whose last structured search finds different hits at <rev>, and the universal items with no search to re-run (see "Reach"). |
-| `node <skill>/scripts/ltz.mjs crosscheck <S> [--unit <unit>]` | Lists every cite two or more items share (grouped by the line cited, however the path is spelled), and flags the cite groups whose items state different numbers. A unit written against a number is left out (`30s` is 30), and a number inside a word or a dotted version (`v2`, `1.2.3`) is not compared. Reports only: it exits 0 whatever it flags. |
+| `node <skill>/scripts/ltz.mjs crosscheck <S> [--unit <unit>]` | Lists every cite two or more items share (grouped by the line cited, however the path is spelled), and flags the cite groups whose items state different numbers. A number's unit of measure is left out (`30s` is 30), and a number inside a word or a dotted version (`v2`, `1.2.3`) is not compared. Reports only: it exits 0 whatever it flags. |
 | `node <skill>/scripts/ltz.mjs sweep <S> <pattern.json\|classfile> [--unit U] [--count]` | Prints hits; with `--count`, only hit counts per pattern and unit. Refuses a pattern that misses a known instance (see "Sweeps"). |
 | `node <skill>/scripts/ltz.mjs flips <S> <unit>` | Reports an (id, field) whose value returns to one it held earlier, in `S/`'s rounds or a `historyFolders` round. Exits non-zero for an unexplained flip (see "Flips"). |
 | `node <skill>/scripts/ltz.mjs rulings <S>` | Lists every ruling id in the decision log that is not found, as whole text, in `S/classes.md`'s "accepted by ruling" section, and exits non-zero if any is missing (see "Rulings"). |

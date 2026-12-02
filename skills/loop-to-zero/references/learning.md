@@ -139,8 +139,8 @@ only a closing count keeps the bar of its close.
      checker in old text, or the extract).
 
    **For each wrong a reader missed, check its render log** before choosing a remedy. If the reader never
-   showed the refuting line, it failed to look: the remedy is reading depth (window size, through a side-by-side trial: "Changing the reader setup"; the whole-context
-   lens, shorter chunks from the next snapshot), not a sharper class wording. If it showed the line and still marked ok, it
+   showed the refuting line, it failed to look: the remedy is reading depth (window size, through a side-by-side trial: "Changing the reader setup";
+   shorter chunks from the next snapshot), not a sharper class wording. If it showed the line and still marked ok, it
    misjudged: then a sharper wording is the remedy (Triggers, "A reader of the chunk missed a confirmed
    wrong that another reader found").
 
