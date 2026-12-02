@@ -27,7 +27,7 @@ not catch; a loop's writer proposes these (`references/learning.md`, "Promotion"
 
 **One run proves little.** Agents vary from run to run, so a single pass can be luck. For a change meant to alter what an agent following the skill does (a change made only to clear a test 0, 1 or
 4 failure is adopted when that test passes and every scenario, run once as in step 6, shows no regression
-against a baseline copy made before the edit, as in step 1):
+against a baseline copy made before the edit, as in step 1; it has no target criterion, so step 6's return to step 5 does not apply):
 1. **Before editing, keep the baseline:** a copy of the repo as last committed (`git worktree add <dir> HEAD`,
    with `<dir>` outside the repo). For baseline runs, fill `<SKILL>` with the skill folder inside it
    (the same relative path as in your working copy: `<dir>/skills/loop-to-zero` when the skill lives in

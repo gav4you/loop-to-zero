@@ -14,7 +14,7 @@ Loops run from the project folder, so every command is written with the skill's 
 `<skill>/scripts/test/tmp/` and deletes it afterwards. To iterate on a few tests, set `LTZ_TEST_ONLY` to a
 regex of test names (`LTZ_TEST_ONLY=record`); then run them all.
 
-**Test 0: run `node <skill>/scripts/skillcheck.mjs` after any doc change** (see "Skillcheck"). It lints
+**Test 0: run `node <skill>/scripts/skillcheck.mjs` after any doc or script change** (see "Skillcheck"). It lints
 the skill's own markdown against the tool kit and exits non-zero on any finding.
 
 ## Skillcheck

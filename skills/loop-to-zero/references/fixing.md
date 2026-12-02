@@ -119,7 +119,7 @@ part of the fix, not a counted pass. Whole-unit re-reads have found several time
   `defect` is not counted as a wrong.
 - **Owner questions.** An item is `pending-owner` only under SKILL.md's Verdicts exceptions (checks 1 and 2
   above). It is never counted wrong and never decided by the loop: until the owner answers, list it again in each later
-  round's `pending` until the unit closes (round F carries none: after the close a later answer that makes it wrong is a lead,
+  round's `pending` until the unit closes (round F inherits none: after the close a later answer that makes it wrong is a lead,
   `references/round.md`, "Closed statuses"), where the one-list rule below doesn't give the id another list. Any other item the evidence plainly refutes
   stays `wrong` while questions are open, an override question included.
 - **A reader wrong you don't confirm** (a false alarm: check 3's reasoned ok, a different symbol, dead text)

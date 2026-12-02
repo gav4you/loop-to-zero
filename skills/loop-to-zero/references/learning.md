@@ -236,6 +236,7 @@ comparison to the owner (it is their mode decision). It takes effect between rou
 - **No skill file except the global `lessons.md` is edited on your own** (it takes promotions, above). Propose a
   change to the skill's maintainer (usually the owner) when a global lesson:
   - contradicts SKILL.md or a reference file;
+  - or is superseded by a later one: propose dropping it, with a note of what superseded it;
   - or keeps recurring although SKILL.md already states it. Then propose a mechanical check (a tool, a gate
     or a hook), not more words.
 

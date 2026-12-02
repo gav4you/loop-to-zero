@@ -27,7 +27,7 @@ Tool commands are `node <skill>/scripts/ltz.mjs <command>` (see `scripts/README.
 ## 2. Read
 - Readers read cold and cover every item, in the owner's mode (`references/modes.md`), with the briefs in
   `references/briefs.md`.
-- No item edits are committed in any unit until the round's reading is done. Decision-log entries may be
+- No item file is edited or committed in any unit until the round's reading is done. Decision-log entries may be
   committed at any time; the guard allows a commit that holds no item files.
 - **Read-only work may run during the reading,** in agent or external-reviewer mode: confirming wrongs already reported,
   weighted spot-checks of readers already done (a pick on a line a supplementary read later replaces is drawn
