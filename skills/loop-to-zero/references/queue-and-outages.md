@@ -66,7 +66,7 @@
 ## Limits and credits: wait, never fail
 - **In the same session, never kill a stopped agent and never relaunch it.** Mark it stopped-limit (with its
   reset as a date and time; where the limit message gives only an hour, the next time the clock reaches it:
-  `--reset 2026-11-10T03:00`) or stopped-credits.
+  `--reset 2026-11-10T03:00`; where it gives none, 30 minutes ahead) or stopped-credits.
 - **Wait in the background:**
   - for a usage limit, until the reset time;
   - for credits, 30 minutes, then wait again.

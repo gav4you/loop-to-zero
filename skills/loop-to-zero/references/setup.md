@@ -50,7 +50,7 @@ test read may run (its reader, and an external reviewer on the same window when 
      every id already written (such as `research.md`, the patterns' `knownInstances`, r0, `S/inputs/audit-map.json`
      and an adopted loop's rebuilt rounds).
 5. **Research the repo, and predefine the names and the classes** (below). Work at the proposed pin, which
-   is HEAD unless the project already pins one. Live or non-text evidence is researched after its export or
+   is the HEAD commit (step 3) unless the project already pins one. Live or non-text evidence is researched after its export or
    conversion (step 6).
 6. **Measure.** One test reader reads the first window of the first unit under the draft bar, in
    `S/<unit>/r0/`. Its verdicts do not count; round 1 reads that window again. Record:
@@ -58,7 +58,7 @@ test read may run (its reader, and an external reviewer on the same window when 
    - minutes per window.
 
    Run r0 with `ltz snapshot <S> <unit> 0`, using the recommended values for any question not yet answered,
-   labelled provisional in the report, except probes (r0 runs read only), hooks (you install none before the
+   labelled provisional in step 7's ask, except probes (r0 runs read only), hooks (you install none before the
    owner answers), masking (r0 keeps `render`'s default, and question 6 reports what it masked), canaries (r0 carries
    none), readers per chunk (one) and the reader mode: its reader is an
    agent only if the owner has
@@ -66,7 +66,7 @@ test read may run (its reader, and an external reviewer on the same window when 
    opens with the reader brief filled for r0 (if the owner rules that out too, it is read after the owner clears the conversation, as a solo
    reading session is: `references/modes.md`; it needs a session that has not seen the research), and that session's transcript is the one measured. If an external reviewer is an option, it also reads r0's window, with the owner's OK and outside the queue (under an opaque slot name of its own,
    writing to `{SCRATCH}agent-<slot>.jsonl`, as the solo cold sample does: `references/modes.md`, "Solo"; its verdicts
-   don't count either), and its own usage output gives that option's cost (`references/modes.md`, "External reviewer"). Queue its one reader with `ltz queue <S> <unit> 0 init --opaque
+   don't count either), and its own usage output gives that option's cost (`references/modes.md`, "External reviewer"). Queue r0's one reader with `ltz queue <S> <unit> 0 init --opaque
    --per-chunk 1`. r0 writes `confirmed.json` as `{}`, so a `record` run on r0 reports one PROBLEM per reader wrong; run it only
    for the coverage lines, and take r0's cost from `ltz cost`. A real wrong r0 surfaces is noted in r0's `retro.md`,
    confirmed by the writer in the first pass that reads that window (discovery's first pass, or round 1 if there
@@ -386,8 +386,8 @@ the skill's maintainer).
    - a ruling-level lead goes to the owner.
 
    With many units not yet started, also offer this: hits in a unit whose round 1 hasn't started are logged
-   for that unit (`cross-unit-edits.txt`, verdict "deferred") instead of edited now. Its own round 1 reads and
-   sweeps them, and each round's fix check stays small. It applies only after discovery: discovery's fixes edit
+   for that unit (`cross-unit-edits.txt`, verdict "deferred") instead of edited now. Its own round 1 judges
+   them at step 3, and each round's fix check stays small. It applies only after discovery: discovery's fixes edit
    every unit.
 9. **Where things go:**
    - the decision log (recommend `S/decisions.md`, unless the project already has one). Number bar rulings `R-n`

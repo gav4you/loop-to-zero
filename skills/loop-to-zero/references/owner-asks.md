@@ -186,7 +186,7 @@ Then report, in this order:
      present a clean round as proof that nothing is left.
 4. **Cross-unit counts:** edits and open "deferred" lines in units not yet closed, and leads in closed units.
 5. **Cost:** tokens and wall-clock time, against the estimate.
-6. **Lessons logged**, and any change to the skill that you propose to its maintainer (to SKILL.md, `references/`,
+6. **Lessons logged**, and any change to the skill that you propose to its maintainer (to SKILL.md, `lessons.md`, `references/`,
    `scripts/` or `tests/`): the report is where each such proposal is written.
 7. **Open questions and defects:** every open owner question (such as `pending-owner` items, an override
    question or a ruling-level lead), ranked by what it blocks (a close, then held drafts, then nothing), each with
