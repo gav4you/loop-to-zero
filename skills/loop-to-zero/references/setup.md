@@ -231,8 +231,8 @@ invented mid-pass. Write the research to `S/research.md`, citing each finding.
 4. **Rules and rulings.** Read the decision records, approved exceptions and verification rules. The governing
    documents are specs, policies, READMEs, plans, decision records, and the issue tracker if there is one. Each
    decision or approved exception they hold that bears on how items are judged goes into the decision log first,
-   verbatim with its source, as a bar ruling (`R-n`) for the owner to confirm at question 1, and only then gets
-   its accepted-by-ruling entry. They also give any class the rules define. Note which document governs which (the
+   verbatim with its source, as a bar ruling (`R-n`) for the owner to confirm at question 1, and once logged gets
+   its accepted-by-ruling entry in the draft `S/classes.md`. They also give any class the rules define. Note which document governs which (the
    hierarchy): it decides whether a mismatch is a copying error or a defect. If the project has no verification rules,
    draft them from the research into `S/rules.md` for the owner to approve at question 1. The approved text is
    what the briefs quote as `{RULES}`.

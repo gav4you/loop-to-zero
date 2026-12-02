@@ -348,8 +348,8 @@ the loop that improves this skill's own text: repeated cold reads of one text, e
   - **Why:** an early "nothing written" check was wrong, and the re-run failed on the leftover file.
   - **Change:** `queue-and-outages.md`.
   - **Seen:** 1.
-- **✓ Read a silent agent's record before treating it as stalled.**
-  - **Why:** in one improve-and-harden loop, a reader silent for an hour looked stalled; its own record showed
+- **✓ Read a silent agent's transcript before treating it as stalled.**
+  - **Why:** in one improve-and-harden loop, a reader silent for an hour looked stalled; its own transcript showed
     long turns still in progress, and it finished without being touched.
   - **Replay:** n/a (process lesson).
   - **Change:** none in the steps yet.

@@ -230,7 +230,7 @@ comparison to the owner (it is their mode decision). It takes effect between rou
       before a verdict is kept). A lesson about a kind of claim, a fix's wording or a class (a fix that missed a
       member, a wording readers misjudge) is not one: it needs the replay.
 
-  A merge bumps the global lesson's Seen count. Record it in the project lesson's
+  A merge bumps the global lesson's Seen count (a Seen with no number in it, such as "several", stays as written). Record it in the project lesson's
   **Promoted** field in `S/lessons.md` (the global title and date): a lesson with that field is already promoted.
 - **Promotions need no approval,** but each one is reported to the owner.
 - **No skill file except the global `lessons.md` is edited on your own** (it takes promotions, above). Propose a
