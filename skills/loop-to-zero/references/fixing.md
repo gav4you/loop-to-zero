@@ -164,14 +164,13 @@ part of the fix, not a counted pass. Whole-unit re-reads have found several time
   Known instances are tested against the snapshots where they occurred. Every regression pattern is re-run after each
   later fix batch. The other axes (subject, cited range, named file) are only for finding hits, because a
   fixed item still cites the same lines.
-- **A class that keeps coming back** is drained with narrow falsifiers, not a heavy pre-sweep (their first use in a
+- **A class that keeps coming back** is drained with narrow falsifiers (their first use in a
   project is trialled under `references/learning.md`, "Trying a new check or a new method"; if they fail that
   test, ask the owner which drain to use):
   1. extract every claim clause of that class across all items;
   2. test each clause at the evidence, and keep as the sweep's finds only the claims you can prove false.
 
-  In one project this checked 706 claims for about 2.4M tokens and found 16 new wrongs, while a heavy
-  pre-sweep had cost about 7.4M for half its chunks.
+  In one project this checked 706 claims for about 2.4M tokens and found 16 new wrongs.
 - **Never exempt from a sweep a range of items (or a unit) that once came back clean.** One range excluded "to
   avoid regressing a clean range" then held 5 wrongs.
 

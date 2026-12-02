@@ -284,7 +284,7 @@ the skill's maintainer).
   first, and never re-ask a settled question, unless a later owner rule conflicts with it.
 - **Order them by when an answer is due and what a late answer costs.** Ask early where a late "no" is
   expensive.
-- **Split** "answer now" from "asked later inside a task, with a stated default".
+- **Split** "answer now" from "asked later, with a stated default".
 - **Separate** facts to note from questions.
 - **Offer "accept all recommendations",** carving out the items that need the owner's own words or facts.
 - **Record every answer at once** in the decision log (it may be committed), and make no other changes to
