@@ -387,7 +387,7 @@ the skill's maintainer).
 
    With many units not yet started, also offer this: hits in a unit whose round 1 hasn't started are logged
    for that unit (`cross-unit-edits.txt`, verdict "deferred") instead of edited now. Its own round 1 judges
-   them at step 3, and each round's fix check stays small. It applies only after discovery: discovery's fixes edit
+   them (`references/round.md`, step 3), and each round's fix check stays small. It applies only after discovery: discovery's fixes edit
    every unit.
 9. **Where things go:**
    - the decision log (recommend `S/decisions.md`, unless the project already has one). Number bar rulings `R-n`

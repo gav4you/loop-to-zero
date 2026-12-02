@@ -40,8 +40,10 @@
   reader stopped early with a next position), done, replaced (closed: a slot nobody will read, below), and dropped-by-owner
   (a range the owner approved dropping, with its decision id, usually `P-n`).
 - **Done means covered.** Before marking a job done, check that its result file covers its whole range.
-  Otherwise mark it stopped-context, send "continue from position P" and mark it `running` again, unless a limit or credits stopped it
+  Otherwise mark it stopped-context and send "continue from position P", unless a limit or credits stopped it
   ("Limits and credits", below).
+- **After a continue.** When a continue is sent to an agent, mark its slot `running` again: `ltz queue next` lists
+  every stopped job as one to continue.
 - **Opaque slot names** (`queue init --opaque`) keep a reader from inferring another reader exists. Record each
   agent's transcript path at launch (`mark <slot> running --agent <id> --transcript <path>`), so `ltz cost --queue`
   can total the round. For a session the owner opens, ask the owner for its transcript file.
@@ -75,7 +77,7 @@
   the reset time.
 - **During a known limit wait, or while a job waits on credits, launch nothing new.** Queued jobs wait. While a recorded
   reset is still ahead, `ltz queue next` lists nothing to launch.
-- **After the wait,** send each stopped agent "continue from position P" with SendMessage and mark it `running` again (an external
+- **After the wait,** send each stopped agent "continue from position P" with SendMessage (an external
   reviewer's run, which can't take a message, is relaunched instead: "When a fresh launch is allowed", below).
   Then resume launching queued jobs up to the cap.
 - **If a continue fails** on a limit or credits, wait again. The loop never gives up and never drops work. A

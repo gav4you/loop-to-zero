@@ -19,7 +19,7 @@ Tool commands are `node <skill>/scripts/ltz.mjs <command>` (see `scripts/README.
   that would read it is removed from this copy too), and a precedent the owner approves mid-round waits for the
   next round's copy, as an approved bar wording does
   (`references/learning.md`, "Changing the bar's wording", step 3).
-- **Queue:** each chunk's readers are one job each, queued together with `queue init --opaque`
+- **Queue:** each chunk's readers are one job each, queued together with `queue init --opaque --per-chunk <readers per chunk>`
   (`references/queue-and-outages.md`).
 - **Canaries, if the owner approved them** (never in solo mode, where the writer is the only reader):
   `canary plan` places one or two planted items per reader in their windows only (see "Canaries" below).
