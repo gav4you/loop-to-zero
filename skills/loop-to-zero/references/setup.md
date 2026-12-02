@@ -134,7 +134,7 @@ test read may run (its reader, and an external reviewer on the same window when 
    before round 1. The tools read it as the
    state folder, so it also holds copies of `classes.md`, `items.jsonl` and `checks/patterns/` (copy
    `S/items.jsonl` there after each extract). Each pass reads every unit, one
-   round per unit there, with readers and canaries as in rounds; then fix by class, with the fix check as in rounds. Set each pass's reading order with
+   round per unit there, with readers and canaries as in rounds (the tools read and write discovery's canaries in `S/discovery/canaries.jsonl`); then fix by class, with the fix check as in rounds. Set each pass's reading order with
    `ltz snapshot --order <file>`, one file per unit (a permutation of its ids). Discovery verdicts count as earlier passes for the history check, the
    escalation trigger, the known instances sweep patterns test, and the rounds `replay` measures (set
    `historyFolders: ["discovery"]` in the main config only; the discovery folder's own copy

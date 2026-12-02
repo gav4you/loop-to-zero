@@ -122,7 +122,7 @@ it with options, including the override path (SKILL.md, "Owner overrides").
   - whether the new finds sit in items an earlier pass accepted;
   - how much each kind matters;
   - what later safeguard would catch each kind.
-- **Always include the full-rigour option.** That owner chose it every time.
+- **Always include the full-rigour option:** continuing under the current rules to a zero pass. That owner chose it every time.
 - **Give the cost per round and the trend, never a total-time estimate.** The counts rarely fall steadily. Never
   multiply the cost per round into a finish time.
 - **Switching accounts mid-round to beat a usage limit** is the owner's call, and is done only with their OK.
