@@ -22,7 +22,7 @@ the loop that improves this skill's own text: repeated cold reads of one text, e
 ## Setup
 - **✗ Predefine the names and classes from repo research.**
   - **Rule:** classes come from claim shapes, evidence kinds, past errors and rulings, and the owner approves
-    them before any counted reading.
+    the set predefined at setup before any counted reading.
   - **Why:** classes invented mid-loop kept widening the bar (one round went from 14 to 25 wrongs, all newly
     seen classes in old text). The owner asked for them up front.
   - **Change:** setup step 5.
