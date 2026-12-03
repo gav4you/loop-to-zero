@@ -92,8 +92,8 @@ retire; quiet is not a reason to delete one.
 - **"Who found it"** includes "none (writer)" for the writer's own re-check of a past verdict, recorded as
   `foundBy: "spot-check"` unless a sweep found it.
 - **A round still being read** is reported as "r9: at least 1 (reading incomplete)".
-- **A chunk's measure counts only when all its readers are done** (one the owner dropped counts as done, and the
-  chunk's measure is then partial: `references/round.md`, step 8).
+- **A chunk's measure counts only when all its readers are done** (one the owner dropped counts as done:
+  `references/round.md`, step 8).
 
 ## Back-propagation
 A lesson that exposes a flaw also re-judges the earlier verdicts the same flaw could have produced, and
