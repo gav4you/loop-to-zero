@@ -6,7 +6,7 @@ Tool commands are `node <skill>/scripts/ltz.mjs <command>` (see `scripts/README.
 - **Hold the writer lock:** `lock <S> acquire` (`--session auto` with the guard hook; without it, an id of your
   own). Only one session writes to a loop. A new session takes over with `lock <S> release` by the old session (or
   with the id `S/writer.lock` names), then `lock <S> acquire`.
-- **Re-read both lessons files and `S/classes.md`.** Re-check its reader guidance, and `S/precedents.md`, against later rulings (`references/reading-classes.md`, "Reader guidance"): a line or precedent that fails stays in this round's copy, and its change, once approved, enters the next round's copy. In solo mode, once the snapshot and queue below are made,
+- **Re-read both lessons files and `S/classes.md`.** Re-check its reader guidance, and `S/precedents.md`, against later rulings (`references/reading-classes.md`, "Reader guidance"): a line or precedent that fails is not changed unasked, and its change enters a round's copy as `references/learning.md`, "Changing the bar's wording", says. In solo mode, once the snapshot and queue below are made,
   read each chunk in its own session after a context reset, with that chunk's filled reader brief (`r<R>/briefs/<slot>.md`) as the first prompt, chunks in
   order, not `S/HANDOFF.md`, which leads to `loop.md`. After the last chunk's session, the writer's steps start
   after another context reset, from `S/HANDOFF.md` (the briefs' limits end with the reading sessions). Re-read
