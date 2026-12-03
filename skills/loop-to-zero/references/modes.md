@@ -83,7 +83,7 @@ Your judgments get no independent check, so the mode makes up for it with order 
 - **A stand-in is labelled.** A stand-in's report says it is a stand-in. Every item it judged, and every fix
   made on its finds, goes on `S/owed-rechecks.txt` for the external reviewer. Unless the owner decides otherwise, anything that freezes a
   release, or the items as the reference (setup question 0, `references/setup.md`), tags or publishes waits until every owed item is settled (below).
-- **If a checker is refused or errors, stop and tell the owner.** Never fall back silently. A usage limit or a credit outage is not a failure: wait (`references/queue-and-outages.md`).
+- **If a reader or a checker is refused or errors, stop and tell the owner.** Never fall back silently. A usage limit or a credit outage is not a failure: wait (`references/queue-and-outages.md`).
 - **Before treating a close as final (in any mode),** recommend an independent audit by a different model or a different
   lens, in each unit's close report (`references/round.md`, step 8). In one project, a unit closed at zero under claim-vs-citation reading still held 8 wrongs about behaviour
   that such an audit found.

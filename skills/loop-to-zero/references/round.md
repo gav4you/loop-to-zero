@@ -311,7 +311,8 @@ There are two exceptions mid-round:
 - **An override while reading is still open:** the status flips after the whole round's reading finishes (or after
   the owner drops what is still unread, as its own decision).
 - **A stopping rule adopted mid-round** counts only from the owner's approval: only rounds whose snapshot is
-  taken after the approval count toward it.
+  taken after the approval count toward it (a rule that counts no rounds, such as the freeze in
+  `references/setup.md`, question 0, takes the first of them as its stopping round).
 - **Switching accounts with `queue replace`** is a recovery, not a mode change (with the owner's OK).
 - **A wish is not a rule change.** An owner's wish to finish sooner ("close it tonight") doesn't change a
   rule. Answer it with options, including "amend <rule>" and its cost.

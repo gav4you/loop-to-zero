@@ -309,7 +309,8 @@ behaviour it changes:
 - by its notes and linked entries;
 - by the source ranges it cites.
 
-Update every field that carries the behaviour, not just the headline. A ruling left only in headlines
+Update every field that carries the behaviour, not just the headline. Items outside the unit follow SKILL.md's
+cross-unit rules. A ruling left only in headlines
 gives the work nothing to build. Rulings not carried to every affected item were the largest single class of wrongs
 in a long discovery phase.
 
