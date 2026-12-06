@@ -181,7 +181,9 @@ may still count it. If a later round finds it again at the same pin, it stays cl
   overrides"). It is never reported as clean;
 - `closed-by-stopping-rule`, if the owner approved a stopping rule and it was met. It is reported as such,
   never as a zero. A unit that closes with a confirmed wrong still unfixed, or over a dropped range, is
-  `closed-known-wrongs` instead (SKILL.md, "Owner overrides"), whatever rule closed it.
+  `closed-known-wrongs` instead (SKILL.md, "Owner overrides"), whatever rule closed it. A `boundary-silent` or
+  `ruled-wording` `pending-owner` item blocks a stopping-rule or override close as it blocks any close (SKILL.md,
+  Verdicts): it keeps the unit open until the owner answers (`references/fixing.md`, check 2).
 
 `final-check` is not a closed status: the tools treat it as open (the cross-unit rules count it as closed: SKILL.md,
 "Cross-unit effects"). It marks a closed unit reopened, with the
