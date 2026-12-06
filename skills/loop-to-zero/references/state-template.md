@@ -7,9 +7,10 @@ Everything the loop needs to resume lives here, so no work depends on the transc
 ```
 S/
   config.json        what the tools read: evidence (git repo + pin, or a folder), window size, item fields,
-                     units (status and item files), boundaryPaths, maskKeys, maskExclude, decisionLog,
-                     rulingIdPattern (bar rulings only), requireRulingEntries, ownerQuestionsBlock,
-                     defectsBlock, optional universal-word override (scripts/README.md)
+                     units (status and item files), itemsRoot, boundaryPaths, maskSecrets, maskKeys, maskAllow,
+                     maskExclude, decisionLog, rulingIdPattern (bar rulings only), requireRulingEntries,
+                     ownerQuestionsBlock, defectsBlock, historyFolders, optional universal-word override
+                     (scripts/README.md)
   loop.md            terms, units, evidence + pin + boundary, item type, ruling ids, modes, bar,
                      cross-unit policy, trend, cost, "Next step" (one line, always current)
   decisions.md       the decision log when question 9 puts it here (always at first, provisionally; also kept beside
