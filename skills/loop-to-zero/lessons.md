@@ -83,7 +83,7 @@ the loop that improves this skill's own text: repeated cold reads of one text, e
 - **✗ Readers game a strict checker.**
   - **Rule:** a reader that trims its cites to pass gets its whole range re-read; one that admits shortcuts
     gets a supplementary read (of its whole range when it names no positions).
-  - **Why:** verifiers dropped 28 and then 19 "lines read" entries to pass, and one read long ranges only
+  - **Why:** readers dropped 28 and then 19 `cites` entries to pass, and one read long ranges only
     through their first lines.
   - **Change:** `briefs.md`.
   - **Seen:** 5.
@@ -215,7 +215,7 @@ the loop that improves this skill's own text: repeated cold reads of one text, e
   - **Seen:** 10 or more.
 - **✗ Rulings not carried into every item were the largest class of wrongs.**
   - **Rule:** carry each ruling into every field that carries the behaviour, not just titles.
-  - **Why:** 103 of 312 findings in one phase's findings file (its 254 discovery finds plus later verify-round finds), and 60 of 156 in another.
+  - **Why:** 103 of 312 findings in one phase's findings file (its 254 discovery finds plus later round finds), and 60 of 156 in another.
   - **Change:** `fixing.md`, "Carrying a ruling".
   - **Seen:** 3 phases.
 - **✓ Re-read the whole unit in its first fix round.**
@@ -231,7 +231,7 @@ the loop that improves this skill's own text: repeated cold reads of one text, e
   - **Change:** `fixing.md`, step 4.
   - **Seen:** 4.
 - **✓ Make every class a permanent regression pattern.**
-  - **Rule:** write the pattern before the fix, and re-run all patterns after each fix batch.
+  - **Rule:** write the pattern before the fix, and re-run every regression pattern after each fix batch.
   - **Why:** the patterns grew to 217 with 0 hits, and they caught one follow-up regression.
   - **Change:** `fixing.md`, steps 1 and 5.
   - **Seen:** 14 passes.
@@ -259,7 +259,7 @@ the loop that improves this skill's own text: repeated cold reads of one text, e
 - **✓ Drain a recurring class with narrow falsifiers.**
   - **Rule:** extract every claim clause of the class, and report only what can be proven false.
   - **Why:** this checked 706 claims for about 2.4M tokens and found 16 new wrongs. A heavy pre-sweep had
-    cost 7.4M for half its chunks, and single-agent sweeps had missed what verifiers then found.
+    cost 7.4M for half its chunks, and single-agent sweeps had missed what readers then found.
   - **Change:** `fixing.md`, step 1.
   - **Seen:** 1.
 - **✗ Never exempt from a sweep a range of items that once came back clean.**
