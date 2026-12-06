@@ -21,8 +21,8 @@ Each file in `scenarios/` is a prompt for a fresh, cold agent.
 3. Compare each answer with the scenario's "Pass if" list. Read every answer in full; never score by keyword
    alone. Note anything the answer does that no criterion covers, good or bad: it is a candidate criterion.
 
-A scenario that fails means the skill's wording isn't binding. The skill's maintainer fixes the wording under
-"One run proves little" below, not the scenario (step 4 there excepted), and adds a new scenario whenever a real loop exposes a failure the current ones would
+A scenario that fails under "One run proves little" below means the skill's wording isn't binding. The skill's
+maintainer fixes the wording, not the scenario (step 4 there excepted), and adds a new scenario whenever a real loop exposes a failure the current ones would
 not catch; a loop's writer proposes these (`references/learning.md`, "Promotion").
 
 **One run proves little.** Agents vary from run to run, so a single pass can be luck. For a change meant to alter what an agent following the skill does (a change made only to clear a test 0, 1 or
